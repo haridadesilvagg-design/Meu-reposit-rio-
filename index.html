@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino Firme 50+ | Planilhas de treino prontas para quem tem 50 anos ou mais</title>
+<meta name="description" content="Planilhas de treino ilustradas e progressivas para quem tem 50 anos ou mais, em casa ou na academia. Acesso imediato por WhatsApp e e-mail.">
+<style>
+  :root{
+    --verde:#1f4d3f; --verde-escuro:#143429; --creme:#fbf6ee; --areia:#f1e6d4;
+    --coral:#e8643c; --coral-escuro:#c94f2a; --texto:#22302b; --suave:#5b6b64; --branco:#fff;
+    --raio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--creme);color:var(--texto);font-size:18px;line-height:1.6}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 20px}
+  section{padding:48px 0}
+  h1,h2,h3{line-height:1.2;color:var(--verde-escuro)}
+  h1{font-size:2rem;margin-bottom:14px}
+  h2{font-size:1.65rem;margin-bottom:14px;text-align:center}
+  h3{font-size:1.2rem;margin-bottom:6px}
+  p+p{margin-top:12px}
+  .centro{text-align:center}
+  .etiqueta{display:inline-block;background:var(--areia);color:var(--verde);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+
+  .faixa{background:var(--verde-escuro);color:var(--creme);text-align:center;font-size:.9rem;font-weight:600;padding:10px 16px}
+
+  .hero{background:linear-gradient(180deg,var(--creme) 0%,var(--areia) 100%);padding-top:32px}
+  .hero .sub{font-size:1.1rem;color:var(--suave);margin-bottom:22px}
+  .mockup{background:var(--branco);border:2px dashed #c9b99d;border-radius:var(--raio);min-height:240px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--suave);font-weight:600;padding:20px;margin-bottom:22px}
+  .lista{list-style:none;margin:0 0 22px}
+  .lista li{position:relative;padding-left:34px;margin-bottom:10px}
+  .lista li::before{content:"";position:absolute;left:0;top:5px;width:22px;height:22px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat}
+
+  .preco{background:var(--branco);border-radius:var(--raio);box-shadow:0 10px 30px rgba(20,52,41,.12);padding:24px 20px;text-align:center;margin-bottom:8px}
+  .preco .rotulo{font-size:.95rem;color:var(--suave)}
+  .preco .valor{font-size:3rem;font-weight:800;color:var(--verde-escuro);line-height:1.1;margin:4px 0}
+  .preco .valor small{font-size:1.2rem;font-weight:700}
+  .preco .obs{font-size:.9rem;color:var(--suave)}
+
+  .botao-checkout{display:block;width:100%;background:var(--coral);color:var(--branco);text-decoration:none;text-align:center;font-weight:800;font-size:1.15rem;padding:18px 16px;border-radius:14px;box-shadow:0 6px 0 var(--coral-escuro);margin:18px 0 10px;transition:transform .1s ease}
+  .botao-checkout:active{transform:translateY(3px);box-shadow:0 3px 0 var(--coral-escuro)}
+  .seguro{font-size:.85rem;color:var(--suave);text-align:center}
+
+  .dor{background:var(--verde);color:var(--creme)}
+  .dor h2{color:var(--branco)}
+  .dor .card-dor{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;margin-top:12px}
+  .dor .virada{margin-top:22px;font-size:1.15rem;font-weight:700;color:#ffd9c9;text-align:center}
+
+  .cards{display:grid;gap:16px;margin-top:22px}
+  .card{background:var(--branco);border-radius:var(--raio);padding:22px 20px;box-shadow:0 4px 18px rgba(20,52,41,.07)}
+  .card .num{display:inline-block;background:var(--areia);color:var(--verde);font-weight:800;border-radius:10px;padding:4px 12px;margin-bottom:10px;font-size:.95rem}
+  .card .img{background:var(--creme);border:2px dashed #d8cab2;border-radius:12px;height:150px;display:flex;align-items:center;justify-content:center;color:var(--suave);font-size:.85rem;font-weight:600;margin-bottom:14px;text-align:center;padding:10px}
+
+  .bonus{background:var(--areia)}
+  .bonus .card{border-top:6px solid var(--coral)}
+
+  .passos{counter-reset:p}
+  .passo{display:flex;gap:16px;align-items:flex-start;margin-top:18px}
+  .passo .bola{flex:0 0 44px;height:44px;border-radius:50%;background:var(--verde);color:var(--branco);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+
+  .depo{background:var(--branco);border-radius:var(--raio);padding:20px;margin-top:14px;border:2px dashed #d8cab2;color:var(--suave)}
+  .depo strong{color:var(--texto)}
+
+  .oferta{background:var(--verde-escuro);color:var(--creme)}
+  .oferta h2{color:var(--branco)}
+  .oferta .preco{margin-top:20px}
+  .oferta .lista li::before{background-color:var(--coral)}
+  .oferta .resumo{background:rgba(255,255,255,.07);border-radius:14px;padding:18px;margin-top:18px}
+
+  .garantia{display:flex;gap:16px;align-items:center;background:var(--branco);border-radius:var(--raio);padding:22px 20px;box-shadow:0 4px 18px rgba(20,52,41,.07)}
+  .selo{flex:0 0 86px;height:86px;border-radius:50%;background:var(--coral);color:var(--branco);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+  .selo b{font-size:1.9rem}
+  .selo span{font-size:.7rem;letter-spacing:.05em}
+
+  details{background:var(--branco);border-radius:14px;margin-top:12px;box-shadow:0 2px 10px rgba(20,52,41,.06)}
+  summary{cursor:pointer;list-style:none;padding:18px 48px 18px 18px;font-weight:700;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:1.6rem;color:var(--coral)}
+  details[open] summary::after{content:"\2212"}
+  details .resp{padding:0 18px 18px;color:var(--suave)}
+
+  .aviso{background:#fff4e8;border-left:5px solid var(--coral);border-radius:10px;padding:16px 18px;font-size:.95rem;margin-top:22px}
+
+  footer{background:var(--verde-escuro);color:#c9d6d0;font-size:.85rem;text-align:center;padding:30px 20px}
+  footer p+p{margin-top:8px}
+
+  @media (min-width:760px){
+    body{font-size:19px}
+    .wrap{max-width:760px}
+    h1{font-size:2.6rem}
+    .cards.tres{grid-template-columns:repeat(3,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<div class="faixa">Acesso imediato pelo WhatsApp e e-mail. Pagamento único.</div>
+
+<!-- 1. PROMESSA + OFERTA RESUMIDA (mesma posição da referência) -->
+<header class="hero">
+  <div class="wrap">
+    <span class="etiqueta">Para quem tem 50 anos ou mais</span>
+    <h1>Planilhas de treino prontas para ganhar força e firmeza depois dos 50</h1>
+    <p class="sub">Você abre, segue o dia certo e treina com segurança, em casa ou na academia. Sem montar nada e sem ficar com vergonha de perguntar.</p>
+
+    <div class="mockup">[VOCÊ PREENCHE]<br>Imagem do produto: planilhas e celular mostrando um exercício ilustrado</div>
+
+    <ul class="lista">
+      <li><strong>60 planilhas de treino</strong> em 3 níveis, com versão para casa e para academia</li>
+      <li><strong>150 exercícios ilustrados</strong>, cada um com uma versão mais fácil (cadeira ou parede)</li>
+      <li><strong>Plano de 12 semanas</strong> que diz exatamente o que fazer em cada dia</li>
+      <li><strong>Rotina de equilíbrio de 10 minutos</strong> com 20 exercícios</li>
+      <li><strong>Letra grande</strong>, para ler no celular ou imprimir</li>
+    </ul>
+
+    <div class="preco">
+      <div class="rotulo">Tudo isso por</div>
+      <div class="valor"><small>R$</small> 9,90</div>
+      <div class="obs">Pagamento único, sem mensalidade</div>
+    </div>
+    <a class="botao-checkout" href="[LINK DO CHECKOUT]">QUERO MINHAS PLANILHAS</a>
+    <p class="seguro">Compra segura. Garantia de 7 dias.</p>
+  </div>
+</header>
+
+<!-- 2. DOR / IDENTIFICAÇÃO -->
+<section class="dor">
+  <div class="wrap">
+    <h2>Se você já passou por isso, esta página é para você</h2>
+    <div class="card-dor">Entrou na academia, recebeu uma ficha rápida e ninguém mais olhou como você estava fazendo.</div>
+    <div class="card-dor">Viu vídeos na internet, mas não sabe quais servem para a sua idade e quais podem machucar.</div>
+    <div class="card-dor">Sente que subir escada, levantar da cadeira ou carregar sacola está ficando mais pesado a cada ano.</div>
+    <div class="card-dor">Começa animado, para depois de duas semanas e não sabe por onde recomeçar.</div>
+    <p class="virada">O problema nunca foi falta de vontade. Faltava um caminho claro, feito para o seu momento.</p>
+  </div>
+</section>
+
+<!-- 3. O QUE VOCÊ RECEBE -->
+<section>
+  <div class="wrap">
+    <div class="centro"><span class="etiqueta">O que vem dentro</span></div>
+    <h2>Um treino pensado para o corpo de quem tem 50, 60, 70 anos</h2>
+    <p class="centro">Você começa no nível que combina com você hoje e avança no seu ritmo. Cada planilha mostra quais exercícios fazer, quantas vezes e quanto tempo descansar.</p>
+
+    <div class="cards tres">
+      <div class="card">
+        <div class="img">[VOCÊ PREENCHE]<br>Imagem de uma planilha</div>
+        <span class="num">60 planilhas</span>
+        <h3>Treinos prontos em 3 níveis</h3>
+        <p>Começo, Firmeza e Autonomia. Cada nível tem versão para casa, com o que você já tem, e versão para academia.</p>
+      </div>
+      <div class="card">
+        <div class="img">[VOCÊ PREENCHE]<br>Imagem de um exercício ilustrado</div>
+        <span class="num">150 exercícios</span>
+        <h3>Ilustrados passo a passo</h3>
+        <p>Cada movimento aparece desenhado, com o erro mais comum apontado e uma versão mais leve usando cadeira ou parede.</p>
+      </div>
+      <div class="card">
+        <div class="img">[VOCÊ PREENCHE]<br>Imagem do calendário de 12 semanas</div>
+        <span class="num">12 semanas</span>
+        <h3>Plano dia a dia</h3>
+        <p>Um calendário que diz o que fazer na segunda, na quarta e na sexta, e quando é hora de subir de nível.</p>
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:16px">
+      <div class="card">
+        <span class="num">10 minutos</span>
+        <h3>Rotina de equilíbrio</h3>
+        <p>20 exercícios simples de equilíbrio e coordenação para fazer em casa, com apoio sempre por perto.</p>
+      </div>
+      <div class="card">
+        <span class="num">Imprimível</span>
+        <h3>Diário de treino e escala de esforço</h3>
+        <p>Uma folha para marcar o que você fez e uma régua simples de 0 a 10 para saber se o treino está leve, bom ou pesado demais.</p>
+      </div>
+    </div>
+
+    <a class="botao-checkout" href="[LINK DO CHECKOUT]">QUERO COMEÇAR HOJE</a>
+  </div>
+</section>
+
+<!-- 4. BÔNUS -->
+<section class="bonus">
+  <div class="wrap">
+    <div class="centro"><span class="etiqueta">Bônus incluídos</span></div>
+    <h2>3 presentes para quem garantir hoje</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="img">[VOCÊ PREENCHE]<br>Capa do bônus 1</div>
+        <span class="num">Bônus 1</span>
+        <h3>Alongamento da manhã em 15 minutos</h3>
+        <p>Uma sequência curta para fazer ao acordar, com 12 movimentos e opção sentado.</p>
+      </div>
+      <div class="card">
+        <div class="img">[VOCÊ PREENCHE]<br>Capa do bônus 2</div>
+        <span class="num">Bônus 2</span>
+        <h3>60 receitas fáceis com proteína</h3>
+        <p>Pratos simples do dia a dia, com ingredientes de mercado comum, para acompanhar a rotina de treino.</p>
+      </div>
+      <div class="card">
+        <div class="img">[VOCÊ PREENCHE]<br>Capa do bônus 3</div>
+        <span class="num">Bônus 3</span>
+        <h3>Checklist da casa segura</h3>
+        <p>Uma lista cômodo por cômodo para deixar o espaço de treino e a casa mais seguros: tapetes, iluminação, apoios.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. COMO RECEBO -->
+<section>
+  <div class="wrap">
+    <h2>Como você recebe</h2>
+    <div class="passos">
+      <div class="passo"><div class="bola">1</div><div><h3>Faça o pedido</h3><p>Toque no botão, preencha nome, e-mail e WhatsApp e pague no Pix ou cartão.</p></div></div>
+      <div class="passo"><div class="bola">2</div><div><h3>Receba na hora</h3><p>O link de acesso chega no seu WhatsApp e no seu e-mail logo após a confirmação.</p></div></div>
+      <div class="passo"><div class="bola">3</div><div><h3>Acesse quando quiser</h3><p>Pagamento único e acesso sem prazo para acabar. Abra no celular, no tablet ou imprima.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROVA SOCIAL (somente depoimentos reais) -->
+<section style="background:var(--areia)">
+  <div class="wrap">
+    <h2>Quem já está treinando</h2>
+    <div class="depo"><strong>[VOCÊ PREENCHE]</strong><br>Depoimento real de cliente, com nome e autorização por escrito.</div>
+    <div class="depo"><strong>[VOCÊ PREENCHE]</strong><br>Depoimento real de cliente, com nome e autorização por escrito.</div>
+    <div class="depo"><strong>[VOCÊ PREENCHE]</strong><br>Print real de mensagem ou comentário, com autorização.</div>
+  </div>
+</section>
+
+<!-- 7. OFERTA FINAL -->
+<section class="oferta" id="oferta">
+  <div class="wrap">
+    <h2>Treino Firme 50+</h2>
+    <p class="centro">Tudo o que você precisa para treinar com direção, em um pagamento só.</p>
+    <div class="resumo">
+      <ul class="lista">
+        <li>60 planilhas de treino em 3 níveis (casa e academia)</li>
+        <li>150 exercícios ilustrados com versão mais leve</li>
+        <li>Plano de 12 semanas dia a dia</li>
+        <li>Rotina de equilíbrio de 10 minutos</li>
+        <li>Diário de treino e escala de esforço</li>
+        <li>Bônus: alongamento da manhã, 60 receitas com proteína e checklist da casa segura</li>
+      </ul>
+    </div>
+    <div class="preco">
+      <div class="rotulo">Acesso completo por</div>
+      <div class="valor"><small>R$</small> 9,90</div>
+      <div class="obs">Pagamento único. Pix ou cartão.</div>
+    </div>
+    <a class="botao-checkout" href="[LINK DO CHECKOUT]">SIM, QUERO O TREINO FIRME 50+</a>
+    <p class="seguro" style="color:#c9d6d0">Ambiente de pagamento protegido.</p>
+  </div>
+</section>
+
+<!-- 8. CONFIANÇA / GARANTIA -->
+<section>
+  <div class="wrap">
+    <div class="garantia">
+      <div class="selo"><b>7</b><span>DIAS</span></div>
+      <div>
+        <h3>Garantia de 7 dias</h3>
+        <p>Se você abrir o material e achar que não é para você, peça o reembolso em até 7 dias pelo [VOCÊ PREENCHE: e-mail ou WhatsApp de suporte] e devolvemos o valor integral.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. PERGUNTAS FREQUENTES -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Nunca treinei. Consigo seguir?</summary><div class="resp">Sim. O nível Começo foi feito para quem está parado há muito tempo e usa exercícios com apoio de cadeira e parede.</div></details>
+    <details><summary>Preciso de academia ou equipamento?</summary><div class="resp">Não. Todos os níveis têm versão para casa. Se você frequenta academia, também tem a versão com aparelhos.</div></details>
+    <details><summary>Tenho dor no joelho, na coluna ou outro problema de saúde. Posso fazer?</summary><div class="resp">Este material não substitui avaliação médica nem acompanhamento de um profissional de educação física. Se você tem qualquer condição de saúde, converse com seu médico antes de começar e mostre a ele as planilhas.</div></details>
+    <details><summary>Como recebo o material?</summary><div class="resp">Assim que o pagamento é confirmado, o acesso chega no seu WhatsApp e no seu e-mail.</div></details>
+    <details><summary>Posso comprar para meu pai ou minha mãe?</summary><div class="resp">Pode. Coloque o WhatsApp de quem vai usar no pedido, ou encaminhe o link de acesso depois. Dá para imprimir tudo em letra grande.</div></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><div class="resp">O acesso não expira. Você paga uma vez e usa quando quiser.</div></details>
+
+    <a class="botao-checkout" href="[LINK DO CHECKOUT]">QUERO MINHAS PLANILHAS</a>
+
+    <div class="aviso"><strong>Importante:</strong> os treinos deste material são orientações gerais de atividade física e não são tratamento para nenhuma doença. Procure um médico antes de iniciar qualquer programa de exercícios. Pare imediatamente se sentir dor no peito, falta de ar fora do normal, tontura ou dor nas articulações. Conteúdo elaborado por [VOCÊ PREENCHE: nome do profissional e número do CREF].</div>
+  </div>
+</section>
+
+<footer>
+  <p>Treino Firme 50+ © [VOCÊ PREENCHE: ano e nome ou razão social]</p>
+  <p>[VOCÊ PREENCHE: CNPJ ou CPF, e-mail de suporte]</p>
+  <p>Resultados variam de pessoa para pessoa e dependem de frequência, alimentação e condição de saúde.</p>
+</footer>
+
+</body>
+</html>
