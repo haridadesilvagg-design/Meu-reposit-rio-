@@ -199,10 +199,10 @@ atlas-hallazgos/
 
 ## 6. Checklist
 - [ ] A. 3 vídeos renderizados e conferidos
-- [ ] B. ID do pixel recebido e instalado (PageView, ViewContent, InitiateCheckout)
-- [ ] C. Melhorias de conversão aplicadas (barra fixa, selo de preço, OG tags)
-- [ ] D. Deploy preview aprovado → produção; UTMs chegando na Hotmart
+- [x] B. ID do pixel recebido e instalado (PageView, ViewContent, InitiateCheckout) · pixel 2596784637476710, conferido no Testar eventos
+- [x] C. Melhorias de conversão aplicadas (barra fixa, selo de preço, OG tags) · Lighthouse pendente
+- [x] D. Página nova em atlas-de-hallazgos-semiologicos.netlify.app (site 818d990c-be26-4c0f-8acb-f152d6349237); UTMs chegando na Hotmart
 - [ ] E. Pixel cadastrado na Hotmart; Purchase testado
-- [ ] F. Campanha, conjunto e 3 anúncios criados PAUSADOS → aprovados por mim → ativados
+- [ ] F. Campanha, conjunto e 3 anúncios criados PAUSADOS → aprovados por mim → ativados · conta 1497681142277623, campanha 52604006738708 (R$ 40/dia), conjunto 52604007701508 (sem ES até ter dados DSA); faltam anúncios
 - [ ] G. Relatório diário funcionando
 - [ ] Extra: corrigir títulos cortados nos PDFs de Flashcards (p.44) e Casos (p.65)
