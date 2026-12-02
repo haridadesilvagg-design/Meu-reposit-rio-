@@ -1,0 +1,140 @@
+// INFRAÇÕES: mapas 20 a 23
+module.exports = [
+{
+  n: 20, area: 'INFRAÇÕES',
+  titulo: 'Infrações e pontos — quanto pesa',
+  sub: 'Cada infração tem um peso (art. 259 do CTB).',
+  blocos: [
+    { titulo: 'Os 4 pesos', nota: '(a gravidade vira ponto)', itens: [
+      { i: 'circle-check', t: 'Leve', d: 'o menor peso do CTB', tag: '3 pontos' },
+      { i: 'alert-circle', t: 'Média', d: 'um degrau acima da leve', tag: '4 pontos' },
+      { i: 'alert-triangle', t: 'Grave', d: 'risco real a alguém', tag: '5 pontos' },
+      { i: 'alert-octagon', t: 'Gravíssima', d: 'a mais pesada do CTB', tag: '7 pontos' },
+    ]},
+    { titulo: 'A suspensão', nota: '(em 12 meses, art. 261)', itens: [
+      { i: 'id-off', t: '2 ou mais gravíssimas', d: 'o teto cai pela metade', tag: '20 pontos' },
+      { i: 'id-off', t: '1 gravíssima', d: 'o teto cai um degrau', tag: '30 pontos' },
+      { i: 'id-off', t: 'Nenhuma gravíssima', d: 'só aí o teto é cheio', tag: '40 pontos' },
+    ]},
+    { titulo: 'As penalidades', nota: '(o que o art. 256 prevê)', itens: [
+      { i: 'file-pencil', t: 'Advertência', d: 'leve ou média, sem reincidência em 12 meses', tag: 'Por escrito' },
+      { i: 'cash', t: 'Multa', d: 'pode ser multiplicada conforme a infração', tag: 'Multa' },
+      { i: 'circle-x', t: 'Suspensão e cassação', d: 'cassa quem dirige com a CNH suspensa', tag: 'Tira a CNH' },
+    ]},
+  ],
+  regra: 'Os pontos são **3, 4, 5 e 7**, para leve, média, grave e gravíssima; ficam no prontuário por **12 meses**.',
+  atencao: 'O teto não é sempre 20: é **20 com duas ou mais gravíssimas**, **30 com uma**, e **40 sem nenhuma**.',
+  pegadinha: '**Suspensa** espera o prazo, faz reciclagem e prova teórica; **cassada** exige exames, cursos, prova teórica e prática.',
+  figs: ['clipboard-check', 'placa:adv:exclamation-mark', 'id-off'],
+  questoes: [
+    { q: 'Nenhuma gravíssima no prontuário. Suspende com quantos pontos?', a: ['20', '30', '40', '50'], c: 2 },
+    { q: 'Quantos pontos vale uma infração gravíssima?', a: ['3', '4', '5', '7'], c: 3 },
+    { q: 'Quantos pontos vale uma infração média?', a: ['3', '4', '5', '7'], c: 1 },
+    { q: 'Com duas gravíssimas em 12 meses, a suspensão vem com:', a: ['20 pontos', '30 pontos', '40 pontos', '50 pontos'], c: 0 },
+    { q: 'Dirigir com a CNH suspensa leva à:', a: ['Advertência', 'Cassação da CNH', 'Multa simples', 'Reciclagem apenas'], c: 1 },
+    { q: 'Por quanto tempo os pontos contam para a suspensão?', a: ['6 meses', '12 meses', '24 meses', '5 anos'], c: 1 },
+  ],
+},
+{
+  n: 21, area: 'INFRAÇÕES',
+  titulo: 'Medidas administrativas — na hora',
+  sub: 'O que o agente faz no local, além da multa (art. 269).',
+  blocos: [
+    { titulo: 'No veículo', nota: '(o carro fica ou vai?)', itens: [
+      { i: 'hand-stop', t: 'Retenção', d: 'fica parado até corrigir a falha no local', tag: 'Corrige ali' },
+      { i: 'car-crane', t: 'Remoção', d: 'vai para o pátio, em guincho', tag: 'Pátio' },
+      { i: 'truck', t: 'Transbordo', d: 'retira o excesso de carga', tag: 'Excesso' },
+    ]},
+    { titulo: 'No condutor', nota: '(documento e teste)', itens: [
+      { i: 'id-off', t: 'Recolhimento da CNH', d: 'nos casos que a lei prevê', tag: 'Recolhe' },
+      { i: 'file-certificate', t: 'Recolhimento do CRLV', d: 'quando o veículo tem irregularidade', tag: 'Recolhe' },
+      { i: 'bottle', t: 'Teste de alcoolemia', d: 'bafômetro e exames', tag: 'Teste' },
+    ]},
+    { titulo: 'Penalidade × medida', nota: '(não confunda)', itens: [
+      { i: 'gavel', t: 'Penalidade', d: 'aplicada pelo órgão: multa, suspensão, cassação', tag: 'Depois' },
+      { i: 'shield', t: 'Medida administrativa', d: 'aplicada pelo agente no local', tag: 'Na hora' },
+      { i: 'scale', t: 'As duas juntas', d: 'uma infração pode ter penalidade e medida', tag: 'Somam' },
+    ]},
+  ],
+  regra: '**Retenção** corrige a falha ali mesmo; **remoção** leva o veículo ao **pátio**.',
+  atencao: 'Na retenção, se a falha não der para corrigir na hora, o veículo pode ser **liberado a condutor habilitado** ou removido.',
+  pegadinha: '**Apreensão** do veículo **não é mais penalidade** desde 2016. Hoje o que existe é a **remoção**, uma medida administrativa.',
+  figs: ['hand-stop', 'car-crane', 'gavel'],
+  questoes: [
+    { q: 'O veículo fica parado até a falha ser corrigida no local. Isso é:', a: ['Remoção', 'Retenção', 'Apreensão', 'Cassação'], c: 1 },
+    { q: 'Levar o veículo ao pátio com guincho é:', a: ['Retenção', 'Remoção', 'Advertência', 'Transbordo'], c: 1 },
+    { q: 'Quem aplica a medida administrativa no local?', a: ['O juiz', 'O agente de trânsito', 'O despachante', 'O Detran por carta'], c: 1 },
+    { q: 'Retirar o excesso de carga do caminhão é:', a: ['Transbordo', 'Remoção', 'Retenção', 'Multa'], c: 0 },
+    { q: 'Qual destas é penalidade, e não medida administrativa?', a: ['Remoção', 'Retenção', 'Suspensão do direito de dirigir', 'Transbordo'], c: 2 },
+    { q: 'A apreensão do veículo hoje é:', a: ['Penalidade comum', 'Revogada como penalidade', 'Medida para pedestres', 'Obrigatória em toda multa'], c: 1 },
+  ],
+},
+{
+  n: 22, area: 'INFRAÇÕES',
+  titulo: 'Crimes de trânsito — vai além da multa',
+  sub: 'Condutas que viram processo criminal (arts. 302 a 312).',
+  blocos: [
+    { titulo: 'Quando há vítima', nota: '(culposos, sem intenção)', itens: [
+      { i: 'heart-broken', t: 'Homicídio culposo', d: 'detenção de 2 a 4 anos', tag: '2 a 4 anos' },
+      { i: 'bandage', t: 'Lesão corporal culposa', d: 'detenção de 6 meses a 2 anos', tag: '6m a 2 anos' },
+      { i: 'bottle', t: 'Com álcool', d: 'homicídio: reclusão de 5 a 8 anos', tag: '5 a 8 anos' },
+    ]},
+    { titulo: 'Depois do sinistro', nota: '(o que não se faz)', itens: [
+      { i: 'first-aid-kit-off', t: 'Omissão de socorro', d: 'deixar de socorrer ou pedir ajuda', tag: 'Crime' },
+      { i: 'run', t: 'Fuga do local', d: 'sair para fugir da responsabilidade', tag: 'Crime' },
+      { i: 'phone-call', t: 'Socorrer é pedir ajuda', d: 'se não puder agir, ligue para o socorro', tag: 'Ligue' },
+    ]},
+    { titulo: 'Mesmo sem vítima', nota: '(o perigo já basta)', itens: [
+      { i: 'glass-full', t: 'Embriaguez ao volante', d: 'detenção de 6 meses a 3 anos', tag: '6m a 3 anos' },
+      { i: 'flag', t: 'Racha', d: 'corrida não autorizada em via pública', tag: '6m a 3 anos' },
+      { i: 'license-off', t: 'Entregar a direção', d: 'a quem não é habilitado', tag: '6m a 1 ano' },
+    ]},
+  ],
+  regra: 'Crime de trânsito vai para a **Justiça**: além da multa, pode haver **detenção** e **suspensão ou proibição** de dirigir.',
+  atencao: 'Embriaguez é crime quando o teste dá **0,3 mg/L ou mais** no ar alveolar, ou há sinais de alteração.',
+  pegadinha: 'A omissão de socorro existe **mesmo que outro socorra**, que a vítima **morra na hora** ou tenha ferimento **leve**.',
+  figs: ['gavel', 'bottle', 'first-aid-kit-off'],
+  questoes: [
+    { q: 'Deixar de prestar socorro à vítima, podendo fazê-lo, é:', a: ['Só infração leve', 'Crime de trânsito', 'Permitido se houver seguro', 'Obrigação só do agente'], c: 1 },
+    { q: 'A partir de quanto o bafômetro caracteriza crime?', a: ['0,05 mg/L', '0,1 mg/L', '0,3 mg/L', '1 mg/L'], c: 2 },
+    { q: 'Participar de racha em via pública é:', a: ['Infração leve', 'Crime de trânsito', 'Permitido de madrugada', 'Só multa'], c: 1 },
+    { q: 'Entregar a direção a pessoa não habilitada é:', a: ['Permitido com acompanhante', 'Crime de trânsito', 'Infração leve', 'Permitido em estrada vazia'], c: 1 },
+    { q: 'Outra pessoa já socorreu a vítima. Quem fugiu sem socorrer:', a: ['Não responde por nada', 'Ainda responde por omissão', 'Só paga multa leve', 'Fica isento'], c: 1 },
+    { q: 'Homicídio culposo na direção sob efeito de álcool tem pena de:', a: ['Multa', '6 meses a 1 ano', '2 a 4 anos', 'Reclusão de 5 a 8 anos'], c: 3 },
+  ],
+},
+{
+  n: 23, area: 'INFRAÇÕES',
+  titulo: 'As que suspendem direto',
+  sub: 'Infrações que tiram o direito de dirigir sem somar pontos.',
+  blocos: [
+    { titulo: 'Álcool e recusa', nota: '(multa vezes dez)', itens: [
+      { i: 'glass-full', t: 'Dirigir sob álcool', d: 'qualquer quantidade (art. 165)', tag: 'Suspende 12 meses' },
+      { i: 'bottle', t: 'Recusar o bafômetro', d: 'mesma punição do álcool (art. 165-A)', tag: 'Suspende 12 meses' },
+      { i: 'flag', t: 'Racha e exibição', d: 'disputa ou manobra perigosa (173 a 175)', tag: 'Suspende' },
+    ]},
+    { titulo: 'Também suspendem', nota: '(as mais cobradas)', itens: [
+      { i: 'gauge', t: 'Mais de 50% acima', d: 'do limite de velocidade', tag: 'Suspende' },
+      { i: 'helmet', t: 'Moto sem capacete', d: 'condutor ou passageiro', tag: 'Suspende' },
+      { i: 'first-aid-kit-off', t: 'Não socorrer', d: 'deixar de prestar socorro à vítima', tag: 'Suspende' },
+    ]},
+    { titulo: 'Gravíssimas sem suspensão', nota: '(só os 7 pontos)', itens: [
+      { i: 'device-mobile', t: 'Celular na mão', d: 'segurando ou manuseando ao dirigir', tag: '7 pontos' },
+      { i: 'traffic-lights', t: 'Avançar o vermelho', d: 'ou a parada obrigatória', tag: '7 pontos' },
+      { i: 'wheelchair', t: 'Vaga especial', d: 'sem credencial de idoso ou PCD', tag: '7 pontos' },
+    ]},
+  ],
+  regra: 'Álcool, recusa do bafômetro, racha, manobra perigosa, **mais de 50% acima do limite** e moto **sem capacete** suspendem **direto**.',
+  atencao: 'No álcool e na recusa, a multa é **vezes dez** e a suspensão é de **12 meses**. Se repetir em 12 meses, a multa dobra.',
+  pegadinha: 'Celular **na mão** é gravíssima, mas **não suspende direto**. Só soma os **7 pontos**.',
+  figs: ['bottle', 'gauge', 'device-mobile'],
+  questoes: [
+    { q: 'Recusar o teste do bafômetro tem a mesma punição de:', a: ['Infração leve', 'Dirigir sob efeito de álcool', 'Estacionar errado', 'Não usar seta'], c: 1 },
+    { q: 'A suspensão por dirigir sob efeito de álcool é de:', a: ['1 mês', '6 meses', '12 meses', '5 anos'], c: 2 },
+    { q: 'Segurar o celular ao dirigir é infração:', a: ['Leve', 'Média', 'Grave', 'Gravíssima'], c: 3 },
+    { q: 'Qual destas suspende o direito de dirigir direto?', a: ['Celular na mão', 'Moto sem capacete', 'Estacionar em fila dupla', 'Farol apagado na rodovia'], c: 1 },
+    { q: 'Velocidade quanto acima do limite suspende direto?', a: ['Até 10%', 'Até 20%', 'De 20% a 50%', 'Mais de 50%'], c: 3 },
+    { q: 'A multa por dirigir sob efeito de álcool é multiplicada por:', a: ['2', '3', '5', '10'], c: 3 },
+  ],
+},
+];

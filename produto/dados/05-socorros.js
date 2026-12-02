@@ -1,0 +1,140 @@
+// PRIMEIROS SOCORROS: mapas 33 a 36
+module.exports = [
+{
+  n: 33, area: 'PRIMEIROS SOCORROS',
+  titulo: 'Primeiros socorros — a primeira ajuda',
+  sub: 'O que fazer nos primeiros minutos depois do sinistro.',
+  blocos: [
+    { titulo: 'A sequência', nota: '(nesta ordem)', itens: [
+      { i: 'mood-neutral', t: 'Manter a calma', d: 'pensar antes de agir', tag: '1º de tudo' },
+      { i: 'placa:triangulo', t: 'Sinalizar', d: 'à noite ou na chuva, o dobro da distância', tag: 'Triângulo' },
+      { i: 'phone-call', t: 'Acionar o socorro', d: 'dizer local, vítimas e estado', tag: 'Ligue' },
+      { i: 'eye', t: 'Verificar a vítima', d: 'consciência e respiração', tag: 'Sem mexer' },
+    ]},
+    { titulo: 'Os números', nota: '(decore)', itens: [
+      { i: 'ambulance', t: 'SAMU', d: 'atendimento médico de urgência', tag: '192' },
+      { i: 'flame', t: 'Bombeiros', d: 'ferragens, fogo, vazamento', tag: '193' },
+      { i: 'road', t: 'Polícia Rodoviária', d: 'federal 191 e estadual 198', tag: '191 / 198' },
+    ]},
+    { titulo: 'O que não fazer', nota: '(piora a vítima)', itens: [
+      { i: 'hand-off', t: 'Não mova a vítima', d: 'pode lesionar a coluna', tag: 'Imóvel' },
+      { i: 'helmet', t: 'Não tire o capacete', d: 'só levante a viseira', tag: 'Não tire' },
+      { i: 'glass-off', t: 'Nada de beber', d: 'nem água para a vítima', tag: 'Nada' },
+    ]},
+  ],
+  regra: '**Calma, sinalizar, acionar e verificar.** Quem não sabe o que fazer ajuda muito só ligando **192**.',
+  atencao: 'Vítima **presa nas ferragens**, fogo ou vazamento: chame os **Bombeiros (193)**.',
+  pegadinha: '**Não mova** a vítima, salvo risco imediato como **incêndio**, explosão ou afogamento.',
+  figs: ['first-aid-kit', 'ambulance', 'hand-off'],
+  questoes: [
+    { q: 'Vítima presa nas ferragens e início de fogo. Ligue para:', a: ['190', '192', '193', '199'], c: 2 },
+    { q: 'O motociclista ferido está de capacete. O certo é:', a: ['Tirar o capacete', 'Não tirar, só levantar a viseira', 'Girar a cabeça dele', 'Sentar a vítima'], c: 1 },
+    { q: 'O número do SAMU é:', a: ['190', '191', '192', '193'], c: 2 },
+    { q: 'Qual a primeira atitude diante de um sinistro?', a: ['Mover a vítima', 'Manter a calma', 'Dar água', 'Tirar fotos'], c: 1 },
+    { q: 'A vítima pede água. O socorrista:', a: ['Dá água', 'Dá café', 'Não dá nada', 'Dá açúcar'], c: 2 },
+    { q: 'Quando é aceitável mover a vítima?', a: ['Sempre', 'Para deixá-la confortável', 'Em risco imediato, como incêndio', 'Para levar ao hospital no carro'], c: 2 },
+  ],
+},
+{
+  n: 34, area: 'PRIMEIROS SOCORROS',
+  titulo: 'Sinalizar o local — evitar o segundo sinistro',
+  sub: 'Avisar quem vem atrás antes de cuidar da vítima.',
+  blocos: [
+    { titulo: 'A distância', nota: '(conte em passos)', itens: [
+      { i: 'walk', t: 'Um passo por km/h', d: 'via de 80 km/h, 80 passos longos', tag: 'Passos' },
+      { i: 'cloud-rain', t: 'Chuva, neblina, noite', d: 'dobre a distância', tag: 'O dobro' },
+      { i: 'road', t: 'Curva ou lombada', d: 'comece a sinalizar antes dela', tag: 'Antes' },
+    ]},
+    { titulo: 'Com o quê', nota: '(o que estiver à mão)', itens: [
+      { i: 'placa:triangulo', t: 'Triângulo', d: 'equipamento obrigatório', tag: 'Obrigatório' },
+      { i: 'alert-triangle', t: 'Pisca-alerta', d: 'ligado no veículo parado', tag: 'Ligue' },
+      { i: 'flag', t: 'Galhos e panos', d: 'servem na falta do triângulo', tag: 'Improvise' },
+    ]},
+    { titulo: 'Sua segurança', nota: '(não vire vítima)', itens: [
+      { i: 'shirt', t: 'Seja visto', d: 'roupa clara, lanterna à noite', tag: 'Visível' },
+      { i: 'arrow-bear-right', t: 'Fique fora da pista', d: 'no acostamento ou na calçada', tag: 'Fora' },
+      { i: 'flame-off', t: 'Nada de cigarro', d: 'pode haver vazamento de combustível', tag: 'Sem fogo' },
+    ]},
+  ],
+  regra: 'Sinalize **antes** de socorrer: um **passo longo por km/h** da velocidade da via.',
+  atencao: 'À **noite**, na **chuva** ou na **neblina**, a distância de sinalização **dobra**.',
+  pegadinha: 'Não deixe a sinalização **logo depois** da curva: quem vem atrás precisa ver **antes** de entrar nela.',
+  figs: ['placa:triangulo', 'cloud-rain', 'road'],
+  questoes: [
+    { q: 'Via de 60 km/h. Comece a sinalizar a cerca de:', a: ['10 passos', '30 passos', '60 passos', '200 passos'], c: 2 },
+    { q: 'À noite, a distância de sinalização:', a: ['Diminui', 'Fica igual', 'Dobra', 'Não importa'], c: 2 },
+    { q: 'Sem triângulo, o condutor pode sinalizar com:', a: ['Nada', 'Galhos e panos', 'O próprio corpo na pista', 'Buzina contínua'], c: 1 },
+    { q: 'Por que sinalizar o local primeiro?', a: ['Para a perícia', 'Para evitar outro sinistro', 'Por estética', 'Para a seguradora'], c: 1 },
+    { q: 'O sinistro foi logo após uma curva. Sinalize:', a: ['Depois da curva', 'Antes da curva', 'Só no local', 'Não precisa'], c: 1 },
+    { q: 'Perto do veículo batido, evite:', a: ['Ligar o pisca-alerta', 'Fumar', 'Usar roupa clara', 'Ficar no acostamento'], c: 1 },
+  ],
+},
+{
+  n: 35, area: 'PRIMEIROS SOCORROS',
+  titulo: 'Tipos de sinistro — casos extremos',
+  sub: 'Fogo, água e fio elétrico pedem cuidado diferente.',
+  blocos: [
+    { titulo: 'Fogo no veículo', nota: '(saia rápido)', itens: [
+      { i: 'key', t: 'Desligue a ignição', d: 'corta a alimentação do motor', tag: 'Desligue' },
+      { i: 'door-exit', t: 'Tire todos de dentro', d: 'e fique longe do veículo', tag: 'Afaste' },
+      { i: 'flame', t: 'Ligue para os Bombeiros', d: 'não abra o capô com fogo', tag: '193' },
+    ]},
+    { titulo: 'Fio elétrico', nota: '(caído sobre o carro)', itens: [
+      { i: 'bolt', t: 'Fique dentro', d: 'se o pneu estiver inteiro, o carro isola', tag: 'Dentro' },
+      { i: 'hand-off', t: 'Ninguém encosta', d: 'quem está fora não toca no veículo', tag: 'Não toque' },
+      { i: 'phone-call', t: 'Chame a concessionária', d: 'e os Bombeiros', tag: '193' },
+    ]},
+    { titulo: 'Na água', nota: '(veículo submerso)', itens: [
+      { i: 'lock-open', t: 'Solte o cinto', d: 'logo no início', tag: 'Cinto' },
+      { i: 'window', t: 'Abra o vidro', d: 'antes de a água subir', tag: 'Vidro' },
+      { i: 'swimming', t: 'Saia e nade', d: 'crianças primeiro', tag: 'Saia' },
+    ]},
+  ],
+  regra: 'Fogo: **saia e afaste**. Fio elétrico: **fique dentro**. Água: **cinto, vidro e saia**.',
+  atencao: 'Com **fio elétrico** sobre o carro e o **pneu inteiro**, fique **dentro** até a energia ser cortada.',
+  pegadinha: 'Se o fogo obrigar a sair com o fio em cima, **pule** sem tocar no carro e no chão **ao mesmo tempo**.',
+  figs: ['flame', 'bolt', 'swimming'],
+  questoes: [
+    { q: 'Fio de alta tensão caiu sobre o carro, pneus intactos. O certo é:', a: ['Sair correndo', 'Ficar dentro', 'Tocar na lataria', 'Puxar o fio'], c: 1 },
+    { q: 'Veículo pegando fogo. A primeira atitude é:', a: ['Abrir o capô', 'Desligar a ignição e sair', 'Jogar água no motor', 'Ficar dentro'], c: 1 },
+    { q: 'Veículo caiu na água. Antes de tudo:', a: ['Esperar afundar', 'Soltar o cinto e abrir o vidro', 'Ligar o motor', 'Ligar o pisca'], c: 1 },
+    { q: 'Quem está fora do carro com fio elétrico em cima deve:', a: ['Abrir a porta', 'Não encostar no veículo', 'Empurrar o carro', 'Puxar a vítima'], c: 1 },
+    { q: 'Com fogo no motor, abrir o capô:', a: ['Ajuda', 'Pode aumentar as chamas', 'É obrigatório', 'Apaga o fogo'], c: 1 },
+    { q: 'Ao pular do carro com fio elétrico, deve-se:', a: ['Tocar carro e chão juntos', 'Não tocar carro e chão ao mesmo tempo', 'Segurar a porta', 'Sair devagar'], c: 1 },
+  ],
+},
+{
+  n: 36, area: 'PRIMEIROS SOCORROS',
+  titulo: 'A vítima — avaliar e cuidar',
+  sub: 'Consciência, respiração, sangramento e queimadura.',
+  blocos: [
+    { titulo: 'Avaliar', nota: '(sem mexer)', itens: [
+      { i: 'message-circle', t: 'Consciência', d: 'chame e pergunte o nome', tag: 'Responde?' },
+      { i: 'lungs', t: 'Respiração', d: 'veja o peito subir e descer', tag: 'Respira?' },
+      { i: 'heartbeat', t: 'Pulso', d: 'no pescoço ou no punho', tag: 'Pulso?' },
+    ]},
+    { titulo: 'Hemorragia', nota: '(sangramento)', itens: [
+      { i: 'droplet', t: 'Pressione o ferimento', d: 'com pano limpo, sem soltar', tag: 'Pressione' },
+      { i: 'layers-subtract', t: 'Encharcou', d: 'ponha outro pano por cima, sem tirar o primeiro', tag: 'Por cima' },
+      { i: 'ban', t: 'Torniquete', d: 'não faça, salvo orientação do socorro', tag: 'Não' },
+    ]},
+    { titulo: 'Queimadura e fratura', nota: '(o que não fazer)', itens: [
+      { i: 'droplets', t: 'Queimadura', d: 'água corrente em temperatura ambiente', tag: 'Água' },
+      { i: 'circle-x', t: 'Pasta, manteiga, bolha', d: 'não aplique nada e não estoure bolha', tag: 'Não' },
+      { i: 'bone', t: 'Suspeita de fratura', d: 'não tente pôr no lugar', tag: 'Não mexa' },
+    ]},
+  ],
+  regra: 'Avalie **consciência**, **respiração** e **pulso**, sem mover a vítima.',
+  atencao: 'Na hemorragia, **pressione** com pano limpo. Encharcou? Ponha outro **por cima**, sem retirar o primeiro.',
+  pegadinha: 'Em queimadura, **nada de pasta de dente, manteiga ou pó de café**. Só **água corrente**, e bolha não se estoura.',
+  figs: ['heartbeat', 'droplet', 'flame'],
+  questoes: [
+    { q: 'Hemorragia em um braço. O socorrista deve:', a: ['Fazer torniquete', 'Pressionar com pano limpo', 'Lavar com álcool', 'Deixar sangrar'], c: 1 },
+    { q: 'O pano da compressão encharcou. O certo é:', a: ['Trocar o pano', 'Pôr outro por cima', 'Soltar a pressão', 'Retirar tudo'], c: 1 },
+    { q: 'Em queimadura, aplique:', a: ['Manteiga', 'Pasta de dente', 'Água corrente', 'Pó de café'], c: 2 },
+    { q: 'Para verificar a consciência:', a: ['Sacuda a vítima', 'Chame e pergunte o nome', 'Jogue água', 'Sente a vítima'], c: 1 },
+    { q: 'Bolha de queimadura deve ser:', a: ['Estourada', 'Mantida intacta', 'Furada com agulha', 'Coberta com pasta'], c: 1 },
+    { q: 'Suspeita de fratura na perna:', a: ['Pôr o osso no lugar', 'Não mexer', 'Fazer a vítima andar', 'Massagear'], c: 1 },
+  ],
+},
+];
