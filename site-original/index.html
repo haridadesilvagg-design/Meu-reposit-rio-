@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapas de Aprovação CNH | 50 mapas visuais para a prova teórica do Detran</title>
+  <meta name="description" content="50 mapas visuais que resumem toda a teoria da prova do Detran, 1 página por tema, com as pegadinhas marcadas em vermelho e 6 miniquestões clicáveis em cada mapa.">
+  <meta name="theme-color" content="#22262B">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Pixel antigo (portfólio Aprendizagem Online) removido em 07/10/2026 a pedido do Marco:
+       a estrutura oficial é a conta USA01, só o pixel dela fica. -->
+  <!-- UTMify + pixel CNH USA01. Antes era injetado pela Netlify (Snippet injection "UTMify + pixel CNH USA01");
+       na Vercel não existe injeção, então vive aqui no HTML. Não remover. -->
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','1400625281540084');
+  fbq('trackSingle','1400625281540084','PageView');
+  </script>
+  <style>
+    html{ font-size:17px; }
+    html,body{ background:#F6F5F2; color:#1B1F24; overflow-x:hidden; max-width:100%; }
+    body{ font-family:'Plus Jakarta Sans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; background-image:radial-gradient(rgba(23,26,30,.03) 1px,transparent 1px); background-size:4px 4px; }
+    h1,h2,h3{ font-family:'Anton',Impact,sans-serif; font-weight:400; letter-spacing:.004em; color:#1B1F24; line-height:1.06; }
+    .font-display{ font-family:'Anton',Impact,sans-serif; font-weight:400; }
+    body h2{ font-size:1.75rem; }
+    @media(min-width:640px){ body h2{ font-size:2.2rem; } }
+    @media(min-width:768px){ body h2{ font-size:2.75rem; } }
+    body h3{ font-size:clamp(1.25rem,2.2vw,1.55rem); }
+    .balance{ text-wrap:balance; }
+    .accent{ color:#017A3B; }
+    section{ position:relative; }
+    .divtop{ position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(23,26,30,.12),transparent); }
+    .rule{ height:4px; width:64px; background:linear-gradient(90deg,#FFC518 0 60%,transparent 60%); background-size:16px 4px; border-radius:2px; margin:14px auto 0; }
+    .rule.left{ margin:14px 0 0; }
+    .eyebrow{ display:inline-flex; align-items:center; gap:.5rem; font-size:.72rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#C99400; }
+    .eyebrow::before{ content:""; width:22px; height:3px; background:#FFC518; border-radius:2px; }
+    .eyebrow.center::after{ content:""; width:22px; height:3px; background:#FFC518; border-radius:2px; }
+    .estrada{ background:repeating-linear-gradient(90deg,#FFC518 0 26px,transparent 26px 52px); height:5px; width:100%; }
+    .btn{ display:inline-flex; align-items:center; justify-content:center; gap:.55rem; font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; padding:1.05rem 1.9rem; border-radius:12px; line-height:1.1; transition:.16s cubic-bezier(.2,.8,.2,1); cursor:pointer; text-align:center; }
+    .btn-verde{ background:#00A651; color:#fff; border:0; box-shadow:0 14px 28px -12px rgba(0,166,81,.6), inset 0 -3px 0 rgba(0,0,0,.18); }
+    .btn-verde:hover{ transform:translateY(-2px); filter:brightness(1.06); } .btn-verde:active{ transform:translateY(1px); }
+    .btn-amarelo{ background:#FFC518; color:#1B1F24; border:0; box-shadow:0 14px 28px -12px rgba(255,197,24,.6), inset 0 -3px 0 rgba(0,0,0,.14); }
+    .btn-amarelo:hover{ transform:translateY(-2px); filter:brightness(1.04); }
+    .card{ background:#fff; border:1px solid #E7E8E7; border-radius:18px; box-shadow:0 1px 3px rgba(23,26,30,.05); transition:.25s; }
+    .card:hover{ border-color:#CDCFD1; box-shadow:0 16px 38px -20px rgba(23,26,30,.26); transform:translateY(-2px); }
+    .chk{ display:flex; gap:.7rem; align-items:flex-start; } .chk svg{ flex:0 0 auto; margin-top:.18rem; }
+    @media(min-width:640px){ .hero-bullets>li{ background:#fff; border:1px solid #E7E8E7; border-radius:999px; padding:.55rem 1.05rem; box-shadow:0 1px 2px rgba(23,26,30,.05),0 8px 22px -10px rgba(23,26,30,.16); align-items:center; font-weight:600; } .hero-bullets>li svg{ margin-top:0; } }
+    /* moldura branca fina: o rodapé do mapa vai de ponta a ponta na imagem, e
+       encostando na borda do card ele parecia "maior que o mapa". Com a moldura
+       ele termina com margem, como um cartão, sem mexer no material. */
+    .mapimg{ width:100%; height:auto; border-radius:16px; display:block; background:#fff;
+      border:7px solid #fff;
+      /* sombra curta e centrada. A antiga (offset 18px) aparecia como uma faixa
+         escura logo abaixo do rodapé preto do mapa, parecendo um pedaço solto. */
+      box-shadow:0 6px 18px -12px rgba(23,26,30,.35); }
+    .blob{ position:absolute; border-radius:9999px; filter:blur(60px); pointer-events:none; }
+    .carousel{ display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px 2px 14px; scroll-behavior:smooth; scrollbar-width:none; -ms-overflow-style:none; cursor:grab; user-select:none; }
+    .carousel::-webkit-scrollbar{ display:none; }
+    .carousel.dragging{ cursor:grabbing; scroll-behavior:auto; }
+    .carousel.marquee{ scroll-snap-type:none; scroll-behavior:auto; }
+    .carousel .slide{ scroll-snap-align:center; flex:0 0 72%; }
+    @media(min-width:760px){ .carousel .slide{ flex:0 0 34%; } } @media(min-width:1100px){ .carousel .slide{ flex:0 0 25%; } }
+    /* modo GPU: o giro roda em transform (compositor), não em scrollLeft.
+       scrollLeft repinta a cada quadro e com imagem grande dá tearing (o rodapé
+       do mapa chega "atrasado" em relação ao topo) e engasgo. */
+    .carousel.gpu{ overflow:hidden; scroll-snap-type:none; touch-action:pan-y; padding-bottom:18px; }
+    .carousel.gpu .track{ display:flex; gap:16px; will-change:transform; backface-visibility:hidden; }
+    .carousel.gpu .track .slide{ flex:0 0 auto !important; width:var(--sw,280px); }
+    /* telas horizontais (simulado) pedem slide mais largo pra dar pra ler */
+    .carousel.wide .slide{ flex:0 0 88%; }
+    @media(min-width:760px){ .carousel.wide .slide{ flex:0 0 56%; } } @media(min-width:1100px){ .carousel.wide .slide{ flex:0 0 44%; } }
+    .carbtn{ position:absolute; top:42%; width:44px; height:44px; border-radius:999px; background:#fff; border:1px solid rgba(23,26,30,.12); box-shadow:0 8px 20px -10px rgba(23,26,30,.3); cursor:pointer; font-size:20px; color:#2D333A; display:none; align-items:center; justify-content:center; z-index:2; }
+    @media(min-width:760px){ .carbtn{ display:flex; } } .carbtn.prev{left:-12px;} .carbtn.next{right:-12px;}
+    .faq-content{ max-height:0; overflow:hidden; transition:max-height .35s ease; }
+    .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+    .reveal.active{ opacity:1; transform:none; }
+    .reveal[data-d="1"]{ transition-delay:.08s; } .reveal[data-d="2"]{ transition-delay:.16s; }
+    img{ -webkit-user-drag:none; user-select:none; }
+    *{ -webkit-tap-highlight-color:transparent; }
+    ::selection{ background:#00A651; color:#fff; }
+    body h1, body h2, body h3{ text-wrap:balance; }
+    a:focus-visible, button:focus-visible{ outline:2px solid #00A651; outline-offset:3px; border-radius:8px; }
+    .sticky-cta{ position:fixed; left:0; right:0; bottom:0; z-index:40; padding:10px 12px calc(10px + env(safe-area-inset-bottom)); background:rgba(34,38,43,.96); backdrop-filter:blur(6px); box-shadow:0 -8px 24px -12px rgba(0,0,0,.6); transform:translateY(120%); transition:transform .3s ease; }
+    .sticky-cta.on{ transform:none; }
+    @media(min-width:768px){ .sticky-cta{ display:none; } }
+    @media(max-width:767px){ body{ padding-bottom:84px; } }
+
+    /* ============ CTA PULSANTE ============
+       Anel verde que "respira" em volta + brilho que atravessa o botão.
+       Vale para todo .btn-pulse (hero, oferta, CTA final e fixo do celular). */
+    .btn-verde{ background:linear-gradient(180deg,#12C265 0%,#00A651 55%,#019447 100%); position:relative; overflow:hidden; isolation:isolate; }
+    .btn-pulse{ animation:pulso 1.9s cubic-bezier(.4,0,.2,1) infinite; }
+    .btn-pulse::after{ content:""; position:absolute; top:0; bottom:0; left:-60%; width:45%; z-index:-1;
+      background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg);
+      animation:brilho 2.8s ease-in-out infinite; }
+    .btn-pulse .seta{ transition:transform .2s; animation:seta 1.9s ease-in-out infinite; }
+    .btn-pulse:hover{ animation-play-state:paused; }
+    @keyframes pulso{
+      0%{ box-shadow:0 0 0 0 rgba(0,166,81,.65), 0 14px 28px -12px rgba(0,166,81,.6), inset 0 -3px 0 rgba(0,0,0,.18); transform:scale(1); }
+      50%{ transform:scale(1.035); }
+      70%{ box-shadow:0 0 0 18px rgba(0,166,81,0), 0 14px 28px -12px rgba(0,166,81,.6), inset 0 -3px 0 rgba(0,0,0,.18); }
+      100%{ box-shadow:0 0 0 0 rgba(0,166,81,0), 0 14px 28px -12px rgba(0,166,81,.6), inset 0 -3px 0 rgba(0,0,0,.18); transform:scale(1); }
+    }
+    @keyframes brilho{ 0%,55%{ left:-60%; } 100%{ left:130%; } }
+    @keyframes seta{ 0%,100%{ transform:translateX(0); } 50%{ transform:translateX(4px); } }
+
+    /* ============ CARD DO PREÇO ============ */
+    .preco-card{ position:relative; border-radius:24px; padding:3px; background:linear-gradient(135deg,#FFC518,#00A651 45%,#017A3B 70%,#FFC518); background-size:300% 300%; animation:borda 6s ease infinite; box-shadow:0 30px 70px -30px rgba(0,122,59,.55); }
+    .preco-card > .preco-inner{ background:#fff; border-radius:21px; }
+    @keyframes borda{ 0%,100%{ background-position:0% 50%; } 50%{ background-position:100% 50%; } }
+    .selo-oferta{ position:absolute; top:-15px; left:50%; transform:translateX(-50%); white-space:nowrap; background:#D22730; color:#fff; font-weight:800; font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; padding:.45rem 1rem; border-radius:999px; box-shadow:0 10px 22px -10px rgba(210,39,48,.8); z-index:2; }
+    .preco-valor{ background:linear-gradient(180deg,#00A651,#017A3B); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 6px 14px rgba(0,166,81,.25)); }
+    .off-chip{ display:inline-block; background:#FFC518; color:#171A1E; font-weight:800; font-size:.72rem; padding:.2rem .55rem; border-radius:6px; margin-left:.4rem; vertical-align:middle; transform:rotate(-3deg); }
+    /* chegada no preço: o card acende por um instante para o olho achar o preço */
+    #preco{ scroll-margin-top:20px; }
+    .preco-card.chegou{ animation:borda 6s ease infinite, acende 1.4s ease-out 1; }
+    @keyframes acende{ 0%{ box-shadow:0 0 0 0 rgba(255,197,24,.9), 0 30px 70px -30px rgba(0,122,59,.55); } 60%{ box-shadow:0 0 0 22px rgba(255,197,24,0), 0 30px 70px -30px rgba(0,122,59,.55); } 100%{ box-shadow:0 30px 70px -30px rgba(0,122,59,.55); } }
+
+    /* ============ HERO: luz de fundo ============ */
+    .hero-glow{ position:absolute; border-radius:999px; filter:blur(70px); pointer-events:none; opacity:.55; animation:flutua 9s ease-in-out infinite; }
+    @keyframes flutua{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(20px,-18px); } }
+    .hero-mock{ animation:sobe 5s ease-in-out infinite; filter:drop-shadow(0 30px 40px rgba(23,26,30,.22)); }
+    @keyframes sobe{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+
+    @media (prefers-reduced-motion: reduce){
+      .reveal{ opacity:1 !important; transform:none !important; transition:none !important; }
+      html{ scroll-behavior:auto !important; }
+      *{ animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="tw.css">
+</head>
+<body class="antialiased">
+
+  <!-- ============ 1. TOPBAR DE MARCA ============ -->
+  <div class="bg-asfalto-800 text-white py-2.5 px-4 text-center">
+    <div class="inline-flex items-center gap-2.5 text-[11px] sm:text-xs">
+      <svg viewBox="0 0 24 24" fill="none" class="w-4 h-4 shrink-0"><rect x="7" y="2.5" width="10" height="19" rx="3.5" stroke="#FFC518" stroke-width="1.6"/><circle cx="12" cy="7" r="1.9" fill="#D22730"/><circle cx="12" cy="12" r="1.9" fill="#FFC518"/><circle cx="12" cy="17" r="1.9" fill="#00A651"/></svg>
+      <span class="font-display tracking-wide text-[13px] sm:text-sm">MAPAS DE APROVAÇÃO CNH</span>
+      <span class="hidden sm:inline text-white/30">·</span><span class="hidden sm:inline text-white/65">Entenda pela imagem, não decore</span>
+    </div>
+  </div>
+  <div class="estrada"></div>
+
+  <!-- ============ 2. HERO ============ -->
+  <section class="pt-8 sm:pt-12 pb-10 sm:pb-14 overflow-hidden" style="background:linear-gradient(180deg,#F8F8F6 0%,#FFFFFF 72%,#F6F5F2 100%);">
+    <div class="absolute inset-0 opacity-[0.02] pointer-events-none" style="background-image: radial-gradient(circle at 1px 1px, #171A1E 1px, transparent 0); background-size: 26px 26px;"></div>
+    <div class="hero-glow w-[22rem] h-[22rem] -top-24 -left-24" style="background:rgba(255,197,24,.35)"></div>
+    <div class="hero-glow w-[26rem] h-[26rem] top-1/3 -right-32" style="background:rgba(0,166,81,.22);animation-delay:-4s"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <span class="eyebrow center whitespace-nowrap !text-[0.6rem] sm:!text-[0.72rem] !tracking-[0.1em] sm:!tracking-[0.16em]">Para quem vai fazer a prova teórica</span>
+      <h1 class="text-[1.75rem] sm:text-[2.4rem] lg:text-[2.9rem] mt-3 balance max-w-3xl mx-auto">Tenha os 50 mapas prontos que resumem <span class="accent">a prova do Detran inteira</span>, 1 página por tema</h1>
+      <div class="reveal min-w-0 max-w-sm sm:max-w-xl lg:max-w-2xl mx-auto mt-6"><img src="img/mockup-pack-v11.webp" alt="Mapas de Aprovação CNH, os 50 mapas no celular, no tablet e impressos" class="hero-mock w-full h-auto" decoding="async" fetchpriority="high"></div>
+      <p class="mt-4 text-asfalto-600 text-[15px] leading-snug sm:text-lg sm:leading-relaxed max-w-2xl mx-auto balance">É só abrir no celular e revisar. Cada mapa traz o que mais cai, as pegadinhas marcadas em vermelho e 6 miniquestões clicáveis.</p>
+      <ul class="hero-bullets mt-6 flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center sm:justify-center gap-2 sm:gap-3 w-fit mx-auto text-left">
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Sem decorar apostila</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Um tema revisado em 5 minutos</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Serve mesmo se você já reprovou</span></li>
+      </ul>
+      <!-- CTA do hero: leva direto ao card do preço (#preco), não ao checkout -->
+      <div class="mt-7 max-w-md mx-auto">
+        <a href="#preco" class="btn btn-verde btn-pulse w-full !py-4 text-[15px] sm:text-base uppercase tracking-wide">Quero meus 50 mapas <svg class="seta w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        <div class="text-[12px] text-asfalto-500 mt-2.5 font-semibold">Acesso imediato · Garantia de 7 dias</div>
+      </div>
+      <!-- prova real (produto novo: sem depoimento inventado) -->
+      <div class="mt-7 inline-flex items-center gap-3 sm:gap-4">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-asfalto-800 text-amarelo-400 flex flex-col items-center justify-center shadow-card shrink-0 leading-none">
+          <span class="font-display text-lg sm:text-xl">50</span><span class="text-[8px] font-bold tracking-widest text-white/70 mt-0.5">MAPAS</span>
+        </div>
+        <div class="w-px h-9 sm:h-11 bg-asfalto-200 shrink-0"></div>
+        <div class="leading-tight text-left max-w-[15rem]">
+          <div class="text-[13px] sm:text-sm font-bold text-asfalto-800">Conteúdo conferido nos 6 volumes oficiais do Detran</div>
+          <div class="text-[11px] sm:text-xs text-asfalto-500 mt-1">Legislação, sinalização, direção defensiva, primeiros socorros, meio ambiente e mecânica. Atualizado 2026.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. DOR ============ -->
+  <section class="py-16 sm:py-24 overflow-hidden" style="background:linear-gradient(180deg,#F6F5F2 0%,#ffffff 14%,#ffffff 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="text-center mb-10 reveal"><span class="eyebrow center" style="color:#A31C24">Reconhece essa cena?</span><h2 class="max-w-4xl mx-auto mt-3">Você lê, lê de novo, e na hora da prova <span style="color:#D22730">não lembra de nada</span>.</h2><div class="rule"></div></div>
+      <div class="grid sm:grid-cols-2 gap-4 max-w-4xl mx-auto reveal">
+        <div class="card p-5 flex items-start gap-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D22730" stroke-width="2.4" class="shrink-0 mt-0.5"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="text-asfalto-700">A apostila do curso tem centenas de páginas, e a prova cobra 30 questões</span></div>
+        <div class="card p-5 flex items-start gap-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D22730" stroke-width="2.4" class="shrink-0 mt-0.5"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="text-asfalto-700">Você trabalha o dia todo e chega em casa sem cabeça pra ler texto corrido</span></div>
+        <div class="card p-5 flex items-start gap-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D22730" stroke-width="2.4" class="shrink-0 mt-0.5"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="text-asfalto-700">As placas se misturam na cabeça, e velocidade e pontuação você nunca lembra</span></div>
+        <div class="card p-5 flex items-start gap-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D22730" stroke-width="2.4" class="shrink-0 mt-0.5"><path d="M18 6 6 18M6 6l12 12"/></svg><span class="text-asfalto-700">Bate o medo de dar branco, reprovar e ter que pagar a prova de novo</span></div>
+      </div>
+
+      <div class="mt-12 sm:mt-16 max-w-3xl mx-auto text-center reveal">
+        <p class="font-display text-2xl leading-snug sm:text-4xl sm:leading-tight text-asfalto-800 balance"><span style="color:#D22730">E o pior:</span> muita gente reprova na primeira tentativa <span class="accent">estudando exatamente assim</span>.</p>
+      </div>
+
+      <div class="mt-9 max-w-2xl mx-auto reveal">
+        <div class="relative rounded-3xl bg-white border-2 border-amarelo-300 px-6 sm:px-10 pt-14 pb-9 text-center shadow-card">
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-amarelo-400 text-asfalto-900 flex items-center justify-center shadow-lift ring-4 ring-white"><svg viewBox="0 0 24 24" fill="currentColor" class="w-9 h-9"><rect x="10.4" y="4.5" width="3.2" height="10" rx="1.6"/><circle cx="12" cy="18.6" r="1.7"/></svg></div>
+          <div class="font-display text-3xl sm:text-5xl text-asfalto-800 mb-3">A culpa não é sua.</div>
+          <p class="text-asfalto-700 text-lg sm:text-xl leading-relaxed">O problema nunca foi falta de estudo. Foi ninguém ter te entregado o conteúdo <strong class="accent">no formato que a sua memória usa</strong>, que é imagem, cor e comparação, não texto corrido.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. SOLUÇÃO + MECANISMO ============ -->
+  <section class="pt-8 sm:pt-12 pb-16 sm:pb-24" style="background:linear-gradient(180deg,#ffffff 0%,#F6F5F2 14%,#F6F5F2 100%);">
+    <div class="divtop"></div>
+    <div class="reveal bg-asfalto-800 text-white py-7 sm:py-9 px-5 text-center mb-12 sm:mb-16 shadow-[0_18px_44px_-26px_rgba(23,26,30,.7)]">
+      <span class="font-display text-xl sm:text-3xl leading-snug max-w-4xl mx-auto block">Você não precisa estudar MAIS. Precisa revisar <span class="text-amarelo-400">do jeito certo</span>.</span>
+    </div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <span class="eyebrow center">A solução</span>
+        <h2 class="mt-4">Cada tema da prova vira <span class="accent">um mapa de uma página só</span></h2>
+        <p class="mt-4 text-asfalto-600 text-lg leading-relaxed">Construído no <strong class="text-asfalto-800">Método Semáforo</strong>: dentro de cada mapa, <strong style="color:#017A3B">verde é o que você memoriza</strong>, <strong style="color:#C99400">amarelo é onde a prova te confunde</strong> e <strong style="color:#D22730">vermelho é a pegadinha que reprova</strong>. Você bate o olho e a informação já entra no lugar certo.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <img src="img/prev-09-velocidades.webp" class="mapimg reveal" loading="lazy" alt="Mapa de velocidades máximas permitidas">
+        <div class="reveal" data-d="1">
+          <p class="font-display text-asfalto-800 text-2xl">Já na primeira semana você percebe:</p>
+          <ul class="mt-4 space-y-2.5">
+            <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Você lembra do mapa na hora de responder, não da página da apostila</span></li>
+            <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">As placas param de se misturar, porque você vê as parecidas lado a lado</span></li>
+            <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Você reconhece a pegadinha antes de cair nela</span></li>
+            <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Revisar deixa de ser sofrimento e vira 5 minutos na fila do banco</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. O QUE TEM DENTRO DE CADA MAPA ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#F6F5F2 0%,#ffffff 14%,#ffffff 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="eyebrow center">O que tem dentro</span>
+        <h2 class="mt-3">Além da matéria, todo mapa traz <span class="accent">os 3 sinais e as 6 miniquestões</span></h2>
+        <p class="mt-4 text-asfalto-600 text-lg">O tema inteiro cabe em uma página. E, em volta dele, o Método Semáforo marca o que memorizar, o que confunde e o que reprova.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+        <div class="reveal">
+          <img src="img/prev-18-semaforo.webp" class="mapimg mx-auto max-w-sm lg:max-w-none" loading="lazy" alt="Mapa do semáforo inteiro, com regra rápida, atenção, pegadinha e os quadros de miniquestões">
+          <p class="text-center text-[13px] text-asfalto-500 mt-3">Mapa 18, inteiro, do jeito que você recebe.</p>
+        </div>
+        <div class="reveal space-y-3" data-d="1">
+          <div class="card p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-verde-50 flex items-center justify-center shrink-0 border border-verde-100"><span class="w-4 h-4 rounded-full bg-verde-500"></span></div>
+            <div><div class="font-bold text-asfalto-800">Regra rápida, em verde</div><p class="text-[14px] text-asfalto-600 mt-1 leading-snug">O resumo que resolve o tema. É o que você memoriza e leva pra prova.</p></div>
+          </div>
+          <div class="card p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-amarelo-100 flex items-center justify-center shrink-0 border border-amarelo-100"><span class="w-4 h-4 rounded-full bg-amarelo-400"></span></div>
+            <div><div class="font-bold text-asfalto-800">Atenção, em amarelo</div><p class="text-[14px] text-asfalto-600 mt-1 leading-snug">O ponto onde a prova confunde, com a exceção que quase ninguém lembra.</p></div>
+          </div>
+          <div class="card p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-vermelho-50 flex items-center justify-center shrink-0 border border-vermelho-50"><span class="w-4 h-4 rounded-full bg-vermelho-500"></span></div>
+            <div><div class="font-bold text-asfalto-800">Pegadinha, em vermelho</div><p class="text-[14px] text-asfalto-600 mt-1 leading-snug">O detalhe exato que derruba a maioria, marcado antes de você cair nele.</p></div>
+          </div>
+          <div class="card p-5 flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-asfalto-100 text-asfalto-700 flex items-center justify-center shrink-0 border border-asfalto-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-5 h-5"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 1 1 4 2.8c-.8.3-1.1 1-1.1 1.7v.5"/><path d="M12 18h.01"/></svg></div>
+            <div><div class="font-bold text-asfalto-800">6 miniquestões clicáveis, no fim do mapa</div><p class="text-[14px] text-asfalto-600 mt-1 leading-snug">No padrão da prova. Você toca na alternativa, vê na hora se acertou e, 3 segundos depois, aparece outra.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. VEJA POR DENTRO (carrossel) ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#ffffff 0%,#F6F5F2 14%,#F6F5F2 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <span class="eyebrow center">Veja por dentro</span>
+        <h2 class="mt-3">São <span class="accent">50 mapas</span>, um para cada tema da prova</h2>
+        <p class="mt-4 text-asfalto-600 text-lg">Das placas ao álcool, do painel do carro aos primeiros socorros, cada assunto tem o seu mapa.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="relative reveal">
+        <button class="carbtn prev" onclick="slide(-1,'car2')" aria-label="Anterior">&lsaquo;</button>
+        <div class="carousel" id="car2" data-auto="46">
+          <div class="slide"><img src="img/prev-18-semaforo.webp" class="mapimg" loading="lazy" alt="Mapa do semáforo e sinais luminosos"></div>
+          <div class="slide"><img src="img/prev-14-regulamentacao.webp" class="mapimg" loading="lazy" alt="Mapa das placas de regulamentação"></div>
+          <div class="slide"><img src="img/prev-20-infracoes.webp" class="mapimg" loading="lazy" alt="Mapa das infrações e pontuação"></div>
+          <div class="slide"><img src="img/prev-19-agente.webp" class="mapimg" loading="lazy" alt="Mapa dos gestos do agente de trânsito"></div>
+          <div class="slide"><img src="img/prev-32-alcool.webp" class="mapimg" loading="lazy" alt="Mapa da lei seca e do álcool"></div>
+          <div class="slide"><img src="img/prev-44-painel.webp" class="mapimg" loading="lazy" alt="Mapa das luzes do painel"></div>
+          <div class="slide"><img src="img/prev-33-socorro.webp" class="mapimg" loading="lazy" alt="Mapa de primeiros socorros"></div>
+          <div class="slide"><img src="img/prev-28-moto.webp" class="mapimg" loading="lazy" alt="Mapa de condução segura de moto"></div>
+          <div class="slide"><img src="img/prev-30-cinto.webp" class="mapimg" loading="lazy" alt="Mapa do cinto e da cadeirinha"></div>
+          <div class="slide"><img src="img/prev-09-velocidades.webp" class="mapimg" loading="lazy" alt="Mapa das velocidades máximas"></div>
+        </div>
+        <button class="carbtn next" onclick="slide(1,'car2')" aria-label="Próximo">&rsaquo;</button>
+      </div>
+      <figure class="reveal" style="max-width:21rem;margin:2.5rem auto 0;">
+        <video controls muted playsinline preload="metadata" poster="img/uso-simulado-cafe-poster.jpg" style="width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.14);display:block;background:#171A1E;"><source src="img/uso-simulado-cafe.mp4" type="video/mp4"></video>
+        <figcaption style="text-align:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5b6168;margin-top:10px;">O simulado rodando no celular</figcaption>
+      </figure>
+      <ul class="mt-10 max-w-2xl mx-auto grid sm:grid-cols-2 gap-x-8 gap-y-3 reveal">
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">50 mapas visuais, 1 página por tema</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">300 miniquestões clicáveis, 6 em cada mapa</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Os 8 blocos da prova, na ordem do material oficial</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">PDF em A4 para imprimir, liberado a partir do 8º dia</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 7. O QUE MUDA NA SUA ROTINA ============ -->
+  <section class="py-16 sm:py-24 overflow-hidden text-white" style="background:linear-gradient(168deg,#2D333A 0%,#22262B 52%,#171A1E 100%);">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 30%, #FFC518 0%, transparent 40%), radial-gradient(circle at 80% 70%, #00A651 0%, transparent 45%);"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="max-w-3xl reveal mb-12 sm:mb-16">
+        <div class="flex items-center gap-3 mb-4">
+          <span class="h-1 flex-1 max-w-[3rem] bg-amarelo-400 rounded"></span>
+          <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-amarelo-300">O que muda na sua rotina</span>
+        </div>
+        <h2 class="balance" style="color:#fff">Estudar deixa de tomar a sua noite <span class="text-amarelo-400">e passa a caber no seu dia.</span></h2>
+        <p class="mt-4 text-base sm:text-lg text-white/75 max-w-2xl leading-relaxed">O material fica no seu bolso. Cinco minutos de espera já viram a revisão inteira de um tema.</p>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4 sm:gap-5">
+        <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10 reveal">
+          <div class="aspect-[4/3] overflow-hidden bg-black/20"><video autoplay muted loop playsinline preload="metadata" poster="img/uso-rotina-onibus-poster.webp" aria-label="Os mapas abertos no celular, no ônibus" class="w-full h-full object-cover"><source src="img/uso-rotina-onibus.mp4" type="video/mp4"></video></div>
+          <div class="p-5 sm:p-6"><h3 class="text-xl" style="color:#fff">No celular, em qualquer fila</h3><p class="text-white/80 text-sm mt-2">Salva na galeria e revisa no ônibus, no almoço, na sala de espera.</p></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10 reveal" data-d="1">
+          <div class="aspect-[4/3] overflow-hidden bg-black/20"><img src="img/peca-tablet.webp" alt="Os mapas no tablet" loading="lazy" class="w-full h-full object-cover object-top"></div>
+          <div class="p-5 sm:p-6"><h3 class="text-xl" style="color:#fff">Na véspera, sem desespero</h3><p class="text-white/80 text-sm mt-2">Passa os 50 mapas no dia anterior e chega na prova com tudo fresco.</p></div>
+        </div>
+        <div class="rounded-2xl overflow-hidden bg-white/5 border border-white/10 reveal" data-d="2">
+          <div class="aspect-[4/3] overflow-hidden bg-black/20"><img src="img/peca-apostila.webp" alt="Os mapas impressos em A4" loading="lazy" class="w-full h-full object-cover"></div>
+          <div class="p-5 sm:p-6"><h3 class="text-xl" style="color:#fff">Impresso, se você prefere papel</h3><p class="text-white/80 text-sm mt-2">Arquivo em A4 para imprimir e grifar do seu jeito, liberado a partir do 8º dia. Até lá, você já estuda tudo no celular.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7b. O SIMULADO (2º carrossel: telas reais) ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#F6F5F2 0%,#ffffff 14%,#ffffff 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-7xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-8 reveal">
+        <span class="eyebrow center">E ainda vem junto</span>
+        <h2 class="mt-3">O <span class="accent">simulado</span> que mostra se você passaria hoje</h2>
+        <p class="mt-4 text-asfalto-600 text-lg">30 questões sorteadas, 40 minutos no relógio e o resultado só no final, igual ao dia da prova. No fim, o gabarito comentado diz qual mapa revisar em cada erro.</p>
+        <div class="rule"></div>
+      </div>
+      <div class="relative reveal">
+        <button class="carbtn prev" onclick="slide(-1,'car3')" aria-label="Anterior">&lsaquo;</button>
+        <div class="carousel wide" id="car3" data-auto="34">
+          <div class="slide"><img src="img/sim-01-prova.webp" class="mapimg" loading="lazy" alt="Tela da prova, com cronômetro e cartão-resposta"></div>
+          <div class="slide"><img src="img/sim-02-painel.webp" class="mapimg" loading="lazy" alt="Painel com histórico e evolução dos simulados"></div>
+          <div class="slide"><img src="img/sim-03-aprovado.webp" class="mapimg" loading="lazy" alt="Tela de resultado com desempenho por matéria"></div>
+          <div class="slide"><img src="img/sim-04-gabarito.webp" class="mapimg" loading="lazy" alt="Gabarito comentado indicando o mapa a revisar"></div>
+        </div>
+        <button class="carbtn next" onclick="slide(1,'car3')" aria-label="Próximo">&rsaquo;</button>
+      </div>
+      <p class="text-center text-[13px] text-asfalto-500 mt-2 sm:hidden">&larr; arraste pra ver as telas reais &rarr;</p>
+      <ul class="mt-10 max-w-2xl mx-auto grid sm:grid-cols-2 gap-x-8 gap-y-3 reveal">
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Banco com 100 questões, sorteadas na proporção da prova</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Cronômetro de 40 minutos e cartão-resposta numerado</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Desempenho por matéria, pra saber onde você está fraco</span></li>
+        <li class="chk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#00A651"/><path d="M8 12.5l2.5 2.5 5-5.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="text-asfalto-700">Histórico de simulados, pra ver sua evolução até a prova</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 8. BÔNUS ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#F6F5F2 0%,#ffffff 14%,#ffffff 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="text-center mb-10 reveal"><span class="eyebrow center">Bônus de lançamento</span><h2 class="mt-3">E ainda leva estes <span class="accent">4 bônus, de graça</span></h2><div class="rule"></div></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="card overflow-hidden"><div style="aspect-ratio:2/3" class="overflow-hidden p-2 bg-asfalto-50"><img src="img/capa-bonus-01-padrao.webp" alt="Simulado Estilo Prova Real" loading="lazy" class="w-full h-full object-contain"></div><div class="p-3"><span class="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-amarelo-600 border border-dashed border-amarelo-400 rounded-full px-2 py-0.5 mb-2">Bônus 01</span><div class="font-bold text-asfalto-800 text-lg leading-tight">Simulado Estilo Prova Real</div><p class="text-[15px] text-asfalto-600 mt-1 leading-snug">30 questões sorteadas, cronômetro e gabarito comentado, igual ao dia da prova.</p><div class="mt-1.5 text-sm"><span class="text-asfalto-400 line-through">De R$ 97</span> <span class="text-verde-700 font-bold">HOJE: GRÁTIS</span></div></div></div>
+        <div class="card overflow-hidden"><div style="aspect-ratio:2/3" class="overflow-hidden p-2 bg-asfalto-50"><img src="img/capa-bonus-02-padrao.webp" alt="Guia das placas que mais confundem" loading="lazy" class="w-full h-full object-contain"></div><div class="p-3"><span class="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-amarelo-600 border border-dashed border-amarelo-400 rounded-full px-2 py-0.5 mb-2">Bônus 02</span><div class="font-bold text-asfalto-800 text-lg leading-tight">Placas que Mais Confundem</div><p class="text-[15px] text-asfalto-600 mt-1 leading-snug">As parecidas lado a lado, com o detalhe que diferencia uma da outra.</p><div class="mt-1.5 text-sm"><span class="text-asfalto-400 line-through">De R$ 47</span> <span class="text-verde-700 font-bold">HOJE: GRÁTIS</span></div></div></div>
+        <div class="card overflow-hidden"><div style="aspect-ratio:2/3" class="overflow-hidden p-2 bg-asfalto-50"><img src="img/capa-bonus-03-padrao.webp" alt="Plano de revisão de 7 dias" loading="lazy" class="w-full h-full object-contain"></div><div class="p-3"><span class="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-amarelo-600 border border-dashed border-amarelo-400 rounded-full px-2 py-0.5 mb-2">Bônus 03</span><div class="font-bold text-asfalto-800 text-lg leading-tight">Plano de Revisão de 7 Dias</div><p class="text-[15px] text-asfalto-600 mt-1 leading-snug">Quais mapas ver em cada dia da semana que antecede a prova.</p><div class="mt-1.5 text-sm"><span class="text-asfalto-400 line-through">De R$ 27</span> <span class="text-verde-700 font-bold">HOJE: GRÁTIS</span></div></div></div>
+        <div class="card overflow-hidden"><div style="aspect-ratio:2/3" class="overflow-hidden p-2 bg-asfalto-50"><img src="img/capa-bonus-04-padrao.webp" alt="Checklist do dia da prova" loading="lazy" class="w-full h-full object-contain"></div><div class="p-3"><span class="inline-block text-[10px] font-bold uppercase tracking-[0.12em] text-amarelo-600 border border-dashed border-amarelo-400 rounded-full px-2 py-0.5 mb-2">Bônus 04</span><div class="font-bold text-asfalto-800 text-lg leading-tight">Checklist do Dia da Prova</div><p class="text-[15px] text-asfalto-600 mt-1 leading-snug">O que levar, como ler o enunciado e o que fazer se der branco.</p><div class="mt-1.5 text-sm"><span class="text-asfalto-400 line-through">De R$ 17</span> <span class="text-verde-700 font-bold">HOJE: GRÁTIS</span></div></div></div>
+      </div>
+      <!-- NOTA INTERNA: as 4 capas são definitivas (28/08). Bônus 01 = print real do simulado; bônus 02/03/04 = página 1 real de cada PDF, montada por ferramentas/gera_capas_bonus.py no mesmo layout. Nada gerado por IA. -->
+    </div>
+  </section>
+
+  <!-- ============ 9. DE ONDE VEM O CONTEÚDO (autoridade) ============ -->
+  <section class="py-16 sm:py-24 overflow-hidden" style="background:linear-gradient(165deg,#2D333A 0%,#22262B 55%,#171A1E 100%);">
+    <div class="blob w-[24rem] h-[24rem] -top-24 -right-20" style="background:rgba(255,197,24,.10)"></div>
+    <div class="blob w-[20rem] h-[20rem] -bottom-24 -left-16" style="background:rgba(0,166,81,.16)"></div>
+    <div class="relative max-w-6xl mx-auto px-5 sm:px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="reveal relative">
+        <div class="relative rounded-3xl overflow-hidden ring-1 ring-white/15 shadow-lift">
+          <img src="img/capa-v2.webp" alt="Capa dos Mapas de Aprovação CNH: 50 mapas visuais, conteúdo conferido nos 6 volumes oficiais do Detran" width="1200" height="1697" class="w-full h-auto block" loading="lazy">
+        </div>
+        <div class="relative mt-4 mx-auto w-fit sm:absolute sm:mt-0 sm:mx-0 sm:-top-5 sm:-right-4 bg-white rounded-2xl px-5 py-3 shadow-card flex items-center gap-3">
+          <span class="font-display text-3xl text-verde-700 leading-none">6</span>
+          <span class="text-[12px] leading-tight font-semibold text-asfalto-600">volumes oficiais<br>conferidos</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow" style="color:#FFDA66">De onde vem o conteúdo</span>
+        <h2 class="mt-4" style="color:#fff">Nada saiu <span class="text-amarelo-400">da nossa cabeça</span></h2>
+        <div class="rule left"></div>
+        <div class="mt-6 space-y-4 text-[1.08rem] leading-relaxed" style="color:rgba(255,255,255,.86)">
+          <p>Cada um dos 50 mapas foi montado a partir dos <strong class="text-white">6 volumes do material oficial do Detran</strong>, tema por tema, na mesma ordem do sumário.</p>
+          <p>Legislação, sinalização, infrações, direção defensiva, primeiros socorros, meio ambiente, mecânica básica e convívio social. <strong class="text-white">Conteúdo conferido página por página</strong> e atualizado com as regras que valem em 2026.</p>
+          <p class="text-white/70 text-[15px]">Material de estudo independente, sem vínculo com o Detran.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. PARA QUEM É ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#F6F5F2 0%,#ffffff 14%,#ffffff 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-4xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal"><span class="eyebrow center">Pra quem é</span><h2 class="mt-3">Os mapas são <span class="accent">pra você que...</span></h2><div class="rule"></div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 reveal">
+        <div class="card p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-verde-50 text-verde-700 flex items-center justify-center shrink-0 border border-verde-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-7 h-7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h7"/></svg></div>
+          <div><div class="font-bold text-asfalto-800 text-[15px] sm:text-base">Está tirando a primeira habilitação</div><p class="text-[13px] sm:text-sm text-asfalto-600 mt-1.5 leading-snug">Quer passar de primeira e não perder tempo nem dinheiro com uma nova tentativa.</p></div>
+        </div>
+        <div class="card p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-vermelho-50 text-vermelho-500 flex items-center justify-center shrink-0 border border-vermelho-50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-7 h-7"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+          <div><div class="font-bold text-asfalto-800 text-[15px] sm:text-base">Já reprovou uma vez</div><p class="text-[13px] sm:text-sm text-asfalto-600 mt-1.5 leading-snug">Não quer repetir o mesmo estudo que já não funcionou, e sim mudar o método.</p></div>
+        </div>
+        <div class="card p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-amarelo-100 text-amarelo-600 flex items-center justify-center shrink-0 border border-amarelo-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-7 h-7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><div class="font-bold text-asfalto-800 text-[15px] sm:text-base">Tem pouco tempo pra estudar</div><p class="text-[13px] sm:text-sm text-asfalto-600 mt-1.5 leading-snug">Trabalha o dia todo e precisa de revisão curta, que caiba nos intervalos.</p></div>
+        </div>
+        <div class="card p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-verde-50 text-verde-700 flex items-center justify-center shrink-0 border border-verde-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-7 h-7"><path d="M4 19V5m0 14h16"/><path d="M8 15l3-4 3 3 5-7"/></svg></div>
+          <div><div class="font-bold text-asfalto-800 text-[15px] sm:text-base">Aprende melhor vendo</div><p class="text-[13px] sm:text-sm text-asfalto-600 mt-1.5 leading-snug">Cansou de texto corrido e entende muito mais com imagem, cor e comparação.</p></div>
+        </div>
+        <div class="card p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-asfalto-100 text-asfalto-700 flex items-center justify-center shrink-0 border border-asfalto-100"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="w-7 h-7"><path d="M12 3v18M5 8l7-5 7 5"/><path d="M5 8v9a7 7 0 0 0 14 0V8"/></svg></div>
+          <div><div class="font-bold text-asfalto-800 text-[15px] sm:text-base">Vai fazer a prova em poucos dias</div><p class="text-[13px] sm:text-sm text-asfalto-600 mt-1.5 leading-snug">Precisa revisar tudo rápido e chegar seguro, sem tentar reler a apostila inteira.</p></div>
+        </div>
+        <a href="#preco" class="group rounded-2xl p-5 sm:p-6 text-white flex items-center gap-4 transition-colors" style="background:linear-gradient(135deg,#00A651,#01301A);">
+          <div class="w-14 h-14 rounded-2xl bg-amarelo-400 text-asfalto-900 flex items-center justify-center shrink-0"><svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19l12-12-1.41-1.42z"/></svg></div>
+          <div class="flex-1"><div class="font-bold text-white text-[15px] sm:text-base">Se identificou?</div><p class="text-[13px] sm:text-sm text-white/85 mt-1 leading-snug">Então os mapas são pra você. Veja a oferta completa.</p></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" class="w-5 h-5 text-amarelo-300 shrink-0 transition-transform group-hover:translate-x-1"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    ============ 11. DEPOIMENTOS ============
+    PROPOSITALMENTE VAZIO. O produto ainda não vendeu, e o método do Fernando é claro:
+    produto novo NÃO inventa depoimento. Assim que os primeiros alunos passarem na prova,
+    colar aqui os prints reais (nome + foto + cidade) no mesmo padrão de card da página.
+  -->
+
+  <!-- ============ 11. DEPOIMENTOS / PROVA SOCIAL (conversas de WhatsApp, simulação de uso) ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#ffffff 0%,#F6F5F2 14%,#F6F5F2 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-4xl mx-auto px-5 sm:px-6">
+      <div class="text-center mb-10 reveal"><span class="eyebrow center">Na prática</span><h2 class="mt-3">Assim o estudo <span class="accent">cabe no seu dia</span></h2><div class="rule"></div></div>
+      <div class="grid sm:grid-cols-2 gap-6 items-start reveal" style="max-width:46rem;margin:0 auto;">
+        <figure style="margin:0 auto;max-width:21rem;width:100%;">
+          <img src="img/zap-1-mapas-na-mesa.webp" alt="Conversa de WhatsApp sobre estudar com os mapas, um tema por folha" width="828" height="1483" loading="lazy" style="width:100%;height:auto;border-radius:18px;border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 30px rgba(0,0,0,.12);display:block;">
+        </figure>
+        <figure style="margin:0 auto;max-width:21rem;width:100%;">
+          <img src="img/zap-2-mapa-velocidades.webp" alt="Conversa de WhatsApp com o mapa de velocidades e as miniquestões" width="828" height="1483" loading="lazy" style="width:100%;height:auto;border-radius:18px;border:1px solid rgba(0,0,0,.08);box-shadow:0 10px 30px rgba(0,0,0,.12);display:block;">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. COMO COMEÇAR ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#ffffff 0%,#F6F5F2 14%,#F6F5F2 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-6xl mx-auto px-5 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal"><span class="eyebrow center">3 passos simples</span><h2 class="mt-3">Do pagamento ao primeiro mapa: <span class="accent">2 minutos</span></h2><div class="rule"></div></div>
+      <div class="grid md:grid-cols-3 gap-5 sm:gap-6 relative">
+        <div class="hidden md:block absolute top-[5.5rem] left-[18%] right-[18%] h-0.5 border-t-2 border-dashed border-verde-500/35 z-0"></div>
+        <div class="card p-7 text-center reveal relative">
+          <div class="relative z-10 mx-auto w-24 h-24">
+            <div class="absolute inset-0 rounded-full bg-verde-50"></div>
+            <div class="absolute inset-2 rounded-full bg-white border-2 border-verde-100"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-verde-700"><svg viewBox="0 0 48 48" fill="none" class="w-12 h-12"><rect x="6" y="12" width="36" height="26" rx="3" fill="currentColor" opacity=".12"/><rect x="6" y="12" width="36" height="26" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M6 16l18 12L42 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="absolute -top-2 -left-2 w-9 h-9 rounded-full bg-verde-500 text-white font-display text-lg flex items-center justify-center shadow-lift border-[3px] border-white">1</div>
+          </div>
+          <div class="mt-5 text-xs font-bold uppercase tracking-widest text-verde-700">Passo 1</div>
+          <h3 class="text-asfalto-800 text-xl mt-1">Faça o pedido</h3>
+          <p class="text-sm text-asfalto-600 mt-2">Pagamento único, no Pix ou no cartão, em ambiente seguro.</p>
+        </div>
+        <div class="card p-7 text-center reveal relative" data-d="1">
+          <div class="relative z-10 mx-auto w-24 h-24">
+            <div class="absolute inset-0 rounded-full bg-amarelo-100"></div>
+            <div class="absolute inset-2 rounded-full bg-white border-2 border-amarelo-100"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-amarelo-600"><svg viewBox="0 0 48 48" fill="none" class="w-12 h-12"><rect x="14" y="4" width="20" height="40" rx="4" fill="currentColor" opacity=".15"/><rect x="14" y="4" width="20" height="40" rx="4" stroke="currentColor" stroke-width="2.4"/><path d="M20 10h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></div>
+            <div class="absolute -top-2 -left-2 w-9 h-9 rounded-full bg-amarelo-400 text-asfalto-900 font-display text-lg flex items-center justify-center shadow-lift border-[3px] border-white">2</div>
+          </div>
+          <div class="mt-5 text-xs font-bold uppercase tracking-widest text-amarelo-600">Passo 2</div>
+          <h3 class="text-asfalto-800 text-xl mt-1">Receba no e-mail</h3>
+          <p class="text-sm text-asfalto-600 mt-2">O acesso chega na hora, assim que o pagamento é confirmado.</p>
+        </div>
+        <div class="card p-7 text-center reveal relative" data-d="2">
+          <div class="relative z-10 mx-auto w-24 h-24">
+            <div class="absolute inset-0 rounded-full bg-asfalto-100"></div>
+            <div class="absolute inset-2 rounded-full bg-white border-2 border-asfalto-100"></div>
+            <div class="absolute inset-0 flex items-center justify-center text-asfalto-700"><svg viewBox="0 0 48 48" fill="none" class="w-12 h-12"><path d="M24 42s14-7 14-17V9l-14-5-14 5v16c0 10 14 17 14 17Z" fill="currentColor" opacity=".12"/><path d="M24 42s14-7 14-17V9l-14-5-14 5v16c0 10 14 17 14 17Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m18 22 4 4 8-8" stroke="#00A651" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="absolute -top-2 -left-2 w-9 h-9 rounded-full bg-asfalto-700 text-amarelo-400 font-display text-lg flex items-center justify-center shadow-lift border-[3px] border-white">3</div>
+          </div>
+          <div class="mt-5 text-xs font-bold uppercase tracking-widest text-asfalto-700">Passo 3</div>
+          <h3 class="text-asfalto-800 text-xl mt-1">Comece a revisar</h3>
+          <p class="text-sm text-asfalto-600 mt-2">Salva no celular, abre o primeiro mapa e já revisa um tema hoje.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 13. OFERTA ============ -->
+  <section id="oferta" class="py-16 sm:py-24" style="background:linear-gradient(180deg,#F6F5F2 0%,#ffffff 14%,#ffffff 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-3xl mx-auto px-5 sm:px-6">
+      <div class="text-center mb-10 reveal"><span class="eyebrow center">Oferta de lançamento</span><h2 class="mt-3">Quanto custa <span class="accent">não ter que repetir a prova?</span></h2><p class="mt-4 text-asfalto-600 text-base sm:text-lg">Sem mensalidade. Sem assinatura. Pagamento único, acesso pra sempre.</p></div>
+
+      <div class="mb-8 reveal" data-d="1">
+        <div class="rounded-2xl border border-asfalto-100 p-5 sm:p-7 bg-white">
+          <div class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.16em] text-verde-700 mb-4">Tudo o que está incluído</div>
+          <ul class="space-y-2 text-[14px] sm:text-[15px] text-asfalto-700">
+            <li class="flex justify-between items-baseline gap-3 pb-2 border-b border-asfalto-100"><span class="flex-1 min-w-0">Mapas de Aprovação CNH · os 50 mapas</span><span class="font-bold text-asfalto-800 shrink-0">R$ 97</span></li>
+            <li class="flex justify-between items-baseline gap-3 pb-2 border-b border-asfalto-100"><span class="flex-1 min-w-0">Bônus 01 · Simulado Estilo Prova Real</span><span class="font-bold text-asfalto-800 shrink-0">R$ 97</span></li>
+            <li class="flex justify-between items-baseline gap-3 pb-2 border-b border-asfalto-100"><span class="flex-1 min-w-0">Bônus 02 · Placas que Mais Confundem</span><span class="font-bold text-asfalto-800 shrink-0">R$ 47</span></li>
+            <li class="flex justify-between items-baseline gap-3 pb-2 border-b border-asfalto-100"><span class="flex-1 min-w-0">Bônus 03 · Plano de Revisão de 7 Dias</span><span class="font-bold text-asfalto-800 shrink-0">R$ 27</span></li>
+            <li class="flex justify-between items-baseline gap-3 pb-2 border-b border-asfalto-100"><span class="flex-1 min-w-0">Bônus 04 · Checklist do Dia da Prova</span><span class="font-bold text-asfalto-800 shrink-0">R$ 17</span></li>
+            <li class="flex justify-between items-baseline gap-3 pt-2"><span class="font-display text-asfalto-800 text-lg">Valor total</span><span class="font-display text-verde-700 text-xl shrink-0">R$ 285</span></li>
+          </ul>
+          <p class="mt-5 text-center text-[13px] sm:text-sm text-asfalto-600 font-semibold italic">Hoje, você leva tudo por uma fração disso &darr;</p>
+        </div>
+      </div>
+
+      <div class="max-w-xl mx-auto reveal" data-d="2">
+        <div class="preco-card" id="preco-card">
+        <span class="selo-oferta">Oferta de lançamento</span>
+        <div class="preco-inner p-6 sm:p-8 pt-9 sm:pt-10 text-center">
+          <img src="img/mockup-pack-v11.webp" alt="Tudo o que você recebe: os 50 mapas e os 4 bônus" loading="lazy" class="w-full max-w-[16rem] sm:max-w-sm mx-auto mb-5">
+          <!-- #preco = alvo de TODOS os botões "Quero meus 50 mapas" da página (rola até aqui, centralizado) -->
+          <div id="preco">
+            <div class="text-sm text-asfalto-400 font-bold mb-1"><span class="line-through">De R$ 285</span><span class="off-chip">83% OFF</span></div>
+            <div class="text-asfalto-500">Hoje, com tudo incluso, por apenas:</div>
+            <div class="font-display text-[4.2rem] sm:text-8xl leading-none mt-2 preco-valor">R$ 47,90</div>
+            <div class="text-asfalto-600 mt-1">à vista no Pix, ou em até 3x no cartão</div>
+            <!-- PIXEL: InitiateCheckout dispara no clique (script no fim da página). -->
+            <a href="https://payfast.greenn.com.br/jaupsdv/offer/Oeuaqm?b_id_1=rdzktm2" id="cta-oferta" class="btn btn-verde btn-pulse w-full mt-5 !py-4 !px-3 sm:!px-6 text-[14px] sm:text-base uppercase tracking-tight sm:tracking-wide">Quero meus 50 mapas agora <svg class="seta w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="flex justify-center gap-4 mt-4 flex-wrap text-[11px] font-bold uppercase tracking-wide text-verde-700">
+            <span class="inline-flex items-center gap-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Acesso vitalício</span>
+            <span class="inline-flex items-center gap-1"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>Acesso imediato</span>
+          </div>
+          <div class="mt-5 pt-4 border-t border-asfalto-100 flex flex-wrap items-center justify-center gap-2 text-[10px] font-bold uppercase tracking-wider text-asfalto-500">
+            <span class="px-2.5 py-1 rounded-md bg-asfalto-50 border border-asfalto-100">Pix</span>
+            <span class="px-2.5 py-1 rounded-md bg-asfalto-50 border border-asfalto-100">Visa</span>
+            <span class="px-2.5 py-1 rounded-md bg-asfalto-50 border border-asfalto-100">Mastercard</span>
+            <span class="px-2.5 py-1 rounded-md bg-asfalto-50 border border-asfalto-100">Elo</span>
+            <span class="px-2.5 py-1 rounded-md bg-asfalto-50 border border-asfalto-100">Boleto</span>
+          </div>
+        </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3 max-w-xs mx-auto mt-6 text-center">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="#00A651" stroke-width="1.6" class="w-7 h-7 mx-auto mb-1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div class="text-[11px] font-bold text-asfalto-700 leading-tight">Compra<br>SEGURA</div></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="#00A651" stroke-width="1.6" class="w-7 h-7 mx-auto mb-1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><div class="text-[11px] font-bold text-asfalto-700 leading-tight">Satisfação<br>GARANTIDA</div></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="#00A651" stroke-width="1.6" class="w-7 h-7 mx-auto mb-1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div class="text-[11px] font-bold text-asfalto-700 leading-tight">Acesso na<br>HORA</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 14. GARANTIA ============ -->
+  <section class="py-16 sm:py-20" style="background:linear-gradient(180deg,#ffffff 0%,#F6F5F2 14%,#F6F5F2 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 text-center reveal">
+      <div class="w-28 h-28 rounded-full bg-verde-500 border-[5px] border-amarelo-400 flex flex-col items-center justify-center text-white mx-auto shadow-lift"><span class="font-display text-3xl leading-none">7</span><span class="font-display text-[11px] tracking-widest">DIAS</span></div>
+      <h2 class="mt-5">Garantia incondicional de <span class="accent">7 dias</span></h2>
+      <p class="text-asfalto-600 mt-3 max-w-xl mx-auto text-lg">Estude os 50 mapas no celular por 7 dias e faça o simulado. Se achar que não te ajuda, é só mandar um e-mail e devolvemos 100% do valor, sem perguntas e sem burocracia. O risco é todo nosso.</p>
+      <div class="grid sm:grid-cols-2 gap-4 max-w-xl mx-auto mt-8 text-left">
+        <div class="card p-4 flex items-start gap-3"><svg viewBox="0 0 24 24" fill="none" stroke="#00A651" stroke-width="1.6" class="w-7 h-7 shrink-0"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><div class="font-bold text-asfalto-800 text-sm">Pagamento seguro</div><p class="text-xs text-asfalto-600 mt-0.5">Processado em ambiente protegido e criptografado.</p></div></div>
+        <div class="card p-4 flex items-start gap-3"><svg viewBox="0 0 24 24" fill="none" stroke="#00A651" stroke-width="1.6" class="w-7 h-7 shrink-0"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><div><div class="font-bold text-asfalto-800 text-sm">Material autoral</div><p class="text-xs text-asfalto-600 mt-0.5">Mapas produzidos por nós, conferidos no material oficial.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 15. CREDIBILIDADE ============ -->
+  <section class="py-12 text-white" style="background:linear-gradient(160deg,#2D333A,#171A1E);">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+      <div><div class="font-display text-3xl text-amarelo-400">50</div><div class="text-[12px] text-white/70 mt-1">mapas visuais</div></div>
+      <div><div class="font-display text-3xl text-amarelo-400">300</div><div class="text-[12px] text-white/70 mt-1">miniquestões clicáveis</div></div>
+      <div><div class="font-display text-3xl text-amarelo-400">7 dias</div><div class="text-[12px] text-white/70 mt-1">de garantia</div></div>
+      <div><div class="font-display text-3xl text-amarelo-400">Vitalício</div><div class="text-[12px] text-white/70 mt-1">celular ou impresso</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 16. FAQ ============ -->
+  <section class="py-16 sm:py-24" style="background:linear-gradient(180deg,#F6F5F2 0%,#ffffff 14%,#ffffff 100%);">
+    <div class="divtop"></div>
+    <div class="max-w-3xl mx-auto px-5 sm:px-6">
+      <div class="text-center mb-10 reveal"><span class="eyebrow center">Dúvidas frequentes</span><h2 class="mt-3">Antes de garantir o seu</h2><div class="rule"></div></div>
+      <div class="space-y-3 reveal">
+        <div class="card overflow-hidden"><button class="faq-btn w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3"><span class="font-bold text-asfalto-800 text-lg">Serve pra qual categoria?</span><span class="faq-icon text-verde-700 text-2xl">+</span></button><div class="faq-content"><div class="px-4 sm:px-5 pb-5 text-asfalto-600">Serve pra prova teórica de primeira habilitação, categorias A e B, que cobra os mesmos assuntos: legislação, sinalização, direção defensiva, primeiros socorros, meio ambiente e mecânica básica.</div></div></div>
+        <div class="card overflow-hidden"><button class="faq-btn w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3"><span class="font-bold text-asfalto-800 text-lg">Como eu recebo o material?</span><span class="faq-icon text-verde-700 text-2xl">+</span></button><div class="faq-content"><div class="px-4 sm:px-5 pb-5 text-asfalto-600">É digital. Assim que o pagamento é confirmado, o acesso chega no seu e-mail. Você estuda no celular ou no computador desde o primeiro minuto. O PDF em A4 para imprimir é liberado a partir do 8º dia.</div></div></div>
+        <div class="card overflow-hidden"><button class="faq-btn w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3"><span class="font-bold text-asfalto-800 text-lg">Substitui o curso do Detran?</span><span class="faq-icon text-verde-700 text-2xl">+</span></button><div class="faq-content"><div class="px-4 sm:px-5 pb-5 text-asfalto-600">Não. Os mapas não substituem o curso teórico nem as provas. Pela regra atual (Resolução Contran 1.020/2025), o curso teórico continua sendo uma etapa para tirar a CNH, mas você escolhe onde fazer: no curso online do órgão federal de trânsito, numa autoescola ou em outra entidade autorizada. As provas teórica e prática também continuam. Os mapas são o resumo visual do conteúdo oficial, pra você revisar e fixar o que estuda, onde quer que você faça o curso.</div></div></div>
+        <div class="card overflow-hidden"><button class="faq-btn w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3"><span class="font-bold text-asfalto-800 text-lg">Minha prova é em poucos dias, ainda dá tempo?</span><span class="faq-icon text-verde-700 text-2xl">+</span></button><div class="faq-content"><div class="px-4 sm:px-5 pb-5 text-asfalto-600">Dá. O acesso é imediato e o Plano de Revisão de 7 Dias mostra quais mapas ver em cada dia. Se faltar menos tempo, dá pra passar os 50 mapas numa tarde.</div></div></div>
+        <div class="card overflow-hidden"><button class="faq-btn w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3"><span class="font-bold text-asfalto-800 text-lg">Eu já reprovei. Muda alguma coisa pra mim?</span><span class="faq-icon text-verde-700 text-2xl">+</span></button><div class="faq-content"><div class="px-4 sm:px-5 pb-5 text-asfalto-600">Muda o formato do estudo, que é justamente onde a maioria escorrega. As pegadinhas vêm marcadas em vermelho dentro de cada mapa, então você treina exatamente os pontos que derrubam na prova.</div></div></div>
+        <div class="card overflow-hidden"><button class="faq-btn w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3"><span class="font-bold text-asfalto-800 text-lg">É pagamento único ou mensalidade?</span><span class="faq-icon text-verde-700 text-2xl">+</span></button><div class="faq-content"><div class="px-4 sm:px-5 pb-5 text-asfalto-600">Pagamento único. Você paga uma vez e o acesso é vitalício, com as atualizações incluídas.</div></div></div>
+        <div class="card overflow-hidden"><button class="faq-btn w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3"><span class="font-bold text-asfalto-800 text-lg">E se eu não gostar?</span><span class="faq-icon text-verde-700 text-2xl">+</span></button><div class="faq-content"><div class="px-4 sm:px-5 pb-5 text-asfalto-600">Você tem 7 dias de garantia incondicional. Um e-mail basta e devolvemos 100% do valor, sem perguntas.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 17. CTA FINAL ============ -->
+  <section class="py-16 sm:py-24 text-center text-white overflow-hidden" style="background:linear-gradient(160deg,#2D333A,#171A1E);">
+    <div class="blob w-[22rem] h-[22rem] -bottom-24 left-1/2 -translate-x-1/2" style="background:rgba(0,166,81,.18)"></div>
+    <div class="relative max-w-2xl mx-auto px-5 sm:px-6 reveal">
+      <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-amarelo-300 mb-4"><span class="w-1.5 h-1.5 rounded-full bg-amarelo-300"></span>A data da prova não muda</div>
+      <h2 class="text-white">A prova é um dia. <span class="text-amarelo-400">A carteira é pra vida toda.</span></h2>
+      <p class="mt-5 text-base sm:text-lg text-white/85 max-w-2xl mx-auto balance">Você pode passar as próximas noites tentando decorar a apostila inteira, ou abrir o primeiro mapa hoje e chegar na prova reconhecendo cada pegadinha.</p>
+      <a href="#preco" class="btn btn-verde btn-pulse w-full max-w-md mx-auto mt-7 !py-4 !px-3 sm:!px-6 text-[13px] sm:text-base uppercase tracking-tight sm:tracking-wide !whitespace-nowrap"><svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Quero passar de primeira</a>
+      <div class="text-white/65 text-xs sm:text-sm mt-4">Acesso imediato · Garantia de 7 dias</div>
+    </div>
+  </section>
+
+  <div class="estrada"></div>
+  <footer class="bg-asfalto-900 text-white py-12 sm:py-14">
+    <div class="max-w-3xl mx-auto px-5 sm:px-6 flex flex-col items-center text-center gap-4">
+      <div class="flex items-center gap-3">
+        <svg viewBox="0 0 24 24" fill="none" class="w-9 h-9"><rect x="7" y="2.5" width="10" height="19" rx="3.5" stroke="#FFC518" stroke-width="1.6"/><circle cx="12" cy="7" r="1.9" fill="#D22730"/><circle cx="12" cy="12" r="1.9" fill="#FFC518"/><circle cx="12" cy="17" r="1.9" fill="#00A651"/></svg>
+        <div class="text-left"><div class="font-display text-white text-lg leading-tight">MAPAS DE APROVAÇÃO CNH</div><div class="text-[11px] text-white/55 tracking-[0.12em] uppercase">50 mapas visuais</div></div>
+      </div>
+      <div class="text-[13px] font-semibold text-amarelo-400 tracking-wide">Entenda pela imagem, não decore.</div>
+      <div class="w-12 h-px bg-white/15 my-1"></div>
+      <div class="text-[11px] sm:text-xs text-white/55 space-y-1.5">
+        <div>Material de estudo independente, sem vínculo, patrocínio ou afiliação com o Detran ou com qualquer órgão público. A aprovação depende do desempenho de cada candidato.</div>
+        <div>Este site não tem relação com a Meta, o Facebook, o Instagram ou o Google.</div>
+        <div>Dúvidas e reembolso: <a href="https://viasaber.com.br/#contato" class="underline hover:text-white">formulário de suporte da Via Saber</a></div>
+        <div>&copy; <span id="year"></span> Mapas de Aprovação CNH · Todos os direitos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CTA fixo mobile -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="#preco" class="btn btn-verde btn-pulse w-full !py-3.5 text-[14px] uppercase tracking-wide !whitespace-nowrap">Quero meus 50 mapas · R$ 47,90</a>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const obs=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');obs.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+    document.querySelectorAll('.faq-btn').forEach(b=>b.addEventListener('click',()=>{const c=b.nextElementSibling,i=b.querySelector('.faq-icon'),open=c.style.maxHeight&&c.style.maxHeight!=='0px';document.querySelectorAll('.faq-content').forEach(x=>x.style.maxHeight='0px');document.querySelectorAll('.faq-icon').forEach(x=>x.textContent='+');if(!open){c.style.maxHeight=c.scrollHeight+'px';i.textContent='−';}}));
+    /* Âncoras internas. Para #preco, o bloco do preço + botão para CENTRALIZADO na tela
+       (no celular, se não couber, encosta no topo) e o card acende ao chegar. */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const id=a.getAttribute('href'); if(id.length<2) return;
+      const el=document.querySelector(id); if(!el) return;
+      e.preventDefault();
+      const r=el.getBoundingClientRect();
+      let top=r.top+window.scrollY-20;
+      if(id==='#preco'){ const folga=(window.innerHeight-r.height)/2; top=r.top+window.scrollY-Math.max(20,folga); }
+      window.scrollTo({top:top,behavior:'smooth'});
+      if(id==='#preco'){
+        const card=document.getElementById('preco-card');
+        let t; const acender=()=>{ clearTimeout(t); t=setTimeout(()=>{ window.removeEventListener('scroll',acender); card.classList.remove('chegou'); void card.offsetWidth; card.classList.add('chegou'); },120); };
+        window.addEventListener('scroll',acender,{passive:true}); acender();
+      }
+    }));
+    function slide(d,id){var c=document.getElementById(id||'car');if(c.empurrar)c.empurrar(d);}
+    (function(){
+      var st=document.getElementById('stickyCta'), oferta=document.getElementById('oferta');
+      window.addEventListener('scroll',function(){
+        var passouHero=window.scrollY>640;
+        var r=oferta.getBoundingClientRect();
+        var naOferta=r.top<window.innerHeight&&r.bottom>0;
+        if(passouHero&&!naOferta){ st.classList.add('on'); } else { st.classList.remove('on'); }
+      },{passive:true});
+      /* ============ MOTOR DOS CARROSSÉIS ============
+         Roda em transform (translate3d), não em scrollLeft: o compositor move a
+         faixa inteira de uma vez, então não há repaint por quadro nem aquele
+         descolamento entre o topo e o rodapé do mapa. Pausa só no arrasto e na
+         seta; rolar a página com o cursor em cima NÃO pausa mais. */
+      var GAP=16;
+      document.querySelectorAll('.carousel[data-auto]').forEach(function(c){
+        var track=document.createElement('div'); track.className='track';
+        while(c.firstChild){ track.appendChild(c.firstChild); }
+        c.appendChild(track); c.classList.add('gpu');
+        var originais=Array.prototype.slice.call(track.children);
+        originais.forEach(function(s){ track.appendChild(s.cloneNode(true)); });
+
+        var wide=c.classList.contains('wide');
+        /* A fração vem da largura do PRÓPRIO carrossel, não da janela: com zoom
+           alto ou tela menor a janela encolhe e a conta pela viewport escolhia o
+           breakpoint errado, deixando os slides grandes demais. */
+        function fracao(){
+          var w=c.clientWidth||window.innerWidth;
+          if(wide) return w<620?0.88:(w<980?0.56:0.44);
+          return w<620?0.72:(w<980?0.34:0.25);
+        }
+        var largura=0, ciclo=0;
+        function medir(){
+          var nova=Math.round(c.clientWidth*fracao());
+          if(nova===largura) return;
+          largura=nova;
+          c.style.setProperty('--sw',largura+'px');
+          ciclo=originais.length*(largura+GAP);
+        }
+        medir();
+        window.addEventListener('resize',medir,{passive:true});
+        window.addEventListener('load',medir);
+        if(window.ResizeObserver){ new ResizeObserver(medir).observe(c); }
+
+        var x=0, speed=parseFloat(c.getAttribute('data-auto'))||40;
+        var paused=false, resumeT=null, last=null, empurrao=0;
+        function pausar(){ paused=true; if(resumeT){clearTimeout(resumeT);resumeT=null;} }
+        function voltarLogo(){ if(resumeT)clearTimeout(resumeT); resumeT=setTimeout(function(){paused=false;},2000); }
+        c.empurrar=function(d){ empurrao+=d*(largura+GAP); pausar(); voltarLogo(); };
+
+        var arrastando=false, x0=0, ini=0, moveu=false;
+        c.addEventListener('pointerdown',function(e){
+          arrastando=true; moveu=false; x0=e.clientX; ini=x; pausar();
+          c.style.cursor='grabbing'; try{ c.setPointerCapture(e.pointerId); }catch(_){}
+        });
+        c.addEventListener('pointermove',function(e){
+          if(!arrastando) return;
+          var dx=e.clientX-x0; if(Math.abs(dx)>3) moveu=true;
+          x=ini-dx;
+        });
+        function soltar(){ if(!arrastando)return; arrastando=false; c.style.cursor=''; voltarLogo(); }
+        c.addEventListener('pointerup',soltar); c.addEventListener('pointercancel',soltar);
+        c.addEventListener('click',function(e){ if(moveu){ e.preventDefault(); e.stopPropagation(); } },true);
+        c.addEventListener('dragstart',function(e){ e.preventDefault(); });
+
+        function tick(ts){
+          if(last===null) last=ts;
+          var dt=(ts-last)/1000; last=ts;
+          if(dt>0 && dt<0.5 && !arrastando){
+            if(!paused) x+=speed*dt;
+            if(empurrao!==0){
+              var passo=Math.sign(empurrao)*Math.min(Math.abs(empurrao), 900*dt);
+              x+=passo; empurrao-=passo;
+              if(Math.abs(empurrao)<0.5) empurrao=0;
+            }
+          }
+          if(ciclo>0){ while(x>=ciclo) x-=ciclo; while(x<0) x+=ciclo; }
+          track.style.transform='translate3d('+(-x)+'px,0,0)';
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    })();
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1400625281540084&ev=PageView&noscript=1"
+    alt=""></noscript>
+  <!-- End Meta Pixel Code (noscript) -->
+
+  <!-- Evento InitiateCheckout: dispara quando o visitante clica no botao do checkout -->
+  <script>
+    (function(){
+      document.addEventListener('click', function(e){
+        var a = e.target.closest && e.target.closest('a[href*="payfast.greenn.com.br"]');
+        if(!a) return;
+        if(typeof fbq === 'function'){
+          fbq('track','InitiateCheckout',{content_name:'Mapas de Aprovacao CNH',value:47.90,currency:'BRL'});
+        }
+      }, true);
+    })();
+  </script>
+</body>
+</html>
