@@ -265,6 +265,14 @@
     @media (max-width:900px){.who{grid-template-columns:1fr 1fr}.who-c,.who-c:nth-child(4){grid-column:auto}.who-c:last-child{grid-column:1 / -1}}
     @media (max-width:560px){.who{grid-template-columns:1fr}.who-c:last-child{grid-column:auto}}
 
+    /* ============ NA PRÁTICA (conversas) ============ */
+    .chats{display:grid;grid-template-columns:repeat(2,minmax(0,330px));gap:28px;justify-content:center;margin-top:48px}
+    .chats figure{margin:0}
+    .chats img{width:100%;border-radius:22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.45)}
+    .chats figcaption{font-size:13px;font-weight:700;color:#C3C8CE;text-align:center;margin-top:12px}
+    .note{font-size:12px;color:#8D939A;text-align:center;margin-top:20px}
+    @media (max-width:720px){.chats{grid-template-columns:minmax(0,320px)}}
+
     /* ============ PASSOS ============ */
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px;counter-reset:s}
     .step{position:relative;padding:28px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
@@ -566,6 +574,22 @@
         <p class="disclaim">Material de estudo independente, sem vínculo com o Detran.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= 7b. NA PRÁTICA ================= -->
+<section class="dark">
+  <div class="narrow center rv">
+    <span class="eyebrow">Na prática</span>
+    <h2>Um tema por folha, <span class="hl">fácil de mostrar</span> e de entender</h2>
+    <p class="lead">É assim que os mapas circulam entre quem está estudando pra prova: um print, duas miniquestões e o assunto resolvido.</p>
+  </div>
+  <div class="wrap">
+    <div class="chats">
+      <figure class="rv"><img src="img/zap-1-mapas-na-mesa.webp" alt="Conversa de WhatsApp mostrando os mapas de velocidades e de placas de regulamentação impressos, um tema por folha" width="828" height="1483" loading="lazy"><figcaption>Um tema por folha</figcaption></figure>
+      <figure class="rv"><img src="img/zap-2-mapa-velocidades.webp" alt="Conversa de WhatsApp com o mapa 09 de velocidades e a resposta certa nas duas miniquestões" width="828" height="1483" loading="lazy"><figcaption>As miniquestões em ação</figcaption></figure>
+    </div>
+    <p class="note">Conversas ilustrativas, criadas para mostrar o uso do material.</p>
   </div>
 </section>
 
