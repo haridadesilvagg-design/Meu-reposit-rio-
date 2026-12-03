@@ -649,9 +649,9 @@
 
       <div class="pcard rv" id="preco-card">
         <span class="ribbon">Oferta de lançamento</span>
-        <p class="from">De <s>R$ 285</s> <span class="off">83% OFF</span></p>
+        <p class="from">De <s>R$ 285</s> <span class="off">93% OFF</span></p>
         <p class="por">Hoje, com tudo incluso, por</p>
-        <p class="price"><small>R$</small>47,90</p>
+        <p class="price"><small>R$</small>19,90</p>
         <p class="how">à vista no Pix ou em até 3x no cartão</p>
         <a class="btn btn-block" id="checkout" href="https://payfast.greenn.com.br/jaupsdv/offer/Oeuaqm?b_id_1=rdzktm2">Quero meus 50 mapas agora <svg><use href="#i-arrow"/></svg></a>
         <ul>
@@ -712,7 +712,7 @@
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#oferta">Quero meus 50 mapas · R$ 47,90</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#oferta">Quero meus 50 mapas · R$ 19,90</a></div>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -781,7 +781,7 @@
   // Pixel: InitiateCheckout no clique do checkout
   document.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('a[href*="payfast.greenn.com.br"]');
-    if (a && typeof fbq === 'function') fbq('track','InitiateCheckout',{content_name:'Mapas de Aprovacao CNH',value:47.90,currency:'BRL'});
+    if (a && typeof fbq === 'function') fbq('track','InitiateCheckout',{content_name:'Mapas de Aprovacao CNH',value:19.90,currency:'BRL'});
   }, true);
 </script>
 </body>
