@@ -30,6 +30,10 @@ function placa(spec) {
     case 'obrig': return circ(g(arg));
     case 'reg': return circ(txt(arg, arg.length > 2 ? 26 : 34));
     case 'vel': return circ(txt(arg, 34, 58) + `<text x="50" y="76" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#111">km/h</text>`);
+    case 'proibtxt': return circ(txt(arg, 46, 66) + `<line x1="20" y1="20" x2="80" y2="80" stroke="${V}" stroke-width="9"/>`);
+    case 'proibx': return circ(txt(arg, 46, 66) + `<line x1="20" y1="20" x2="80" y2="80" stroke="${V}" stroke-width="9"/><line x1="80" y1="20" x2="20" y2="80" stroke="${V}" stroke-width="9"/>`);
+    case 'altura': return circ(txt(arg, 20, 57) + `<path d="M50 14 L42 24 H58 Z M50 86 L42 76 H58 Z" fill="#111"/>`);
+    case 'largura': return circ(txt(arg, 20, 57) + `<path d="M14 50 L24 42 V58 Z M86 50 L76 42 V58 Z" fill="#111"/>`);
     case 'circ': return `<svg class="placa" viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="#fff" stroke="${V}" stroke-width="9"/></svg>`;
     case 'adv': return `<svg class="placa" viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="64" rx="5" transform="rotate(45 50 50)" fill="${A}" stroke="#111" stroke-width="4"/>${arg ? `<g transform="translate(29 29) scale(1.75)" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${miolo(arg)}</g>` : ''}</svg>`;
     case 'pare': return `<svg class="placa" viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="${V}" stroke="#fff" stroke-width="4"/><text x="50" y="61" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="#fff">PARE</text></svg>`;

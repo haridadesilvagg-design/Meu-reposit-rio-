@@ -179,6 +179,7 @@ button{font:inherit;color:inherit}
   .web .chk b,.web .dias b{font-size:18px}
   .web .chk span,.web .dias small{font-size:15px}
   .web .par{flex-wrap:wrap;gap:10px}
+  .web .par .x{display:none}
   .web .pp .placa{width:84px;height:84px}
   .web .pp b{font-size:18px}.web .pp span{font-size:14px}
   .web .caixa.clara h4{font-size:17px;margin:-12px -14px 0;padding:10px 14px}

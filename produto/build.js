@@ -86,7 +86,7 @@ const indice = documento({
     <p class="dica">Comece pelo plano de 7 dias e feche com o simulado.</p>
     <div class="botoes">
       <a class="btn" href="simulado/index.html">Bônus 01 · Simulado Estilo Prova Real</a>
-      ${bonus.paginas.map((b) => `<a class="btn sec" href="bonus/${pad(b.n)}.html">Bônus ${pad(b.n)} · ${esc(b.titulo)}</a>`).join('')}
+      ${bonus.paginas.filter((b) => b.n !== 1).map((b) => `<a class="btn sec" href="bonus/${pad(b.n)}.html">Bônus ${pad(b.n)} · ${esc(b.titulo)}</a>`).join('')}
       <a class="btn sec" id="pdf" href="pdf/mapas-de-aprovacao-cnh.pdf">PDF A4 para imprimir</a>
     </div>
     ${secoes}
@@ -103,7 +103,7 @@ if (fs.existsSync(path.join(__dirname, 'src', 'simulado'))) {
   const faltando = banco.filter((q) => !titulos[q.mapa]).map((q) => q.mapa);
   if (faltando.length) console.warn('Simulado aponta para mapas que ainda não existem:', [...new Set(faltando)].join(', '));
   fs.writeFileSync(path.join(DIST, 'simulado', 'banco.js'),
-    'window.BANCO=' + JSON.stringify(banco) + ';window.TITULOS=' + JSON.stringify(titulos) + ';');
+    'window.BANCO=' + JSON.stringify(banco) + ';window.PROPORCAO=' + JSON.stringify(banco.PROPORCAO) + ';window.TITULOS=' + JSON.stringify(titulos) + ';');
 }
 
 console.log(`OK: ${mapas.length} mapas (${mapas.map((m) => m.n).join(', ')}), ${bonus.paginas.length} bônus em páginas.`);
