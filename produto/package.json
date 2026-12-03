@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "gerar": "node build.js && node render.js",
+    "publicar": "node -e \"const fs=require('fs');fs.rmSync('../area-do-aluno',{recursive:true,force:true});fs.cpSync('dist','../area-do-aluno',{recursive:true,filter:s=>!/img\\/(mapa-|bonus-p).*\\.png$/.test(s)})\""
   },
   "keywords": [],
   "author": "",

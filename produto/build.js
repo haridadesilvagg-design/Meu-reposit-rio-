@@ -106,4 +106,9 @@ if (fs.existsSync(path.join(__dirname, 'src', 'simulado'))) {
     'window.BANCO=' + JSON.stringify(banco) + ';window.PROPORCAO=' + JSON.stringify(banco.PROPORCAO) + ';window.TITULOS=' + JSON.stringify(titulos) + ';');
 }
 
+
+// Hospedagem: fora do Google e sem listagem
+fs.writeFileSync(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+fs.writeFileSync(path.join(DIST, 'vercel.json'), JSON.stringify({ headers: [{ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] }, null, 2));
+
 console.log(`OK: ${mapas.length} mapas (${mapas.map((m) => m.n).join(', ')}), ${bonus.paginas.length} bônus em páginas.`);
