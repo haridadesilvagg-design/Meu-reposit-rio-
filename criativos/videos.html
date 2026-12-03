@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:'Archivo',sans-serif;background:#040c06}
+#v{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff;background:radial-gradient(circle at 50% 55%,#1f6b3a 0%,#0d3b1f 45%,#040c06 100%)}
+#v:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(34,197,94,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,197,94,.07) 1px,transparent 1px);background-size:44px 44px}
+.x{position:absolute;opacity:0;will-change:transform,opacity}
+.t{font-family:'Anton';font-weight:400;line-height:1.02;letter-spacing:.3px;text-align:center;left:50px;right:50px}
+.g{color:#22C55E}.y{color:#F2B705}.r{color:#FF5A5A}
+.marca{left:0;right:0;top:110px;display:flex;align-items:center;justify-content:center;gap:14px;opacity:1}
+.marca b{font-family:'Anton';font-weight:400;font-size:52px;letter-spacing:.5px}
+.marca b i{font-style:normal;color:#22C55E}
+.cel{background:#0b0b0b;padding:14px;border-radius:64px;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 4px #2b2b2b inset}
+.cel .tela{width:100%;height:100%;border-radius:50px;overflow:hidden;position:relative;background:#fff}
+.cel .tela img{position:absolute;left:0;top:0;width:100%}
+.cel:before{content:"";position:absolute;top:30px;left:50%;width:130px;height:18px;margin-left:-65px;background:#0b0b0b;border-radius:10px;z-index:3}
+.legenda{left:60px;right:60px;bottom:150px;text-align:center}
+.legenda span{display:inline-block;background:#fff;color:#111;font-weight:900;font-size:50px;line-height:1.2;padding:18px 30px;border-radius:20px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.legenda span em{font-style:normal;color:#1E8E3E}
+.pg{width:420px;border-radius:10px;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.toque{width:120px;height:120px;border-radius:50%;border:8px solid #F2B705;background:rgba(242,183,5,.25)}
+.cta{left:60px;right:60px;bottom:120px;background:#22C55E;color:#04210f;border-radius:30px;padding:34px 40px;text-align:center}
+.cta b{display:block;font-weight:900;font-size:44px}
+.cta span{display:block;font-family:'Anton';font-size:110px;line-height:1}
+.cta small{display:block;font-weight:800;font-size:32px;margin-top:6px}
+.relogio{background:#111;color:#fff;border-radius:22px;padding:14px 26px;font-family:'Anton';font-size:70px;display:flex;align-items:center;gap:14px;border:4px solid #F2B705}
+</style></head><body><div id="v"></div>
+<script>
+const V = new URLSearchParams(location.search).get('v') || '1';
+const A = 'assets/';
+const ease = (x) => x < 0 ? 0 : x > 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const vol = '<svg width="66" height="66" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#22C55E" stroke-width="11"/><circle cx="50" cy="52" r="11" fill="#22C55E"/><path d="M10 50 L39 52 M90 50 L61 52 M50 63 L50 92" stroke="#22C55E" stroke-width="10" stroke-linecap="round"/></svg>';
+const v = document.getElementById('v');
+const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); const n = d.firstChild; v.appendChild(n); return n; };
+const itens = []; // [elemento, inicio, fim, animação]
+function cena(node, ini, fim, anim = 'sobe') { itens.push([node, ini, fim, anim]); return node; }
+
+el(`<div class="x marca">${vol}<b>MAPAS DE APROVAÇÃO <i>CNH</i></b></div>`);
+const PH = { w: 600, h: 1298 };
+function celular(top, conteudo) {
+  return el(`<div class="x cel" style="left:${(1080 - PH.w) / 2}px;top:${top}px;width:${PH.w}px;height:${PH.h}px"><div class="tela">${conteudo}</div></div>`);
+}
+
+if (V === '1') {
+  // VÍDEO 1: estudar pelo celular
+  const tel = celular(560, `<img id="scr" src="${A}m14-full.png"><img id="q1" src="${A}m14-quiz.png" style="opacity:0"><img id="q2" src="${A}m14-acerto.png" style="opacity:0">`);
+  cena(tel, 0, 9.2, 'cel');
+  cena(el(`<div class="x t" style="top:220px;font-size:112px">PARE DE DECORAR<br><span class="y">APOSTILA</span> PRA TEÓRICA</div>`), 0, 2.8);
+  cena(el(`<div class="x legenda"><span>1 mapa por tema.<br><em>O que cai, em uma página.</em></span></div>`), 2.8, 6);
+  cena(el(`<div class="x t" style="top:250px;font-size:84px">A PROVA INTEIRA<br>NO <span class="g">CELULAR</span></div>`), 2.8, 6);
+  cena(el(`<div class="x t" style="top:250px;font-size:84px">RESPONDE E JÁ VÊ<br>SE <span class="g">ACERTOU</span></div>`), 6, 9.2);
+  const toque = cena(el(`<div class="x toque" style="left:${(1080 - PH.w) / 2 + 400}px;top:${560 + 610}px"></div>`), 7.3, 8.1, 'pulso');
+  cena(el(`<div class="x legenda"><span>300 miniquestões<br><em>no estilo da prova</em></span></div>`), 6, 9.2);
+  const pgs = ['mapa-09', 'mapa-23', 'mapa-32', 'mapa-44'].map((m, k) =>
+    cena(el(`<img class="x pg" src="${A}${m}.png" style="left:${70 + k * 160}px;top:${640 + (k % 2) * 60}px">`), 9.2 + k * 0.15, 12.2, 'leque' + k));
+  cena(el(`<div class="x t" style="top:250px;font-size:120px"><span class="y">50 MAPAS</span><br>+ 4 BÔNUS</div>`), 9.2, 12.2);
+  cena(el(`<div class="x legenda"><span>Simulado, placas, plano<br><em>de 7 dias e checklist</em></span></div>`), 9.4, 12.2);
+  cena(el(`<img class="x" src="${A}capa-mapas-cnh-1200.png" style="left:110px;top:330px;width:860px;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)">`), 12.2, 15.1, 'zoom');
+  cena(el(`<div class="x cta"><b>Tudo isso por</b><span>R$ 19,90</span><small>Toque em Saiba mais</small></div>`), 12.5, 15.1);
+  window.extra = (t) => {
+    const scr = document.getElementById('scr');
+    const s = ease((t - 3) / 2.8); scr.style.transform = `translateY(${-s * 1500}px)`;
+    document.getElementById('q1').style.opacity = t >= 6 && t < 7.7 ? 1 : 0;
+    document.getElementById('q2').style.opacity = t >= 7.7 ? 1 : 0;
+  };
+} else {
+  // VÍDEO 2: o simulado
+  const tel = celular(600, `<img id="s1" src="${A}sim-prova.png"><img id="s2" src="${A}sim-aprovado.png" style="opacity:0"><img id="s3" src="${A}sim-gabarito.png" style="opacity:0">`);
+  cena(tel, 0, 12, 'cel');
+  cena(el(`<div class="x t" style="top:210px;font-size:104px">VOCÊ PASSARIA NA<br>PROVA DO <span class="y">DETRAN</span> HOJE?</div>`), 0, 3);
+  const rel = cena(el(`<div class="x relogio" style="right:70px;top:540px"><span id="rel">40:00</span></div>`), 0.4, 6, 'sobe');
+  cena(el(`<div class="x t" style="top:250px;font-size:84px">SIMULE A PROVA<br><span class="g">ANTES DA PROVA</span></div>`), 3, 6);
+  cena(el(`<div class="x legenda"><span>30 questões · 40 minutos<br><em>aprova com 21 acertos</em></span></div>`), 3, 6);
+  cena(el(`<div class="x t" style="top:250px;font-size:84px">VÊ ONDE ESTÁ<br><span class="g">FORTE E FRACO</span></div>`), 6, 9);
+  cena(el(`<div class="x legenda"><span>Resultado por disciplina</span></div>`), 6, 9);
+  cena(el(`<div class="x t" style="top:250px;font-size:84px">ERROU? ELE DIZ<br><span class="r">QUAL MAPA RELER</span></div>`), 9, 12);
+  cena(el(`<div class="x legenda"><span>Gabarito comentado<br><em>questão por questão</em></span></div>`), 9, 12);
+  cena(el(`<img class="x" src="${A}capa-mapas-cnh-1200.png" style="left:110px;top:330px;width:860px;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.6)">`), 12, 15.1, 'zoom');
+  cena(el(`<div class="x cta"><b>Simulado + 50 mapas + 3 bônus</b><span>R$ 19,90</span><small>Toque em Saiba mais</small></div>`), 12.3, 15.1);
+  window.extra = (t) => {
+    document.getElementById('s1').style.opacity = t < 6 ? 1 : 0;
+    document.getElementById('s2').style.opacity = t >= 6 && t < 9 ? 1 : 0;
+    document.getElementById('s3').style.opacity = t >= 9 ? 1 : 0;
+    const seg = Math.max(0, 2400 - Math.floor(t * 61));
+    document.getElementById('rel').textContent = String(Math.floor(seg / 60)).padStart(2, '0') + ':' + String(seg % 60).padStart(2, '0');
+  };
+}
+
+window.render = (t) => {
+  for (const [n, a, b, anim] of itens) {
+    const ent = ease((t - a) / 0.4), sai = b < 15 ? ease((t - b + 0.3) / 0.3) : 0;
+    const vis = t >= a - 0.01 && t < b + 0.01;
+    let op = vis ? Math.min(ent, 1 - sai) : 0, tr = '';
+    if (anim === 'sobe') tr = `translateY(${(1 - ent) * 60}px)`;
+    if (anim === 'cel') { op = vis ? (a === 0 ? 1 : ent) * (1 - sai) : 0; tr = `translateY(${(1 - ease(t / 0.6)) * 400}px) rotate(${-2 + Math.sin(t * 0.8) * 1.2}deg)`; }
+    if (anim === 'zoom') tr = `scale(${0.85 + 0.15 * ent + 0.03 * Math.max(0, t - a - 0.4)})`;
+    if (anim === 'pulso') { const k = ((t - a) % 0.8) / 0.8; tr = `scale(${0.6 + k * 0.6})`; op = vis ? 1 - k * 0.7 : 0; }
+    if (anim.startsWith('leque')) { const k = +anim.slice(5); tr = `translateY(${(1 - ent) * 500}px) rotate(${(-12 + k * 8) * ent}deg)`; }
+    n.style.opacity = op; n.style.transform = tr;
+  }
+  if (window.extra) window.extra(t);
+};
+render(0);
+</script></body></html>
