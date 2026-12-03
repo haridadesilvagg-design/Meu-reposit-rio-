@@ -290,6 +290,12 @@
     .row svg{flex:none;width:20px;height:20px;color:var(--green);margin-top:1px}
     .row small{display:block;color:var(--muted);font-weight:500;font-size:13px}
     .row .v{white-space:nowrap;color:var(--muted)}
+    .row .th{flex:none;width:56px;height:84px;object-fit:cover;border-radius:6px;box-shadow:0 6px 14px rgba(0,0,0,.18);border:1px solid var(--line)}
+    .row .th.q{width:76px;height:76px}
+    .row span:first-child{align-items:center!important;gap:14px!important}
+    .row .ok{display:flex;align-items:center;gap:4px;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--green);margin-bottom:2px}
+    .row .ok svg{width:14px!important;height:14px!important;margin:0!important}
+    .row .v{align-self:center}
     .row.total{margin-top:auto;border-bottom:0;font-size:17px;font-weight:800;padding-top:20px}
     .row.total .v{color:var(--text);text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
     .pcard{position:relative;background:var(--ink);color:#fff;border-radius:26px;padding:36px 32px;text-align:center;box-shadow:0 40px 80px -30px rgba(22,163,74,.55);border:2px solid var(--green-2);transition:box-shadow .4s ease}
@@ -639,11 +645,11 @@
     <div class="offer">
       <div class="stackv rv">
         <h3>Tudo o que você recebe</h3>
-        <div class="row"><span><svg><use href="#i-check"/></svg><span>Mapas de Aprovação CNH<small>50 mapas, 1 por tema, com 300 miniquestões</small></span></span><span class="v">R$ 97</span></div>
-        <div class="row"><span><svg><use href="#i-check"/></svg><span>Bônus 01 · Simulado Estilo Prova Real<small>30 questões, 40 minutos, gabarito comentado</small></span></span><span class="v">R$ 97</span></div>
-        <div class="row"><span><svg><use href="#i-check"/></svg><span>Bônus 02 · Placas que Mais Confundem</span></span><span class="v">R$ 47</span></div>
-        <div class="row"><span><svg><use href="#i-check"/></svg><span>Bônus 03 · Plano de Revisão de 7 Dias</span></span><span class="v">R$ 27</span></div>
-        <div class="row"><span><svg><use href="#i-check"/></svg><span>Bônus 04 · Checklist do Dia da Prova</span></span><span class="v">R$ 17</span></div>
+        <div class="row"><span><img class="th q" src="img/stack-produto.webp" alt="Capa: Mapas de Aprovação CNH" width="76" height="76" loading="lazy"><span><em class="ok"><svg><use href="#i-check"/></svg>Incluso</em>Mapas de Aprovação CNH<small>50 mapas, 1 por tema, com 300 miniquestões</small></span></span><span class="v">R$ 97</span></div>
+        <div class="row"><span><img class="th" src="img/stack-bonus-01.webp" alt="Capa: Simulado Estilo Prova Real" width="56" height="84" loading="lazy"><span><em class="ok"><svg><use href="#i-check"/></svg>Incluso</em>Bônus 01 · Simulado Estilo Prova Real<small>30 questões, 40 minutos, gabarito comentado</small></span></span><span class="v">R$ 97</span></div>
+        <div class="row"><span><img class="th" src="img/stack-bonus-02.webp" alt="Capa: Placas que Mais Confundem" width="56" height="84" loading="lazy"><span><em class="ok"><svg><use href="#i-check"/></svg>Incluso</em>Bônus 02 · Placas que Mais Confundem</span></span><span class="v">R$ 47</span></div>
+        <div class="row"><span><img class="th" src="img/stack-bonus-03.webp" alt="Capa: Plano de Revisão de 7 Dias" width="56" height="84" loading="lazy"><span><em class="ok"><svg><use href="#i-check"/></svg>Incluso</em>Bônus 03 · Plano de Revisão de 7 Dias</span></span><span class="v">R$ 27</span></div>
+        <div class="row"><span><img class="th" src="img/stack-bonus-04.webp" alt="Capa: Checklist do Dia da Prova" width="56" height="84" loading="lazy"><span><em class="ok"><svg><use href="#i-check"/></svg>Incluso</em>Bônus 04 · Checklist do Dia da Prova</span></span><span class="v">R$ 17</span></div>
         <div class="row total"><span>Valor total</span><span class="v">R$ 285</span></div>
       </div>
 
@@ -653,7 +659,7 @@
         <p class="por">Hoje, com tudo incluso, por</p>
         <p class="price"><small>R$</small>19,90</p>
         <p class="how">à vista no Pix ou em até 3x no cartão</p>
-        <a class="btn btn-block" id="checkout" href="https://payfast.greenn.com.br/jaupsdv/offer/Oeuaqm?b_id_1=rdzktm2">Quero meus 50 mapas agora <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-block" id="checkout" href="https://pay.celetus.com/NXMXQIQH">Quero meus 50 mapas agora <svg><use href="#i-arrow"/></svg></a>
         <ul>
           <li><svg><use href="#i-check"/></svg>Acesso imediato no celular e no computador</li>
           <li><svg><use href="#i-check"/></svg>Versão A4 para imprimir liberada a partir do 8º dia</li>
@@ -780,7 +786,7 @@
 
   // Pixel: InitiateCheckout no clique do checkout
   document.addEventListener('click', function(e){
-    var a = e.target.closest && e.target.closest('a[href*="payfast.greenn.com.br"]');
+    var a = e.target.closest && e.target.closest('a[href*="pay.celetus.com"]');
     if (a && typeof fbq === 'function') fbq('track','InitiateCheckout',{content_name:'Mapas de Aprovacao CNH',value:19.90,currency:'BRL'});
   }, true);
 </script>
