@@ -1,5 +1,5 @@
 import type { Config, Context } from "@netlify/functions";
-import { gifts, checkouts, media, PRESETS, MUSIC_IDS, EXTRA_IDS, priceCents, newId, json, pagbankBase, type Gift } from "../lib/shared.mts";
+import { gifts, media, PRESETS, MUSIC_IDS, EXTRA_IDS, priceCents, newId, json, mpBase, mpToken, type Gift } from "../lib/shared.mts";
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const ytOk = (u: string) => /(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/.test(u);
@@ -46,7 +46,7 @@ export default async (req: Request, context: Context) => {
     if (!(await m.getMetadata(k))) return json({ error: "Um dos arquivos não chegou. Tente de novo." }, 400);
   }
 
-  const token = Netlify.env.get("PAGBANK_TOKEN");
+  const token = mpToken();
   if (!token) return json({ error: "O pagamento ainda não está configurado nesta loja. Tente mais tarde." }, 503);
 
   const id = newId();
@@ -58,35 +58,34 @@ export default async (req: Request, context: Context) => {
   };
 
   const origin = Netlify.env.get("PUBLIC_URL") || new URL(req.url).origin;
-  const hook = `${origin}/api/pagbank/webhook`;
+  const back = `${origin}/criar/?pedido=${id}`;
   const payload = {
-    reference_id: id,
-    // ISO-8601 no horário de Brasília (ex.: 2026-12-06T10:00:00-03:00), 2 dias para pagar
-    expiration_date: new Date(Date.now() + 2 * 86400e3 - 3 * 3600e3).toISOString().replace(/\.\d{3}Z$/, "-03:00"),
-    customer_modifiable: true,
-    items: [{ reference_id: "presente", name: "Presente digital Snow love", quantity: 1, unit_amount: amount }],
-    payment_methods: [{ type: "PIX" }, { type: "CREDIT_CARD" }],
-    soft_descriptor: "SNOWLOVE",
-    redirect_url: `${origin}/criar/?pedido=${id}`,
-    return_url: `${origin}/criar/`,
-    notification_urls: [hook],
-    payment_notification_urls: [hook],
+    external_reference: id,
+    items: [{ id: "presente", title: "Presente digital Snow love", quantity: 1, unit_price: amount / 100, currency_id: "BRL" }],
+    payer: { email },
+    back_urls: { success: back, pending: back, failure: back },
+    auto_return: "approved",
+    notification_url: `${origin}/api/mp/webhook`,
+    statement_descriptor: "SNOWLOVE",
+    // boleto fica de fora: o presente precisa sair na hora
+    payment_methods: { excluded_payment_types: [{ id: "ticket" }] },
+    expires: true,
+    expiration_date_to: new Date(Date.now() + 2 * 86400e3 - 3 * 3600e3).toISOString().replace(/Z$/, "-03:00"),
   };
 
-  const r = await fetch(`${pagbankBase()}/checkouts`, {
+  const r = await fetch(`${mpBase()}/checkout/preferences`, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Accept: "application/json" },
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-Idempotency-Key": id },
     body: JSON.stringify(payload),
   });
   const out: any = await r.json().catch(() => null);
-  const payUrl = out?.links?.find?.((l: any) => l.rel === "PAY")?.href;
+  const payUrl = out?.init_point;
   if (!r.ok || !payUrl) {
-    console.error("PagBank checkout falhou", r.status, JSON.stringify(out)?.slice(0, 800));
+    console.error("Mercado Pago preferência falhou", r.status, JSON.stringify(out)?.slice(0, 800));
     return json({ error: "Não conseguimos abrir o pagamento agora. Tente de novo em instantes." }, 502);
   }
-  gift.checkoutId = out.id; gift.payUrl = payUrl;
+  gift.preferenceId = out.id; gift.payUrl = payUrl;
   await gifts().setJSON(id, gift);
-  if (out.id) await checkouts().set(out.id, id);
   return json({ id, payUrl });
 };
 

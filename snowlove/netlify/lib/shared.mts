@@ -2,7 +2,6 @@ import { getStore } from "@netlify/blobs";
 
 export const gifts = () => getStore({ name: "gifts", consistency: "strong" });
 export const media = () => getStore("media");
-export const checkouts = () => getStore({ name: "checkouts", consistency: "strong" });
 
 export const PRESETS: Record<string, { monogram: boolean }> = {
   "xmas-north-pole-letter": { monogram: true },
@@ -35,12 +34,16 @@ export function newId(len = 14) {
 export const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
-export function pagbankBase() {
-  const override = Netlify.env.get("PAGBANK_API_BASE"); // só para testes locais
-  if (override) return override.replace(/\/$/, "");
-  return (Netlify.env.get("PAGBANK_ENV") || "production").toLowerCase() === "sandbox"
-    ? "https://sandbox.api.pagseguro.com"
-    : "https://api.pagseguro.com";
+export function mpBase() {
+  const override = Netlify.env.get("MP_API_BASE"); // só para testes locais
+  return (override || "https://api.mercadopago.com").replace(/\/$/, "");
+}
+export const mpToken = () => Netlify.env.get("MP_ACCESS_TOKEN") || "";
+
+export async function mpGet(path: string) {
+  const r = await fetch(`${mpBase()}${path}`, { headers: { Authorization: `Bearer ${mpToken()}`, Accept: "application/json" } });
+  if (!r.ok) { console.error("Mercado Pago GET falhou", path, r.status); return null; }
+  return r.json();
 }
 
 export type Gift = {
@@ -51,9 +54,9 @@ export type Gift = {
   email: string;
   amount: number;
   extras: string[];
-  checkoutId?: string;
+  preferenceId?: string;
   payUrl?: string;
-  orderId?: string;
+  paymentId?: string;
   data: {
     preset: string; to: string; from: string; cover: string; letter: string; signoff: string;
     photos: { key: string; caption: string }[];
@@ -62,28 +65,21 @@ export type Gift = {
   };
 };
 
-/* Marca como pago a partir de um objeto de pedido do PagBank (webhook ou consulta). */
-export async function applyOrder(order: any): Promise<boolean> {
-  if (!order || typeof order !== "object") return false;
-  const charges: any[] = Array.isArray(order.charges) ? order.charges : [];
-  const paid = charges.some((c) => String(c?.status).toUpperCase() === "PAID");
-  if (!paid) return false;
-  let id: string | null = typeof order.reference_id === "string" ? order.reference_id : null;
+/* Marca como pago a partir de um pagamento do Mercado Pago, sempre lido da API com o nosso token. */
+export async function applyPayment(pay: any): Promise<boolean> {
+  if (!pay || pay.status !== "approved") return false;
+  const id = typeof pay.external_reference === "string" ? pay.external_reference : "";
+  if (!/^[A-Za-z0-9]{8,32}$/.test(id)) return false;
   const store = gifts();
-  let g = id ? ((await store.get(id, { type: "json" })) as Gift | null) : null;
-  if (!g && typeof order.checkout?.id === "string") {
-    const map = await checkouts().get(order.checkout.id);
-    if (map) { id = map; g = (await store.get(map, { type: "json" })) as Gift | null; }
-  }
-  if (!g || !id) return false;
-  const paidAmount = charges.filter((c) => String(c?.status).toUpperCase() === "PAID")
-    .reduce((s, c) => s + (Number(c?.amount?.value) || 0), 0);
-  if (paidAmount && paidAmount < g.amount) {
-    console.warn("valor pago menor que o esperado", id, paidAmount, g.amount);
+  const g = (await store.get(id, { type: "json" })) as Gift | null;
+  if (!g) return false;
+  const paid = Math.round(Number(pay.transaction_amount) * 100);
+  if (pay.currency_id !== "BRL" || !(paid >= g.amount)) {
+    console.warn("pagamento não confere", id, pay.id, paid, g.amount, pay.currency_id);
     return false;
   }
   if (g.status !== "paid") {
-    g.status = "paid"; g.paidAt = new Date().toISOString(); g.orderId = order.id;
+    g.status = "paid"; g.paidAt = new Date().toISOString(); g.paymentId = String(pay.id);
     await store.setJSON(id, g);
   }
   return true;

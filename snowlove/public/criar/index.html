@@ -292,7 +292,7 @@ input[type=datetime-local].inp{color-scheme:dark}
       <div class="card">
         <h2>Para onde mandamos o link?</h2>
         <div class="field"><label for="fEmail">Seu e-mail</label><input class="inp" id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com"><div class="help">Guardamos o pedido nesse e-mail caso você precise recuperar o link.</div></div>
-        <div class="pay-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pix ou cartão, no ambiente seguro do PagBank.</div>
+        <div class="pay-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pix ou cartão, no ambiente seguro do Mercado Pago.</div>
         <div class="alert" id="payErr"></div>
       </div>
     </section>
@@ -564,7 +564,7 @@ async function pay() {
 /* ---------- status do pedido ---------- */
 async function statusView(id) {
   $('#bar').remove(); const main = $('#app'); renderStepsDone();
-  main.innerHTML = `<div class="status" id="st"><div class="spin"></div><h1>Confirmando <em class="gold-text">o pagamento.</em></h1><p class="lead" style="margin:0 auto">Leva poucos segundos depois que o PagBank aprova. Pode deixar esta página aberta.</p></div>`;
+  main.innerHTML = `<div class="status" id="st"><div class="spin"></div><h1>Confirmando <em class="gold-text">o pagamento.</em></h1><p class="lead" style="margin:0 auto">Leva poucos segundos depois que o Mercado Pago aprova. Pode deixar esta página aberta.</p></div>`;
   const t0 = Date.now();
   async function poll() {
     let j = null; try { const r = await fetch('/api/gifts/' + id + '?status=1'); j = r.ok ? await r.json() : null; } catch (e) {}
