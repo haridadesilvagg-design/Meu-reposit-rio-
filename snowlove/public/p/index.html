@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Um presente para você | Snow love</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#120d10">
+<meta property="og:title" content="Você recebeu um presente">
+<meta property="og:description" content="Toque para abrir. Feito com Snow love.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23120d10'/%3E%3Cpath d='M12 4v16M5 8l14 8M5 16l14-8' stroke='%23d4b06a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app/gift.css">
+<style>
+html,body{margin:0;height:100%;background:#120d10;color:#f7f0e4;font-family:Inter,system-ui,sans-serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 30%,#3a0f1b,#120d10 70%)}
+#gift{width:100%;height:100%;max-width:520px;max-height:100%}
+@media (min-width:640px){#gift{height:min(92vh,940px);width:auto;aspect-ratio:9/19;border-radius:40px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(212,176,106,.4),0 50px 100px -30px #000}}
+.msg{text-align:center;padding:30px;max-width:360px}
+.msg h1{font-family:Fraunces,Georgia,serif;font-weight:400;font-size:1.8rem;margin:0 0 12px}
+.msg p{color:rgba(247,240,228,.7);line-height:1.6;margin:0 0 24px}
+.msg a{display:inline-block;padding:14px 26px;border-radius:999px;color:#2a1a0c;font-weight:600;text-decoration:none;background:linear-gradient(180deg,#f3dfae,#d4b06a 55%,#b98f45)}
+.spin{width:34px;height:34px;border-radius:50%;border:2px solid rgba(212,176,106,.25);border-top-color:#d4b06a;animation:s 1s linear infinite;margin:0 auto}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="stage"><div class="spin" id="spin"></div></div>
+<script src="/app/presets.js"></script>
+<script src="/app/gift.js"></script>
+<script>
+(async function () {
+  const stage = document.getElementById('stage');
+  const id = (location.pathname.split('/p/')[1] || '').replace(/\/.*/, '');
+  const fail = (t, d) => { stage.innerHTML = `<div class="msg"><h1>${t}</h1><p>${d}</p><a href="/criar/">Criar um presente</a></div>`; };
+  if (!/^[A-Za-z0-9]{8,32}$/.test(id)) return fail('Presente não encontrado', 'Confira se o link está completo.');
+  try {
+    const r = await fetch('/api/gifts/' + id);
+    if (r.status === 404) return fail('Presente não encontrado', 'Confira se o link está completo.');
+    const data = await r.json();
+    if (data.status !== 'paid') return fail('Esse presente ainda está sendo embrulhado', 'O pagamento ainda não foi confirmado. Tente de novo em alguns minutos.');
+    stage.innerHTML = '<div id="gift"></div>';
+    document.title = `Um presente para ${data.gift.to} | Snow love`;
+    SLGift.mount(document.getElementById('gift'), data.gift, {});
+  } catch (e) { fail('Não deu para abrir agora', 'Verifique a sua internet e tente de novo.'); }
+})();
+</script>
+</body>
+</html>

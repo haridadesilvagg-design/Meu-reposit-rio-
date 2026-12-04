@@ -1,0 +1,85 @@
+/* Snow love: experiência de abertura do presente */
+.slg{position:relative;width:100%;height:100%;overflow:hidden;background:#000;color:var(--ink,#222);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased;isolation:isolate}
+.slg *{box-sizing:border-box;margin:0;padding:0}
+.slg-layer{position:absolute;inset:0;width:100%;height:100%}
+.slg-cover{cursor:pointer;transition:opacity .6s}
+.slg-cover img.bg,.slg-video,.slg-cover canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slg-mono{position:absolute;transform:translate(-50%,-50%);font-family:"Mrs Saint Delafield",cursive;line-height:1;text-shadow:0 1px 0 rgba(255,235,190,.45);pointer-events:none;white-space:nowrap}
+.slg-name{position:absolute;left:0;right:0;text-align:center;font-family:"Mrs Saint Delafield",cursive;font-size:clamp(2.2rem,11cqw,3.6rem);line-height:1;pointer-events:none}
+.slg-name.caps{font-family:"Fraunces",Georgia,serif;font-size:clamp(1rem,5cqw,1.4rem);letter-spacing:.32em;text-transform:uppercase}
+.slg-ink-light .slg-name{color:#f6e7c8;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.slg-ink-dark .slg-name{color:#4a2630}
+.slg-hint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);padding:9px 18px;border-radius:999px;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.slg-ink-light .slg-hint{color:#fbeed2;background:rgba(0,0,0,.28);border:1px solid rgba(255,230,180,.35)}
+.slg-ink-dark .slg-hint{color:#3d2a2e;background:rgba(255,255,255,.45);border:1px solid rgba(60,40,40,.18)}
+.slg-hot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.slg-hot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,240,210,.85);animation:slg-ping 2.2s cubic-bezier(.2,.7,.2,1) infinite}
+.slg-ink-dark .slg-hot::after{border-color:rgba(120,70,80,.6)}
+@keyframes slg-ping{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.4);opacity:0}}
+.slg-open{opacity:0;pointer-events:none;transition:opacity .25s}
+.slg-inside{opacity:0;pointer-events:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:var(--paper);color:var(--ink);transition:opacity .8s}
+.slg-inside::-webkit-scrollbar{display:none}
+.slg.is-open .slg-inside{opacity:1;pointer-events:auto}
+.slg.is-open .slg-cover{opacity:0;pointer-events:none}
+.slg-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+
+.slg-hero{position:relative;min-height:100%;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;overflow:hidden}
+.slg-hero video,.slg-hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slg-hero video{transition:opacity .6s}
+.slg-hero .scrim{position:absolute;left:0;right:0;height:50%;transform:translateY(-8%);background:radial-gradient(closest-side,var(--scrim,transparent),transparent)}
+.slg-hero .txt{position:relative;width:100%}
+.slg-hero .closing{font-family:"Mrs Saint Delafield",cursive;font-size:clamp(2.1rem,10cqw,2.8rem);line-height:1}
+.slg-hero .date{font-family:"Fraunces",Georgia,serif;font-size:.68rem;letter-spacing:.32em;margin:12px 0 6px;opacity:.8}
+.slg-hero .to{font-family:"Mrs Saint Delafield",cursive;font-size:clamp(3.6rem,20cqw,5.4rem);line-height:1.08}
+.slg-hero .from{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:.95rem}
+.slg-hero .from::before{content:"";display:block;width:84px;height:1px;background:currentColor;opacity:.45;margin:12px auto 14px}
+.slg-hero .cue{position:absolute;bottom:5%;left:0;right:0;font-family:"Mrs Saint Delafield",cursive;font-size:1.4rem;animation:slg-bob 2s ease-in-out infinite}
+@keyframes slg-bob{50%{transform:translateY(6px)}}
+
+.slg-sec{padding:44px 22px;text-align:center;max-width:560px;margin:0 auto}
+.slg-sec h4{font-family:"Fraunces",Georgia,serif;font-weight:400;font-style:italic;font-size:1.3rem;margin-bottom:18px;color:var(--accent)}
+.slg-letter{background:var(--card);border-radius:8px;padding:26px 22px 24px;text-align:left;font-family:"Fraunces",Georgia,serif;font-size:.95rem;line-height:1.7;box-shadow:0 18px 40px -22px rgba(0,0,0,.45);white-space:pre-line}
+.slg-letter .signoff{margin-top:14px}
+.slg-letter .sig{font-family:"Mrs Saint Delafield",cursive;font-size:2.1rem;color:var(--accent);line-height:1.1}
+.slg-wax{width:44px;height:44px;border-radius:50%;margin:18px auto 0;display:grid;place-items:center;font-family:"Mrs Saint Delafield",cursive;font-size:1.6rem;color:#f5dca8;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 75%,#fff),var(--accent) 60%,color-mix(in srgb,var(--accent) 60%,#000))}
+.slg-cd{display:flex;justify-content:center;gap:7px}
+.slg-cd div{background:var(--accent);color:var(--card);border-radius:12px;padding:10px 4px;min-width:58px}
+.slg-cd b{display:block;font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:1.5rem;line-height:1.1}
+.slg-cd span{font-size:.52rem;letter-spacing:.2em}
+.slg-photos{display:grid;gap:18px}
+.slg-photos figure{background:#fff;padding:9px 9px 12px;box-shadow:0 14px 30px -16px rgba(0,0,0,.5)}
+.slg-photos figure:nth-child(odd){transform:rotate(-1.6deg)}.slg-photos figure:nth-child(even){transform:rotate(1.6deg)}
+.slg-photos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.slg-photos figcaption{font-family:"Mrs Saint Delafield",cursive;font-size:1.5rem;color:#3a2a2a;margin-top:6px;min-height:.5em}
+.slg-player{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:18px;padding:14px;text-align:left;box-shadow:0 12px 30px -18px rgba(0,0,0,.4)}
+.slg-player button{flex:none;width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--card);display:grid;place-items:center;border:0;cursor:pointer}
+.slg-player button svg{width:16px;height:16px;fill:currentColor}
+.slg-player small{display:block;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.slg-player b{font-family:"Fraunces",Georgia,serif;font-weight:500}
+.slg-player .bar{height:3px;border-radius:3px;background:color-mix(in srgb,var(--muted) 35%,transparent);margin-top:8px;overflow:hidden}
+.slg-player .bar i{display:block;height:100%;width:0;background:var(--accent)}
+.slg-yt{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.slg-yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slg-voucher{position:relative;border-radius:18px;overflow:hidden;background:var(--card);padding:28px 22px;box-shadow:0 14px 34px -18px rgba(0,0,0,.45);border:1px dashed color-mix(in srgb,var(--accent) 50%,transparent)}
+.slg-voucher .t{font-family:"Fraunces",Georgia,serif;font-size:1.4rem}
+.slg-voucher .d{color:var(--muted);margin-top:6px;white-space:pre-line}
+.slg-voucher .veil{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#d9b56c,#f4e0ae 45%,#c09245);color:#3a2510;font-weight:600;letter-spacing:.14em;font-size:.75rem;text-transform:uppercase;cursor:pointer;transition:opacity .6s,transform .6s}
+.slg-voucher.on .veil{opacity:0;transform:scale(1.06);pointer-events:none}
+.slg-end{padding:56px 24px 64px;text-align:center}
+.slg-end .closing{font-family:"Mrs Saint Delafield",cursive;font-size:2.4rem;line-height:1.1;color:var(--accent)}
+.slg-end .to{font-family:"Mrs Saint Delafield",cursive;font-size:3.4rem;line-height:1}
+.slg-end a{display:inline-block;margin-top:26px;background:var(--accent);color:var(--card);border-radius:999px;padding:13px 24px;font-size:.85rem;font-weight:600;text-decoration:none}
+.slg-end small{display:block;margin-top:22px;font-size:.58rem;letter-spacing:.3em;color:var(--muted)}
+.slg-sound{position:absolute;top:14px;right:14px;z-index:6;width:40px;height:40px;border-radius:50%;border:0;display:none;place-items:center;background:rgba(0,0,0,.35);color:#fff;backdrop-filter:blur(8px);cursor:pointer}
+.slg.is-open .slg-sound.has{display:grid}
+.slg-sound svg{width:18px;height:18px}
+
+.slg-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:30px;background:rgba(10,6,8,.45);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.slg-lock svg{width:30px;height:30px;color:#f0d9a4;margin-bottom:14px}
+.slg-lock p{font-family:"Fraunces",Georgia,serif;font-size:1.1rem}
+.slg-lock .cdl{display:flex;gap:8px;margin:18px 0 10px}
+.slg-lock .cdl div{min-width:62px;padding:10px 6px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(240,217,164,.3)}
+.slg-lock .cdl b{display:block;font-family:"Fraunces",Georgia,serif;font-size:1.6rem;font-weight:400}
+.slg-lock .cdl span{font-size:.55rem;letter-spacing:.2em;opacity:.7}
+.slg-lock small{opacity:.7}
+.slg{container-type:inline-size}

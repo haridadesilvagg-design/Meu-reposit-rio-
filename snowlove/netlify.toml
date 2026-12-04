@@ -1,8 +1,21 @@
 [build]
-  publish = "."
+  publish = "public"
   command = ""
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/p/*"
+  to = "/p/index.html"
+  status = 200
 
 [[headers]]
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/app/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"

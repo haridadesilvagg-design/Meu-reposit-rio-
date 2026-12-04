@@ -1,0 +1,10 @@
+{
+  "name": "snowlove",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2",
+    "qrcode": "^1.5.4"
+  }
+}

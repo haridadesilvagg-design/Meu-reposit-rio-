@@ -358,7 +358,7 @@ footer small{font-size:.8rem;opacity:.6}
     </nav>
     <div class="nav-cta">
       <a class="lang" href="https://snoxgifts.com/?lang=en">EN</a>
-      <a class="btn btn-gold cta" href="https://snoxgifts.com/pt/criar">Criar presente</a>
+      <a class="btn btn-gold cta" href="/criar/">Criar presente</a>
     </div>
   </div>
 </header>
@@ -371,7 +371,7 @@ footer small{font-size:.8rem;opacity:.6}
       <h1>Um presente para abrir <em class="gold-text">no celular.</em></h1>
       <p class="lead">O Snow love transforma suas fotos, uma carta e uma música num presente que se abre em vídeo no celular. Para o Natal, aniversários, datas a dois ou alguém que mora longe. Fica pronto em poucos minutos, você vê a prévia e envia por WhatsApp, link ou QR Code. Sem aplicativo.</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold cta" href="https://snoxgifts.com/pt/criar">Criar meu presente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-gold cta" href="/criar/">Criar meu presente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="link-u" href="#demo" id="tryLink">Abrir um de verdade</a>
       </div>
       <div class="stats">
@@ -434,7 +434,7 @@ footer small{font-size:.8rem;opacity:.6}
             <div class="in-end">
               <div class="ft">Feliz Natal,</div>
               <div class="nm">Ana</div>
-              <a class="cta" href="https://snoxgifts.com/pt/criar?preset=xmas-north-pole-letter">Mande um presente assim</a>
+              <a class="cta" href="/criar/?preset=xmas-north-pole-letter">Mande um presente assim</a>
               <small>FEITO COM SNOW LOVE</small>
             </div>
           </div>
@@ -515,7 +515,7 @@ footer small{font-size:.8rem;opacity:.6}
       <div class="badge">Preço de Natal até 1º de janeiro</div>
       <h3>Um presente. Um pagamento. Feito por você.</h3>
       <p class="det">Abertura em vídeo, carta, 5 fotos e música. Extras como a sua voz a partir de R$ 4,90.</p>
-      <a class="btn btn-gold cta" href="https://snoxgifts.com/pt/criar">Criar presente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-gold cta" href="/criar/">Criar presente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <div class="pay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Pix, cartão, Apple Pay ou Google Pay · Pagamento seguro</div>
     </div>
   </div>
@@ -533,7 +533,7 @@ footer small{font-size:.8rem;opacity:.6}
     <div class="final-card reveal">
       <div class="trio"><img loading="lazy" src="img/love-satin-letter-cover.webp" alt=""><img loading="lazy" src="img/xmas-snow-globe-cover.webp" alt=""><img loading="lazy" src="img/thanks-bouquet-cover.webp" alt=""></div>
       <h2>Alguém merece <em class="gold-text">um presente hoje.</em></h2>
-      <a class="btn btn-gold cta" href="https://snoxgifts.com/pt/criar">Criar presente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-gold cta" href="/criar/">Criar presente <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -555,7 +555,7 @@ footer small{font-size:.8rem;opacity:.6}
   </div>
 </footer>
 
-<div class="sticky-cta" id="sticky"><a class="btn btn-gold cta" href="https://snoxgifts.com/pt/criar">Criar presente · R$ 19,90</a></div>
+<div class="sticky-cta" id="sticky"><a class="btn btn-gold cta" href="/criar/">Criar presente · R$ 19,90</a></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="modal-close" id="mClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -567,7 +567,7 @@ footer small{font-size:.8rem;opacity:.6}
 </div>
 
 <script>
-const BASE='https://snoxgifts.com/pt/criar';
+const BASE='/criar/';
 const gifts=[
  {id:'xmas-north-pole-letter',tag:'NATAL',name:'Carta do Polo Norte',ini:'A'},
  {id:'xmas-snow-globe',tag:'NATAL',name:'Globo de Neve',ini:'Ana'},
@@ -646,7 +646,7 @@ tick();setInterval(tick,1000);
 
 /* modal */
 const modal=document.getElementById('modal');
-function openModal(i){const g=gifts[i];document.getElementById('mImg').src=`img/${g.id}-cover.webp`;document.getElementById('mImg').alt=g.name;document.getElementById('mTag').textContent=g.tag;document.getElementById('mName').textContent=g.name;const c=document.getElementById('mCta');const u=new URL(BASE);u.searchParams.set('preset',g.id);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));c.href=u.toString();modal.classList.add('open')}
+function openModal(i){const g=gifts[i];document.getElementById('mImg').src=`img/${g.id}-cover.webp`;document.getElementById('mImg').alt=g.name;document.getElementById('mTag').textContent=g.tag;document.getElementById('mName').textContent=g.name;const c=document.getElementById('mCta');const u=new URL(BASE,location.origin);u.searchParams.set('preset',g.id);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));c.href=u.toString();modal.classList.add('open')}
 document.getElementById('giftGrid').addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)openModal(+t.dataset.i)});
 document.getElementById('mClose').onclick=()=>modal.classList.remove('open');
 modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
