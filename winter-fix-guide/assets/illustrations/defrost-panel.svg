@@ -5,6 +5,9 @@
     <radialGradient id="dp-knob" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#6b7584"/><stop offset="0.6" stop-color="#3b4350"/><stop offset="1" stop-color="#20252d"/></radialGradient>
     <linearGradient id="dp-temp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d8fd6"/><stop offset="1" stop-color="#e2412b"/></linearGradient>
     <filter id="dp-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="defrostpanel-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.09"/></feComponentTransfer></filter>
+    <radialGradient id="defrostpanel-vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0b1424" stop-opacity="0.28"/></radialGradient>
+    <filter id="defrostpanel-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="3" dy="5" stdDeviation="4" flood-color="#2a2f36" flood-opacity="0.35"/></filter><!--pg-grain-->
   </defs>
   <!-- frosty windshield strip -->
   <rect width="532" height="70" fill="url(#dp-glass)"/>
@@ -40,4 +43,6 @@
   <circle cx="440" cy="228" r="3" fill="#ffb27a"/>
   <!-- recirculation off -->
   <rect x="62" y="170" width="0" height="0"/>
+  <rect width="532" height="260" fill="url(#defrostpanel-vig)"/>
+  <rect width="532" height="260" filter="url(#defrostpanel-grain)"/>
 </svg>
