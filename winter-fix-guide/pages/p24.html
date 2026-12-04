@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Page 24 · Diagnosis map: The House Is Cold</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .band .sub { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 56px; color: var(--ice); text-transform: none; margin-top: 4px; }
+  .maptag { flex: none; background: var(--glacier-2); color: var(--navy); border-radius: 18px; font-family: 'Barlow Condensed'; font-weight: 800; text-align: center; padding: 12px 20px; line-height: 0.95; font-size: 36px; letter-spacing: 0.06em; }
+
+  .safety { margin: 22px 56px 0; background: var(--red); color: #fff; border-radius: 18px; padding: 16px 22px; display: grid; grid-template-columns: auto 1fr 1fr; gap: 22px; align-items: center; }
+  .safety .lead { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 46px; line-height: 0.95; text-transform: uppercase; }
+  .safety p { font-size: 30px; line-height: 1.16; }
+  .safety b { font-weight: 800; }
+
+  .map { position: relative; padding: 18px 56px 0; }
+  .row { display: grid; grid-template-columns: 588px 1fr; gap: 0; align-items: center; height: 236px; position: relative; }
+  .node { display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 20px; padding: 14px; box-shadow: 0 0 0 4px var(--navy) inset; height: 196px; position: relative; z-index: 2; }
+  .node .ic { width: 148px; height: 148px; flex: none; }
+  .node .qn { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 32px; color: var(--orange-dk); letter-spacing: 0.06em; display: block; line-height: 1; }
+  .node .qt { font-size: 36px; font-weight: 800; line-height: 1.1; color: var(--navy); }
+  .branch { display: flex; align-items: center; height: 100%; }
+  .arm { width: 30px; height: 8px; background: var(--red); flex: none; }
+  .pill { flex: none; border-radius: 12px; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 34px; color: #fff; padding: 4px 12px 3px; line-height: 1; }
+  .pill.no { background: var(--red); }
+  .pill.yes { background: var(--green); }
+  .out { flex: 1; border-radius: 16px; padding: 12px 16px; font-size: 29px; line-height: 1.14; font-weight: 600; margin-left: 8px; }
+  .out.fix { background: var(--glacier); border: 4px solid var(--navy-2); }
+  .out.call { background: #FDECE7; border: 4px solid var(--red); }
+  .out .go { display: inline-block; background: var(--orange); color: #fff; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 32px; padding: 1px 12px; border-radius: 8px; margin-top: 4px; white-space: nowrap; }
+  .down { position: absolute; left: 96px; bottom: -22px; z-index: 3; display: flex; align-items: center; gap: 10px; }
+  .down .stem { width: 8px; height: 40px; background: var(--green); }
+  .spine { position: absolute; left: 156px; width: 8px; background: var(--green); z-index: 1; }
+  .legend { position: absolute; left: 56px; right: 56px; bottom: 84px; display: flex; gap: 26px; align-items: center; font-size: 28px; font-weight: 600; }
+  .legend span.k { display: inline-block; width: 34px; height: 26px; border-radius: 6px; vertical-align: -4px; margin-right: 8px; }
+</style></head>
+<body><div class="page">
+  <header class="band">
+    <div>
+      <div class="kicker">Heating, Windows &amp; Roofs · Diagnosis Map</div>
+      <h1>The House Is Cold</h1>
+      <div class="sub">Where do you start?</div>
+    </div>
+    <div class="maptag">MAP<br><span style="font-size:30px">Q1 &#8594; Q5</span></div>
+  </header>
+
+  <section class="safety" data-fit="safety">
+    <div class="lead">Safety<br>first</div>
+    <p><b>Smell gas (rotten eggs)?</b> Leave now. Don't flip switches. Call 911 or the gas utility from outside.</p>
+    <p><b>CO alarm sounding?</b> Get everyone outside to fresh air, then call 911.</p>
+  </section>
+
+  <section class="map">
+    <div class="spine" style="top: 234px; height: 748px;"></div>
+    <span class="pill yes" style="position:absolute; left:120px; top:233px; z-index:3; font-size:30px; box-shadow:0 0 0 5px var(--paper)">YES &#8595;</span>
+    <span class="pill yes" style="position:absolute; left:120px; top:469px; z-index:3; font-size:30px; box-shadow:0 0 0 5px var(--paper)">YES &#8595;</span>
+    <span class="pill yes" style="position:absolute; left:120px; top:705px; z-index:3; font-size:30px; box-shadow:0 0 0 5px var(--paper)">YES &#8595;</span>
+    <span class="pill yes" style="position:absolute; left:120px; top:941px; z-index:3; font-size:30px; box-shadow:0 0 0 5px var(--paper)">YES &#8595;</span>
+
+    <div class="row">
+      <div class="node"><div class="ic"><!--svg:ic-house--></div><div><span class="qn">Q1</span><span class="qt">Is the whole house cold?</span></div></div>
+      <div class="branch"><div class="arm"></div><span class="pill no">NO</span>
+        <div class="out fix" data-fit="o1">One room only? Open and clear its vents. Drafts: <span class="go">Fix 17 · p. 27</span></div></div>
+    </div>
+
+    <div class="row">
+      <div class="node"><div class="ic"><!--svg:ic-power--></div><div><span class="qn">Q2</span><span class="qt">Do the lights and outlets work?</span></div></div>
+      <div class="branch"><div class="arm"></div><span class="pill no">NO</span>
+        <div class="out fix" data-fit="o2">Power outage. Stay warm safely: <span class="go">Fix 25 · p. 37</span></div></div>
+    </div>
+
+    <div class="row">
+      <div class="node"><div class="ic"><!--svg:ic-thermostat--></div><div><span class="qn">Q3</span><span class="qt">Thermostat on HEAT, set above room temp, screen lit?</span></div></div>
+      <div class="branch"><div class="arm"></div><span class="pill no">NO</span>
+        <div class="out fix" data-fit="o3">Set it to HEAT and raise it a few degrees. Blank screen? Replace the batteries.</div></div>
+    </div>
+
+    <div class="row">
+      <div class="node"><div class="ic"><!--svg:ic-vent--></div><div><span class="qn">Q4</span><span class="qt">Does air or heat come out of the vents?</span></div></div>
+      <div class="branch"><div class="arm"></div><span class="pill no">NO</span>
+        <div class="out call" data-fit="o4">Check the breaker and the furnace switch. Breaker trips again, or still nothing? <b>Call an HVAC pro.</b></div></div>
+    </div>
+
+    <div class="row">
+      <div class="node"><div class="ic"><!--svg:ic-heatpump--></div><div><span class="qn">Q5 · Heat runs, still cold</span><span class="qt">Outdoor heat pump buried in snow or ice?</span></div></div>
+      <div class="branch" style="flex-direction:column; align-items:stretch; justify-content:center; gap:10px;">
+        <div style="display:flex; align-items:center;"><div class="arm" style="background:var(--green)"></div><span class="pill yes">YES</span><div class="out fix" style="padding:8px 14px"><span class="go" style="margin:0">Fix 16 · p. 26</span></div></div>
+        <div style="display:flex; align-items:center;"><div class="arm"></div><span class="pill no">NO</span><div class="out fix" style="padding:8px 14px">Runs but stays cold: <span class="go" style="margin:0">Fix 15 · p. 25</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="legend">
+    <span><span class="k" style="background:var(--green)"></span>YES: next question</span>
+    <span><span class="k" style="background:var(--glacier); box-shadow:0 0 0 3px var(--navy-2) inset"></span>You can fix it</span>
+    <span><span class="k" style="background:#FDECE7; box-shadow:0 0 0 3px var(--red) inset"></span>Stop and call</span>
+  </div>
+
+  <footer class="folio"><span>Map · The House Is Cold</span><span>The Winter Fix Guide <span class="pg">24</span></span></footer>
+</div></body></html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ft-chrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a838c"/><stop offset="0.4" stop-color="#f3f6f8"/><stop offset="1" stop-color="#666f78"/></linearGradient>
+    <linearGradient id="ft-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe9f3"/><stop offset="1" stop-color="#b8ccdb"/></linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#ft-bg)"/>
+  <rect x="0" y="236" width="300" height="64" fill="#9aa6b1"/><rect x="0" y="236" width="300" height="8" fill="#c7d0d8"/>
+  <rect x="60" y="196" width="40" height="44" rx="6" fill="url(#ft-chrome)"/>
+  <path d="M80 200 L80 90 Q80 48 124 48 Q176 48 176 96 L176 112" fill="none" stroke="url(#ft-chrome)" stroke-width="22" stroke-linecap="round"/>
+  <rect x="164" y="108" width="24" height="16" rx="4" fill="#5f6871"/>
+  <path d="M64 150 L22 116" stroke="url(#ft-chrome)" stroke-width="14" stroke-linecap="round"/>
+  <!-- trickle -->
+  <g fill="#6fb3e0"><path d="M176 126 q-3 10 0 14 q3 -4 0 -14z"/><ellipse cx="176" cy="160" rx="3" ry="5"/><ellipse cx="176" cy="190" rx="2.6" ry="4.5"/><ellipse cx="176" cy="218" rx="2.4" ry="4"/></g>
+</svg>

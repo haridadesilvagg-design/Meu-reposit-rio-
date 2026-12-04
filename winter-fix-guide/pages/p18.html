@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Page 18 · Fix 10 Thaw an Accessible Frozen Pipe</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .band h1 { font-size: 80px; }
+  .top { display: grid; grid-template-columns: 600px 1fr; gap: 24px; padding: 22px 56px 0; height: 666px; align-items: start; }
+  .ill { position: relative; height: 600px; border-radius: 18px; overflow: hidden; }
+  .ill > svg { display: block; }
+  .inset { position: absolute; left: 18px; top: 18px; width: 210px; height: 210px; border-radius: 50%; overflow: hidden; border: 7px solid #fff; box-shadow: 0 0 0 5px var(--orange); }
+  .inset-label { position: absolute; left: 18px; top: 240px; }
+  .walltag { position: absolute; right: 16px; top: 150px; }
+
+  .tree { display: flex; flex-direction: column; gap: 8px; }
+  .q { background: var(--navy); color: #fff; border-radius: 18px; padding: 12px 18px; font-weight: 700; font-size: 32px; line-height: 1.14; }
+  .q .qn { font-family: 'Barlow Condensed'; font-weight: 800; color: var(--ice); font-size: 32px; letter-spacing: 0.06em; display: block; }
+  .branch { display: flex; align-items: stretch; gap: 10px; }
+  .pill { flex: none; width: 92px; border-radius: 14px; display: grid; place-items: center; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 36px; color: #fff; line-height: 0.95; text-align: center; }
+  .pill.no { background: var(--red); }
+  .pill.yes { background: var(--green); }
+  .res { flex: 1; border-radius: 14px; padding: 8px 14px; font-size: 30px; line-height: 1.14; font-weight: 600; }
+  .res.red { background: #FDECE7; border: 4px solid var(--red); }
+  .res.orange { background: #FFF0E5; border: 4px solid var(--orange); }
+  .down { display: flex; align-items: center; gap: 14px; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 34px; color: var(--green); padding-left: 24px; height: 40px; }
+  .go { background: var(--orange); color: #fff; border-radius: 14px; padding: 12px 18px; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 40px; text-transform: uppercase; line-height: 1; display: flex; align-items: center; gap: 12px; }
+  .xref { font-family: 'Barlow Condensed'; font-weight: 800; color: var(--orange-dk); white-space: nowrap; font-size: 1.08em; }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; padding: 18px 56px 0; }
+  .card { display: grid; grid-template-columns: 196px 1fr; background: #fff; border-radius: 18px; box-shadow: 0 0 0 3px var(--glacier-2) inset; height: 228px; overflow: hidden; position: relative; }
+  .card .img { position: relative; height: 228px; overflow: hidden; }
+  .card .stepnum { position: absolute; left: 10px; top: 10px; width: 62px; height: 62px; font-size: 46px; z-index: 2; }
+  .card .txt { padding: 12px 18px 10px; }
+  .card h2 { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase; color: var(--navy); }
+  .card p { font-size: 30px; line-height: 1.15; margin-top: 6px; }
+  .card p b { color: var(--orange-dk); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .split > div { position: relative; overflow: hidden; }
+  .split .lab { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 26px; color: #fff; padding: 2px 0; letter-spacing: 0.04em; }
+
+  .bottom { display: grid; grid-template-columns: 0.9fr 1.2fr 1.1fr; gap: 20px; padding: 18px 56px 0; height: 290px; }
+  .never { background: var(--navy); color: #fff; border-radius: 18px; padding: 16px 20px; }
+  .never h3 { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 44px; text-transform: uppercase; color: var(--orange); line-height: 1; margin-bottom: 8px; }
+  .never p, .stop p, .save p { font-size: 30px; line-height: 1.16; }
+  .stop h3, .save h3 { font-size: 44px; }
+  .stop, .save { padding: 16px 20px; }
+</style></head>
+<body><div class="page">
+  <header class="band">
+    <div>
+      <div class="kicker">Pipes, Faucets &amp; Leaks</div>
+      <h1>Thaw an Accessible<br>Frozen Pipe</h1>
+    </div>
+    <div class="fixno"><small>FIX</small><b>10</b></div>
+  </header>
+
+  <section class="top">
+    <div class="ill">
+      <!--svg:undersink-->
+      <svg class="overlay" viewBox="0 0 600 600">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#F26A1B"/></marker></defs>
+        <path d="M540 384 Q540 440 466 470" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M540 384 Q540 440 466 470" fill="none" stroke="#F26A1B" stroke-width="8" stroke-linecap="round" marker-end="url(#ah)"/>
+              </svg>
+      <div class="inset"><!--svg:faucet-trickle--></div>
+      <div class="inset-label"><span class="tag orange">Before: a trickle</span></div>
+      <div style="position:absolute; right:14px; top:300px; text-align:right"><span class="tag orange" style="font-size:31px; line-height:1.1">Frost on the<br>cold supply pipe</span></div>
+      <div style="position:absolute; left:14px; bottom:14px;"><span class="tag navy" style="font-size:30px">Sink on an outside wall</span></div>
+    </div>
+
+    <div class="tree" data-fit="tree">
+      <div class="q"><span class="qn">START HERE</span>Can you see and safely reach the frozen section?</div>
+      <div class="branch">
+        <div class="pill no">NO</div>
+        <div class="res red"><b>Stop.</b> Don't open walls. Call a licensed plumber.</div>
+      </div>
+      <div class="down"><span class="pill yes" style="width:92px;height:40px;font-size:32px">YES</span>&#8595;</div>
+      <div class="q">Dripping, spraying, or a split pipe?</div>
+      <div class="branch">
+        <div class="pill yes" style="background:var(--orange)">YES</div>
+        <div class="res orange"><b>Shut off the main water.</b> Go to <span class="xref">Fix 11, p. 19</span></div>
+      </div>
+      <div class="down"><span class="pill no" style="width:92px;height:40px;font-size:32px">NO</span>&#8595;</div>
+      <div class="go">Thaw it: steps 1 to 4 <span style="font-size:44px">&#8595;</span></div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="card">
+      <div class="img"><div class="stepnum">1</div><!--svg:step-open--></div>
+      <div class="txt" data-fit="s1"><h2>Open the faucet</h2><p>Open the tap this pipe feeds. Moving water helps melt the ice.</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><div class="stepnum">2</div><!--svg:step-towel--></div>
+      <div class="txt" data-fit="s2"><h2>Wrap a hot towel</h2><p>Soak it in <b>hot tap water</b>. Start at the faucet end, then work back along the pipe.</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><div class="stepnum">3</div><!--svg:step-watch--></div>
+      <div class="txt" data-fit="s3"><h2>Keep it warm</h2><p>Re-soak the towel as it cools. Bucket under, flashlight on: watch for drips.</p></div>
+    </div>
+    <div class="card">
+      <div class="img"><div class="stepnum">4</div>
+        <div class="split">
+          <div><!--svg:faucet-trickle--><div class="lab" style="background:var(--red)">BEFORE</div></div>
+          <div><!--svg:faucet-full--><div class="lab" style="background:var(--green)">AFTER</div></div>
+        </div>
+      </div>
+      <div class="txt" data-fit="s4"><h2>&#10003; It worked if</h2><p><b>Full, steady flow</b> and a dry pipe. Then test the other faucets.</p></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="never" data-fit="never">
+      <h3>Never</h3>
+      <p>No torch or open flame. No propane, kerosene, or charcoal heater.</p>
+    </div>
+    <div class="stop" data-fit="stop">
+      <h3><svg width="40" height="40" viewBox="0 0 44 44"><path d="M13 2 H31 L42 13 V31 L31 42 H13 L2 31 V13Z" fill="#C8322B"/><rect x="11" y="19" width="22" height="6" fill="#fff"/></svg>Stop and call</h3>
+      <p>Can't reach it, flow won't come back, or a leak appears: shut off the water <span class="xref">(p. 19)</span> and call a licensed plumber.</p>
+    </div>
+    <div class="save" data-fit="save">
+      <h3>Where you save</h3>
+      <p>Thawing a pipe you can reach can spare a service call and head off a split pipe.</p>
+    </div>
+  </section>
+
+  <footer class="folio"><span>Fix 10 · Thaw a Frozen Pipe</span><span>The Winter Fix Guide <span class="pg">18</span></span></footer>
+</div></body></html>

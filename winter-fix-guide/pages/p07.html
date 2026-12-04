@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Page 07 · Fix 01 Frozen Windshield</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero { display: grid; grid-template-columns: 572px 1fr; gap: 24px; padding: 24px 56px 0; height: 444px; }
+  .hero .photo { height: 420px; }
+  .hero .photo img { object-position: 50% 28%; }
+  .side { display: flex; flex-direction: column; gap: 18px; }
+  .see { background: var(--navy); color: #fff; border-radius: 18px; padding: 18px 22px; }
+  .see .tag { margin-bottom: 10px; }
+  .see p { font-size: 34px; line-height: 1.18; font-weight: 600; }
+        
+  .check li { list-style: none; font-size: 31px; line-height: 1.13; font-weight: 600; padding-left: 40px; position: relative; margin-top: 8px; }
+  .check { background: var(--glacier); border-radius: 18px; padding: 16px 22px; flex: 1; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 6px; width: 26px; height: 26px; border: 4px solid var(--navy); border-radius: 6px; }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; padding: 20px 56px 0; }
+  .card { position: relative; background: #fff; border-radius: 18px; box-shadow: 0 2px 0 rgba(14,35,64,0.08), 0 0 0 3px var(--glacier-2) inset; overflow: visible; }
+  .card .img { height: 180px; border-radius: 18px 18px 0 0; overflow: hidden; position: relative; }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card .stepnum { position: absolute; left: 18px; top: 18px; z-index: 2; }
+  .card .txt { padding: 12px 22px 12px; height: 150px; }
+  .card h2 { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 44px; line-height: 1; text-transform: uppercase; color: var(--navy); }
+  .card p { font-size: 32px; line-height: 1.16; margin-top: 6px; }
+  .card p b { color: var(--orange-dk); }
+  .next { position: absolute; right: -32px; top: 88px; width: 32px; height: 40px; z-index: 3; }
+  .bottom { height: 350px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 22px 56px 0; }
+  .worked { background: #E6F3EC; border: 5px solid var(--green); border-radius: 18px; padding: 14px 22px; margin-bottom: 16px; }
+  .worked h3 { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 46px; color: var(--green); text-transform: uppercase; line-height: 1; margin-bottom: 6px; }
+  .worked p, .save p, .stop p, .stop li { font-size: 31px; line-height: 1.16; }
+  .stop ul { padding-left: 0; }
+  .stop li { list-style: none; margin-top: 10px; padding-left: 34px; position: relative; }
+  .stop li::before { content: '■'; color: var(--red); position: absolute; left: 0; top: 0; font-size: 26px; }
+  .xref { font-family: 'Barlow Condensed'; font-weight: 800; color: var(--orange-dk); white-space: nowrap; }
+</style></head>
+<body><div class="page">
+  <header class="band">
+    <div>
+      <div class="kicker">Cars &amp; Garages</div>
+      <h1>Frozen Windshield</h1>
+    </div>
+    <div class="fixno"><small>FIX</small><b>01</b></div>
+  </header>
+
+  <section class="hero">
+    <div class="photo">
+      <img src="../assets/photos/p07-frozen-windshield.jpg" alt="Sedan with a frost-covered windshield in a winter driveway">
+      <svg class="overlay" viewBox="0 0 572 420">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#F26A1B"/></marker></defs>
+        <path d="M500 320 Q470 220 380 170" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M500 320 Q470 220 380 170" fill="none" stroke="#F26A1B" stroke-width="8" stroke-linecap="round" marker-end="url(#ah)"/>
+      </svg>
+      <div style="position:absolute; right:20px; bottom:22px;"><span class="tag orange" style="font-size:36px;">Frost + ice glaze</span></div>
+    </div>
+    <div class="side">
+      <div class="see">
+        <span class="tag ice">What you see</span>
+        <p>Frost or an ice glaze. You can't see out.</p>
+      </div>
+      <div class="check" data-fit="check">
+        <span class="tag navy">Check first</span>
+        <ul>
+          <li><b>Outdoors only.</b> Never in an attached garage, even with the door open.</li>
+          <li>Tailpipe clear. Wipers OFF.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="card">
+      <div class="stepnum">1</div>
+      <div class="img"><!--svg:defrost-panel--></div>
+      <div class="txt" data-fit="s1"><h2>Defrost on</h2><p>Start the engine. Heat <b>warm</b>, fan <b>high</b>, front <b>defrost on</b>.</p></div>
+      <svg class="next" viewBox="0 0 32 40"><path d="M6 4 L26 20 L6 36" fill="none" stroke="#F26A1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="card">
+      <div class="stepnum">2</div>
+      <div class="img"><img src="../assets/photos/p07-scraper-gloved-hand.jpg" style="object-position:50% 52%" alt="Gloved hand scraping frost with a plastic scraper"></div>
+      <div class="txt" data-fit="s2"><h2>Scrape as it softens</h2><p><b>Plastic</b> scraper, short strokes. No hot water. No metal tools.</p></div>
+    </div>
+    <div class="card">
+      <div class="stepnum">3</div>
+      <div class="img" style="background:#eef4f9"><!--svg:car-topview--></div>
+      <div class="txt" data-fit="s3"><h2>Clear all around</h2><p>All windows, mirrors, and lights. Roof snow? <span class="xref">See p. 10</span></p></div>
+      <svg class="next" viewBox="0 0 32 40"><path d="M6 4 L26 20 L6 36" fill="none" stroke="#F26A1B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="card">
+      <div class="stepnum">4</div>
+      <div class="img"><!--svg:driver-view--></div>
+      <div class="txt" data-fit="s4"><h2>Check the view</h2><p>Clear glass edge to edge. Now turn the wipers on.</p></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div>
+      <div class="worked" data-fit="worked">
+        <h3>&#10003; It worked if</h3>
+        <p>Clear glass all around. Wipers sweep freely.</p>
+      </div>
+      <div class="save" data-fit="save">
+        <h3>Where you save</h3>
+        <p>Protects the glass and wiper blades from avoidable damage.</p>
+      </div>
+    </div>
+    <div class="stop" data-fit="stop">
+      <h3><svg width="44" height="44" viewBox="0 0 44 44"><path d="M13 2 H31 L42 13 V31 L31 42 H13 L2 31 V13Z" fill="#C8322B"/><rect x="11" y="19" width="22" height="6" fill="#fff"/></svg>Stop and get help</h3>
+      <ul>
+        <li>Crack spreading? Defrost off. Call a glass shop.</li>
+        <li>No warm air at the vents? Don't drive blind. See a mechanic.</li>
+        <li>Wipers stuck to the glass? <span class="xref">Fix 02, p. 08</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="folio"><span>Fix 01 · Frozen Windshield</span><span>The Winter Fix Guide <span class="pg">07</span></span></footer>
+</div></body></html>

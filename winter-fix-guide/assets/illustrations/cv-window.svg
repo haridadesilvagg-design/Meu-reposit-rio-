@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="w-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d3e8"/><stop offset="1" stop-color="#eef4f9"/></linearGradient>
+    <linearGradient id="w-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.8"/></linearGradient>
+  </defs>
+  <rect width="360" height="280" fill="#e9e3d7"/>
+  <rect x="40" y="10" width="280" height="226" fill="#ffffff" stroke="#d7d0c2" stroke-width="3"/>
+  <rect x="58" y="26" width="244" height="96" fill="url(#w-out)"/>
+  <rect x="58" y="134" width="244" height="90" fill="url(#w-out)"/>
+  <g fill="#ffffff"><path d="M58 104 Q120 86 190 100 Q250 90 302 104 L302 122 L58 122Z"/><path d="M58 206 Q130 190 200 204 Q260 194 302 206 L302 224 L58 224Z"/></g>
+  <g fill="#5d7a5f"><path d="M90 104 l14 -40 l14 40z"/><path d="M240 100 l12 -34 l12 34z"/></g>
+  <rect x="58" y="134" width="244" height="90" fill="url(#w-fog)"/>
+  <rect x="58" y="26" width="244" height="96" fill="url(#w-fog)" opacity="0.6"/>
+  <rect x="40" y="122" width="280" height="12" fill="#f4f1ea" stroke="#d7d0c2" stroke-width="2"/>
+  <!-- droplets -->
+  <g fill="#ffffff" stroke="#9cc0dc" stroke-width="1.5">
+    <circle cx="80" cy="160" r="4"/><circle cx="104" cy="176" r="5"/><circle cx="130" cy="150" r="3.5"/><circle cx="158" cy="190" r="5"/><circle cx="186" cy="166" r="4"/><circle cx="214" cy="198" r="5.5"/><circle cx="240" cy="158" r="3.5"/><circle cx="268" cy="182" r="5"/><circle cx="290" cy="160" r="3.5"/><circle cx="96" cy="206" r="4.5"/><circle cx="250" cy="210" r="4"/><circle cx="140" cy="212" r="4"/><circle cx="120" cy="96" r="3"/><circle cx="210" cy="80" r="2.6"/><circle cx="270" cy="104" r="3"/>
+  </g>
+  <g stroke="#9cc0dc" stroke-width="3" stroke-linecap="round"><line x1="104" y1="182" x2="104" y2="222"/><line x1="214" y1="204" x2="214" y2="222"/><line x1="158" y1="196" x2="158" y2="222"/></g>
+  <!-- mildew corner -->
+  <g fill="#3d4a3a" opacity="0.6"><circle cx="64" cy="220" r="3"/><circle cx="70" cy="216" r="2"/><circle cx="62" cy="212" r="2"/><circle cx="74" cy="221" r="2.4"/></g>
+  <!-- sill with puddle -->
+  <rect x="24" y="236" width="312" height="22" rx="3" fill="#f4f1ea" stroke="#d7d0c2" stroke-width="2"/>
+  <ellipse cx="160" cy="240" rx="80" ry="5" fill="#9cc7e6" opacity="0.9"/>
+  <rect y="258" width="360" height="22" fill="#d8d1c3"/>
+</svg>

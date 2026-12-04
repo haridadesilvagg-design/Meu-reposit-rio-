@@ -1,0 +1,85 @@
+@import url('../fonts/fonts.css');
+
+/* THE WINTER FIX GUIDE: shared page system
+   Page canvas: 1200 x 1800 CSS px (2:3 portrait), rendered at 2x = 2400 x 3600 px.
+   Phone check: on a 390 px wide screen the page is scaled to ~0.33, so no text below 32 px here. */
+
+:root {
+  --navy: #0E2340;
+  --navy-2: #173459;
+  --ink: #0E2340;
+  --paper: #FBF8F2;
+  --glacier: #DDEBF5;
+  --glacier-2: #B9D6EC;
+  --ice: #8FC1E3;
+  --orange: #F26A1B;
+  --orange-dk: #D4520A;
+  --green: #2E8B57;
+  --red: #C8322B;
+  --gutter: 24px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 1800px; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 38px;
+  line-height: 1.22;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.page { position: relative; width: 1200px; height: 1800px; overflow: hidden; }
+
+.display { font-family: 'Barlow Condensed', 'Inter', sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.92; }
+
+/* Page header band */
+.band {
+  background: var(--navy); color: #fff;
+  padding: 34px 56px 30px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+}
+.band .kicker { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 38px; letter-spacing: 0.08em; color: var(--ice); text-transform: uppercase; }
+.band h1 { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 92px; line-height: 0.9; text-transform: uppercase; margin-top: 6px; }
+.band .fixno {
+  flex: none; background: var(--orange); color: #fff; border-radius: 18px;
+  font-family: 'Barlow Condensed'; font-weight: 800; text-align: center; padding: 10px 22px 12px; line-height: 0.9;
+}
+.band .fixno small { display: block; font-size: 32px; letter-spacing: 0.1em; }
+.band .fixno b { display: block; font-size: 88px; }
+
+/* Folio */
+.folio {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  display: flex; align-items: center; justify-content: space-between; padding: 0 56px;
+  font-family: 'Barlow Condensed'; font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--navy); border-top: 4px solid var(--glacier-2);
+}
+.folio .pg { background: var(--navy); color: #fff; padding: 2px 18px; border-radius: 10px; }
+
+/* Step frames */
+.stepnum {
+  width: 72px; height: 72px; border-radius: 50%; background: var(--orange); color: #fff;
+  font-family: 'Barlow Condensed'; font-weight: 800; font-size: 54px; display: grid; place-items: center; flex: none;
+  box-shadow: 0 0 0 6px #fff;
+}
+.tag { display: inline-block; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 34px; letter-spacing: 0.06em; text-transform: uppercase; padding: 4px 16px 3px; border-radius: 8px; }
+.tag.orange { background: var(--orange); color: #fff; }
+.tag.navy { background: var(--navy); color: #fff; }
+.tag.ice { background: var(--glacier-2); color: var(--navy); }
+.tag.red { background: var(--red); color: #fff; }
+.tag.green { background: var(--green); color: #fff; }
+
+.photo { position: relative; overflow: hidden; border-radius: 18px; background: #c9d6e2; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Stop box */
+.stop {
+  background: #FDECE7; border: 5px solid var(--red); border-radius: 18px; padding: 20px 26px;
+}
+.stop h3 { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 46px; text-transform: uppercase; color: var(--red); line-height: 1; margin-bottom: 8px; display: flex; align-items: center; gap: 14px; }
+.save {
+  background: var(--glacier); border-left: 14px solid var(--orange); border-radius: 18px; padding: 20px 26px;
+}
+.save h3 { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 46px; text-transform: uppercase; color: var(--navy); line-height: 1; margin-bottom: 8px; }

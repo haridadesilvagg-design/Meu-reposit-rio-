@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 260" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="ct-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6573"/><stop offset="0.5" stop-color="#3d4550"/><stop offset="1" stop-color="#2b313a"/></linearGradient>
+    <linearGradient id="ct-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6f6"/><stop offset="1" stop-color="#7fb2da"/></linearGradient>
+  </defs>
+  <rect width="532" height="260" fill="#eef4f9"/>
+  <g fill="#ffffff" opacity="0.9"><ellipse cx="60" cy="40" rx="50" ry="10"/><ellipse cx="470" cy="226" rx="56" ry="12"/><ellipse cx="420" cy="30" rx="40" ry="8"/></g>
+  <!-- car top view, front to the right -->
+  <g transform="translate(76 52)">
+    <!-- mirrors -->
+    <path d="M236 -6 l24 -10 l8 14 l-28 6z" fill="#3d4550"/>
+    <path d="M236 162 l24 10 l8 -14 l-28 -6z" fill="#3d4550"/>
+    <rect x="0" y="0" width="380" height="156" rx="64" fill="url(#ct-body)"/>
+    <!-- rear window -->
+    <path d="M70 22 Q58 78 70 134 L112 124 Q104 78 112 32Z" fill="url(#ct-glass)"/>
+    <!-- roof -->
+    <rect x="112" y="26" width="132" height="104" rx="18" fill="#47505c"/>
+    <!-- snow left on roof (handled in Fix 04) -->
+    <path d="M124 40 q20 -8 40 0 q20 8 40 0 q14 -6 28 2 l0 26 q-50 10 -108 0z" fill="#ffffff" opacity="0.95"/>
+    <!-- windshield -->
+    <path d="M244 30 L300 18 Q320 78 300 138 L244 126 Q254 78 244 30Z" fill="url(#ct-glass)"/>
+    <!-- side windows -->
+    <path d="M114 8 L240 8 L236 24 L118 24Z" fill="url(#ct-glass)"/>
+    <path d="M114 148 L240 148 L236 132 L118 132Z" fill="url(#ct-glass)"/>
+    <!-- headlights / taillights -->
+    <path d="M362 18 q14 6 16 22 l-14 -2z" fill="#fff6cf" stroke="#F26A1B" stroke-width="4"/>
+    <path d="M362 138 q14 -6 16 -22 l-14 2z" fill="#fff6cf" stroke="#F26A1B" stroke-width="4"/>
+    <path d="M6 30 q-6 10 -4 22 l12 -2z" fill="#e2412b" stroke="#F26A1B" stroke-width="4"/>
+    <path d="M6 126 q-6 -10 -4 -22 l12 2z" fill="#e2412b" stroke="#F26A1B" stroke-width="4"/>
+  </g>
+  <!-- orange check rings on glass / mirrors / lights -->
+  <g fill="none" stroke="#F26A1B" stroke-width="5">
+    <ellipse cx="350" cy="130" rx="40" ry="66"/>
+    <ellipse cx="166" cy="130" rx="30" ry="58"/>
+    <circle cx="326" cy="42" r="20"/>
+    <circle cx="326" cy="218" r="20"/>
+  </g>
+</svg>

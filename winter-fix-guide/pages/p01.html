@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Page 01 · Front Cover</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { background: var(--navy); }
+  .page { background: var(--navy); }
+  .head { position: relative; height: 604px; padding: 40px 56px 0; color: #fff; overflow: hidden; }
+  .head .flake { position: absolute; opacity: 0.16; }
+  .title { font-family: 'Barlow Condensed'; font-weight: 900; font-size: 172px; line-height: 0.84; text-transform: uppercase; letter-spacing: 0.005em; }
+  .title .ice { color: var(--ice); }
+  .rule { width: 150px; height: 10px; background: var(--orange); border-radius: 5px; margin: 20px 0 20px; }
+  .sub1 { display: inline-block; background: var(--orange); color: #fff; font-family: 'Barlow Condensed'; font-weight: 800; font-size: 84px; line-height: 1; padding: 6px 24px 8px; border-radius: 14px; }
+  .sub2 { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 64px; line-height: 1; margin-top: 16px; }
+  .sub2 .money { background: var(--ice); color: var(--navy); font-weight: 900; padding: 0 16px 4px; border-radius: 12px; }
+
+  .grid { padding: 0 56px; display: grid; gap: 20px; }
+  .main { grid-template-columns: 1fr 1fr; height: 468px; }
+  .row3 { grid-template-columns: 1fr 1fr 1fr; height: 250px; margin-top: 20px; }
+  .panel { position: relative; border-radius: 16px; overflow: hidden; background: #2a3e5c; box-shadow: 0 0 0 3px rgba(185,214,236,0.35); }
+  .panel > img, .panel > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .label { position: absolute; left: 0; top: 0; background: var(--navy); color: #fff; font-family: 'Barlow Condensed'; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; border-bottom-right-radius: 14px; padding: 8px 18px 8px 16px; line-height: 1; z-index: 3; }
+  .label i { display: inline-block; width: 12px; height: 32px; background: var(--orange); vertical-align: -4px; margin-right: 10px; border-radius: 2px; font-style: normal; }
+  .main .label { font-size: 42px; }
+  .row3 .label { font-size: 33px; padding: 6px 14px 6px 12px; }
+  .row3 .label i { height: 26px; width: 10px; }
+  .inset { position: absolute; width: 196px; height: 196px; border-radius: 50%; overflow: hidden; border: 6px solid #fff; box-shadow: 0 0 0 4px var(--orange), 0 6px 18px rgba(0,0,0,0.35); z-index: 2; }
+  .inset img { width: 100%; height: 100%; object-fit: cover; }
+  .ov { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; text-align: center; color: #fff; padding-top: 26px; }
+  .topics { font-family: 'Barlow Condensed'; font-weight: 800; font-size: 45px; white-space: nowrap; text-transform: none; letter-spacing: 0.01em; }
+  .topics .dot { color: var(--orange); padding: 0 6px; }
+  .small { font-family: 'Barlow Condensed'; font-weight: 700; font-size: 34px; color: var(--ice); letter-spacing: 0.06em; margin-top: 8px; }
+  .small .dot { color: var(--orange); padding: 0 4px; }
+</style></head>
+<body><div class="page">
+  <header class="head">
+    <svg class="flake" style="right:-40px; top:-30px" width="420" height="420" viewBox="-50 -50 100 100"><g stroke="#B9D6EC" stroke-width="3" stroke-linecap="round" fill="none"><g id="arm"><line x1="0" y1="0" x2="0" y2="-46"/><path d="M-10 -30 L0 -20 L10 -30"/><path d="M-8 -42 L0 -35 L8 -42"/></g><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></svg>
+    <div class="title">The Winter<br><span class="ice">Fix Guide</span></div>
+    <div class="rule"></div>
+    <div class="sub1">25 Step-by-Step Fixes</div>
+    <div class="sub2">to Help You <span class="money">Save Money</span> This Winter</div>
+  </header>
+
+  <section class="grid main">
+    <div class="panel">
+      <img src="../assets/photos/p07-frozen-windshield.jpg" style="object-position:50% 30%" alt="">
+      <svg class="ov" viewBox="0 0 534 468"><path d="M96 400 Q90 260 206 186" fill="none" stroke="#F26A1B" stroke-width="6" stroke-linecap="round"/><path d="M184 186 L208 184 L200 207" fill="none" stroke="#F26A1B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="label"><i></i>Cars &amp; Garages</div>
+      <div class="inset" style="right:16px; bottom:16px;"><img src="../assets/photos/p07-scraper-gloved-hand.jpg" style="object-position:62% 45%" alt=""></div>
+    </div>
+    <div class="panel" style="background:#e9e1d3">
+      <!--svg:undersink-->
+      <svg class="ov" viewBox="0 0 534 468"><path d="M520 450 Q520 430 402 402" fill="none" stroke="#F26A1B" stroke-width="6" stroke-linecap="round"/><path d="M412 390 L398 402 L414 414" fill="none" stroke="#F26A1B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="label"><i></i>Pipes, Faucets &amp; Leaks</div>
+      <div class="inset" style="right:16px; top:80px; background:#dbe9f3"><!--svg:faucet-trickle--></div>
+    </div>
+  </section>
+
+  <section class="grid row3">
+    <div class="panel"><!--svg:cv-heating--><div class="label"><i></i>Heating</div>
+      <svg class="ov" viewBox="0 0 347 250"><path d="M60 236 Q50 200 74 172" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round"/><path d="M62 176 L76 168 L80 184" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="panel"><!--svg:cv-window--><div class="label"><i></i>Windows</div>
+      <svg class="ov" viewBox="0 0 347 250"><path d="M330 150 Q320 200 262 214" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round"/><path d="M272 204 L258 215 L274 224" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="panel"><!--svg:cv-roof--><div class="label"><i></i>Roofs</div>
+      <svg class="ov" viewBox="0 0 347 250"><path d="M330 220 Q330 160 280 140" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round"/><path d="M290 132 L276 140 L290 150" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </section>
+
+  <section class="grid row3">
+    <div class="panel"><!--svg:cv-walkway--><div class="label"><i></i>Icy Walkways</div>
+      <svg class="ov" viewBox="0 0 347 250"><path d="M30 120 Q40 200 110 230" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round"/><path d="M96 238 L112 231 L104 216" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="panel"><!--svg:cv-outage--><div class="label"><i></i>Power Outages</div>
+      <svg class="ov" viewBox="0 0 347 250"><path d="M60 236 Q100 250 140 230" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round"/><path d="M126 224 L142 229 L134 244" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="panel"><!--svg:cv-plantspets--><div class="label"><i></i>Plants &amp; Pets</div>
+      <svg class="ov" viewBox="0 0 347 250"><path d="M190 100 Q160 140 132 186" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round"/><path d="M128 170 L131 188 L148 182" fill="none" stroke="#F26A1B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  </section>
+
+  <footer class="foot">
+    <div class="topics">Frozen Cars <span class="dot">•</span> Frozen Pipes <span class="dot">•</span> Heating Problems <span class="dot">•</span> Power Outages</div>
+    <div class="small">Personal Care <span class="dot">•</span> Winter Checklists</div>
+  </footer>
+</div></body></html>

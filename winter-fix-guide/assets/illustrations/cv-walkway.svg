@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="k-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5576"/><stop offset="1" stop-color="#8aa3bd"/></linearGradient>
+    <linearGradient id="k-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c4cd"/><stop offset="0.45" stop-color="#eef6fb"/><stop offset="0.55" stop-color="#a8b6c2"/><stop offset="1" stop-color="#93a2af"/></linearGradient>
+    <radialGradient id="k-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="280" fill="url(#k-sky)"/>
+  <!-- house front -->
+  <rect x="150" y="10" width="210" height="150" fill="#c9c1b3"/>
+  <g stroke="#b5ac9c" stroke-width="2"><line x1="150" y1="40" x2="360" y2="40"/><line x1="150" y1="70" x2="360" y2="70"/><line x1="150" y1="100" x2="360" y2="100"/><line x1="150" y1="130" x2="360" y2="130"/></g>
+  <rect x="236" y="36" width="58" height="104" fill="#5a3b2a" stroke="#efe9de" stroke-width="5"/>
+  <circle cx="322" cy="66" r="40" fill="url(#k-glow)"/><rect x="314" y="54" width="16" height="22" rx="3" fill="#ffe7a8" stroke="#3a3a3a" stroke-width="2"/>
+  <!-- snow ground -->
+  <path d="M0 150 Q100 130 200 150 L360 156 L360 280 L0 280Z" fill="#eef3f8"/>
+  <!-- steps -->
+  <path d="M206 140 L324 140 L324 154 L206 154Z" fill="#a7a9ab"/><path d="M196 154 L334 154 L334 170 L196 170Z" fill="#b5b7b9"/><path d="M186 170 L344 170 L344 188 L186 188Z" fill="#c1c3c5"/>
+  <path d="M206 140 L324 140 L324 146 L206 146Z M196 154 L334 154 L334 160 L196 160Z M186 170 L344 170 L344 176 L186 176Z" fill="url(#k-ice)" opacity="0.9"/>
+  <!-- walkway, glossy ice -->
+  <path d="M186 188 L344 188 L300 280 L40 280Z" fill="#a9adb1"/>
+  <path d="M190 192 L340 192 L298 276 L48 276Z" fill="url(#k-ice)" opacity="0.92"/>
+  <g stroke="#ffffff" stroke-width="3" opacity="0.8" stroke-linecap="round"><path d="M150 230 L210 214"/><path d="M110 258 L190 236"/><path d="M240 210 L280 200"/></g>
+  <ellipse cx="250" cy="240" rx="30" ry="7" fill="#ffe7a8" opacity="0.45"/>
+  <!-- handrail -->
+  <g stroke="#1f2328" stroke-width="5" stroke-linecap="round"><line x1="180" y1="120" x2="180" y2="196"/><line x1="150" y1="150" x2="150" y2="240"/><line x1="146" y1="150" x2="186" y2="118"/></g>
+  <!-- snow edges -->
+  <path d="M40 280 Q60 250 90 266 L60 280Z M300 280 Q320 240 360 250 L360 280Z" fill="#ffffff"/>
+</svg>
