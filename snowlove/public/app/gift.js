@@ -60,7 +60,9 @@
     /* ---------- vídeo de abertura ---------- */
     const openV = document.createElement('video');
     openV.className = 'slg-layer slg-video slg-open';
-    openV.muted = true; openV.playsInline = true; openV.setAttribute('playsinline', ''); openV.preload = 'none';
+    openV.muted = true; openV.playsInline = true; openV.setAttribute('playsinline', '');
+    // baixa a animação de abertura já ao montar, para ela estar pronta no toque
+    if (p.kind !== 'frost') { openV.preload = 'auto'; openV.src = p.assets.open; openV.load(); }
 
     /* ---------- dentro ---------- */
     const inside = document.createElement('div');
@@ -168,15 +170,16 @@
       if (opened) return; opened = true;
       if (bgAudio) bgAudio.play().catch(() => {});
       if (p.kind === 'frost') { reveal(); return; }
-      openV.src = p.assets.open; openV.style.opacity = 1;
       let done = false, started = false;
       const finish = () => { if (done) return; done = true; openV.style.display = 'none'; reveal(); };
+      // a capa só some quando o vídeo de fato começa, sem tela preta no meio
+      openV.addEventListener('playing', () => { started = true; openV.style.opacity = 1; }, { once: true });
       openV.onended = finish; openV.onerror = finish;
-      openV.addEventListener('playing', () => { started = true; }, { once: true });
+      cover.querySelector('.slg-hint').style.opacity = 0;
       openV.play().catch(finish);
-      // se o vídeo não começar logo (rede lenta ou formato não suportado), abre direto
-      timers.push(setTimeout(() => { if (!started) finish(); }, 3500));
-      timers.push(setTimeout(finish, 9000));
+      // rede muito lenta ou formato não suportado: abre direto
+      timers.push(setTimeout(() => { if (!started) finish(); }, 8000));
+      timers.push(setTimeout(finish, 16000));
     }
 
     /* ---------- janela congelada: passar o dedo ---------- */

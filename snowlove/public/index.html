@@ -620,14 +620,16 @@ document.getElementById('wave').innerHTML=Array.from({length:22},(_,i)=>`<i styl
 /* demo */
 const screen=document.getElementById('screen'),loopVid=document.getElementById('loopVid'),openVid=document.getElementById('openVid'),rewrap=document.getElementById('rewrap'),inside=document.getElementById('inside');
 const P='img/xmas-north-pole-letter-';
+// começa a baixar a animação quando o demo chega perto da tela
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){openVid.preload='auto';if(!openVid.src)openVid.src=P+'open.mp4';o.disconnect()}},{rootMargin:'600px'}).observe(document.getElementById('demo'));
 let opened=false;
 function openGift(){
   if(opened)return;opened=true;
-  openVid.src=P+'open.mp4';openVid.style.opacity=1;
+  if(!openVid.src)openVid.src=P+'open.mp4';openVid.addEventListener('playing',()=>openVid.style.opacity=1,{once:true});
   let done=false;const finish=()=>{if(done)return;done=true;if(!loopVid.src)loopVid.src=P+'loop.mp4';loopVid.play().catch(()=>{});screen.classList.add('opened');screen.scrollTop=0;openVid.style.opacity=0;rewrap.classList.add('show')};
   openVid.onended=finish;openVid.onerror=finish;
   openVid.play().catch(finish);
-  setTimeout(finish,7000);
+  setTimeout(()=>{if(openVid.paused||openVid.currentTime===0)finish()},8000);setTimeout(finish,16000);
 }
 document.getElementById('seal').addEventListener('click',openGift);
 document.getElementById('coverImg').addEventListener('click',openGift);
