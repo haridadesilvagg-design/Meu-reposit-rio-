@@ -1,27 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="k-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5576"/><stop offset="1" stop-color="#8aa3bd"/></linearGradient>
-    <linearGradient id="k-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9c4cd"/><stop offset="0.45" stop-color="#eef6fb"/><stop offset="0.55" stop-color="#a8b6c2"/><stop offset="1" stop-color="#93a2af"/></linearGradient>
-    <radialGradient id="k-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="kk-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4263"/><stop offset="1" stop-color="#6d87a6"/></linearGradient>
+    <linearGradient id="kk-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8f1"/><stop offset="1" stop-color="#b9c9d8"/></linearGradient>
+    <linearGradient id="kk-conc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d949b"/><stop offset="1" stop-color="#a7adb3"/></linearGradient>
+    <linearGradient id="kk-ice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfeef8" stop-opacity="0.2"/><stop offset="0.4" stop-color="#f4fbff" stop-opacity="0.85"/><stop offset="0.6" stop-color="#cfe2f0" stop-opacity="0.35"/><stop offset="1" stop-color="#e9f4fb" stop-opacity="0.75"/></linearGradient>
+    <radialGradient id="kk-glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.85"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="kk-refl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffe7a8" stop-opacity="0.8"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient>
+    <filter id="kk-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.10"/></feComponentTransfer></filter>
   </defs>
-  <rect width="360" height="280" fill="url(#k-sky)"/>
-  <!-- house front -->
-  <rect x="150" y="10" width="210" height="150" fill="#c9c1b3"/>
-  <g stroke="#b5ac9c" stroke-width="2"><line x1="150" y1="40" x2="360" y2="40"/><line x1="150" y1="70" x2="360" y2="70"/><line x1="150" y1="100" x2="360" y2="100"/><line x1="150" y1="130" x2="360" y2="130"/></g>
-  <rect x="236" y="36" width="58" height="104" fill="#5a3b2a" stroke="#efe9de" stroke-width="5"/>
-  <circle cx="322" cy="66" r="40" fill="url(#k-glow)"/><rect x="314" y="54" width="16" height="22" rx="3" fill="#ffe7a8" stroke="#3a3a3a" stroke-width="2"/>
-  <!-- snow ground -->
-  <path d="M0 150 Q100 130 200 150 L360 156 L360 280 L0 280Z" fill="#eef3f8"/>
+  <rect width="360" height="280" fill="url(#kk-sky)"/>
+  <!-- house -->
+  <rect x="120" y="0" width="240" height="150" fill="#bdb4a5"/>
+  <g stroke="#a99f8f" stroke-width="2"><line x1="120" y1="24" x2="360" y2="24"/><line x1="120" y1="50" x2="360" y2="50"/><line x1="120" y1="76" x2="360" y2="76"/><line x1="120" y1="102" x2="360" y2="102"/><line x1="120" y1="128" x2="360" y2="128"/></g>
+  <rect x="226" y="30" width="62" height="104" fill="#4a3022" stroke="#efe9de" stroke-width="6"/>
+  <circle cx="276" cy="86" r="3" fill="#d8b35a"/>
+  <circle cx="318" cy="56" r="56" fill="url(#kk-glow)"/>
+  <rect x="309" y="42" width="18" height="26" rx="3" fill="#ffe7a8" stroke="#2f2f2f" stroke-width="2.5"/>
+  <rect x="130" y="40" width="70" height="60" fill="#ffe7a8" opacity="0.75" stroke="#efe9de" stroke-width="5"/>
+  <!-- snowy yard -->
+  <path d="M0 150 Q80 132 170 146 L360 150 L360 280 L0 280Z" fill="url(#kk-snow)"/>
   <!-- steps -->
-  <path d="M206 140 L324 140 L324 154 L206 154Z" fill="#a7a9ab"/><path d="M196 154 L334 154 L334 170 L196 170Z" fill="#b5b7b9"/><path d="M186 170 L344 170 L344 188 L186 188Z" fill="#c1c3c5"/>
-  <path d="M206 140 L324 140 L324 146 L206 146Z M196 154 L334 154 L334 160 L196 160Z M186 170 L344 170 L344 176 L186 176Z" fill="url(#k-ice)" opacity="0.9"/>
-  <!-- walkway, glossy ice -->
-  <path d="M186 188 L344 188 L300 280 L40 280Z" fill="#a9adb1"/>
-  <path d="M190 192 L340 192 L298 276 L48 276Z" fill="url(#k-ice)" opacity="0.92"/>
-  <g stroke="#ffffff" stroke-width="3" opacity="0.8" stroke-linecap="round"><path d="M150 230 L210 214"/><path d="M110 258 L190 236"/><path d="M240 210 L280 200"/></g>
-  <ellipse cx="250" cy="240" rx="30" ry="7" fill="#ffe7a8" opacity="0.45"/>
+  <path d="M206 134 L310 134 L314 148 L202 148Z" fill="#9ea4aa"/>
+  <path d="M196 148 L320 148 L326 166 L190 166Z" fill="#acb2b8"/>
+  <path d="M184 166 L332 166 L340 186 L176 186Z" fill="#b9bec3"/>
+  <g fill="url(#kk-ice)"><path d="M206 134 L310 134 L312 140 L204 140Z"/><path d="M196 148 L320 148 L322 155 L194 155Z"/><path d="M184 166 L332 166 L335 174 L181 174Z"/></g>
+  <!-- walkway with glossy ice -->
+  <path d="M176 186 L340 186 L300 280 L30 280Z" fill="url(#kk-conc)"/>
+  <g stroke="#7d848b" stroke-width="2"><path d="M150 214 L326 214"/><path d="M110 248 L312 248"/></g>
+  <path d="M180 190 L336 190 L298 278 L38 278Z" fill="url(#kk-ice)"/>
+  <ellipse cx="262" cy="226" rx="44" ry="10" fill="url(#kk-refl)"/>
+  <ellipse cx="236" cy="258" rx="30" ry="6" fill="url(#kk-refl)" opacity="0.6"/>
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.85"><path d="M120 236 L200 214"/><path d="M84 266 L170 242"/><path d="M226 204 L280 194"/></g>
+  <!-- snow banks along the walk -->
+  <path d="M0 280 L30 280 Q46 236 100 224 Q150 206 176 186 Q130 190 80 210 Q20 236 0 240Z" fill="#eef3f8"/>
+  <path d="M300 280 L360 280 L360 190 Q350 200 340 186 Q326 236 300 280Z" fill="#eef3f8"/>
   <!-- handrail -->
-  <g stroke="#1f2328" stroke-width="5" stroke-linecap="round"><line x1="180" y1="120" x2="180" y2="196"/><line x1="150" y1="150" x2="150" y2="240"/><line x1="146" y1="150" x2="186" y2="118"/></g>
-  <!-- snow edges -->
-  <path d="M40 280 Q60 250 90 266 L60 280Z M300 280 Q320 240 360 250 L360 280Z" fill="#ffffff"/>
+  <g stroke="#1b1f24" stroke-width="5" stroke-linecap="round"><line x1="188" y1="110" x2="188" y2="190"/><line x1="152" y1="148" x2="152" y2="236"/><line x1="148" y1="150" x2="192" y2="108"/></g>
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.8"><line x1="150" y1="146" x2="190" y2="108"/></g>
+  <rect width="360" height="280" filter="url(#kk-grain)"/>
 </svg>

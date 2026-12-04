@@ -1,26 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="w-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d3e8"/><stop offset="1" stop-color="#eef4f9"/></linearGradient>
-    <linearGradient id="w-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.8"/></linearGradient>
+    <linearGradient id="ww-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fbcd6"/><stop offset="0.6" stop-color="#d9e6f0"/><stop offset="1" stop-color="#f4f8fb"/></linearGradient>
+    <linearGradient id="ww-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.5" stop-color="#eef4f8" stop-opacity="0.45"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.85"/></linearGradient>
+    <linearGradient id="ww-wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ddd6c8"/><stop offset="0.5" stop-color="#ece6da"/><stop offset="1" stop-color="#d6cfc1"/></linearGradient>
+    <linearGradient id="ww-jamb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfc8ba"/><stop offset="1" stop-color="#f6f3ec"/></linearGradient>
+    <radialGradient id="ww-drop" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#ffffff"/><stop offset="0.6" stop-color="#cfe3f1"/><stop offset="1" stop-color="#8fb6d4"/></radialGradient>
+    <linearGradient id="ww-pud" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9cde8" stop-opacity="0"/><stop offset="0.5" stop-color="#a9cde8"/><stop offset="1" stop-color="#a9cde8" stop-opacity="0"/></linearGradient>
+    <filter id="ww-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.09"/></feComponentTransfer></filter>
+    <filter id="ww-blur"><feGaussianBlur stdDeviation="1.6"/></filter>
   </defs>
-  <rect width="360" height="280" fill="#e9e3d7"/>
-  <rect x="40" y="10" width="280" height="226" fill="#ffffff" stroke="#d7d0c2" stroke-width="3"/>
-  <rect x="58" y="26" width="244" height="96" fill="url(#w-out)"/>
-  <rect x="58" y="134" width="244" height="90" fill="url(#w-out)"/>
-  <g fill="#ffffff"><path d="M58 104 Q120 86 190 100 Q250 90 302 104 L302 122 L58 122Z"/><path d="M58 206 Q130 190 200 204 Q260 194 302 206 L302 224 L58 224Z"/></g>
-  <g fill="#5d7a5f"><path d="M90 104 l14 -40 l14 40z"/><path d="M240 100 l12 -34 l12 34z"/></g>
-  <rect x="58" y="134" width="244" height="90" fill="url(#w-fog)"/>
-  <rect x="58" y="26" width="244" height="96" fill="url(#w-fog)" opacity="0.6"/>
-  <rect x="40" y="122" width="280" height="12" fill="#f4f1ea" stroke="#d7d0c2" stroke-width="2"/>
-  <!-- droplets -->
-  <g fill="#ffffff" stroke="#9cc0dc" stroke-width="1.5">
-    <circle cx="80" cy="160" r="4"/><circle cx="104" cy="176" r="5"/><circle cx="130" cy="150" r="3.5"/><circle cx="158" cy="190" r="5"/><circle cx="186" cy="166" r="4"/><circle cx="214" cy="198" r="5.5"/><circle cx="240" cy="158" r="3.5"/><circle cx="268" cy="182" r="5"/><circle cx="290" cy="160" r="3.5"/><circle cx="96" cy="206" r="4.5"/><circle cx="250" cy="210" r="4"/><circle cx="140" cy="212" r="4"/><circle cx="120" cy="96" r="3"/><circle cx="210" cy="80" r="2.6"/><circle cx="270" cy="104" r="3"/>
+  <rect width="360" height="280" fill="url(#ww-wall)"/>
+  <!-- trim -->
+  <rect x="30" y="2" width="300" height="240" fill="#fbf9f4" stroke="#d2cbbd" stroke-width="2"/>
+  <path d="M46 16 L314 16 L304 26 L56 26Z" fill="#d9d2c4"/>
+  <path d="M46 16 L56 26 L56 226 L46 232Z" fill="url(#ww-jamb)"/>
+  <path d="M314 16 L304 26 L304 226 L314 232Z" fill="#e3ddd0"/>
+  <!-- outside view, blurred through glass -->
+  <g filter="url(#ww-blur)">
+    <rect x="56" y="26" width="248" height="200" fill="url(#ww-out)"/>
+    <path d="M56 160 Q120 140 190 156 Q250 146 304 160 L304 226 L56 226Z" fill="#ffffff"/>
+    <g fill="#5d7a5f"><path d="M84 160 l16 -56 l16 56z"/><path d="M118 156 l12 -40 l12 40z"/><path d="M250 156 l14 -50 l14 50z"/></g>
+    <g fill="#ffffff"><path d="M84 160 l16 -40 l16 40 q-16 -8 -32 0z"/><path d="M250 156 l14 -34 l14 34 q-14 -8 -28 0z"/></g>
+    <rect x="168" y="118" width="54" height="40" fill="#b9a993"/><path d="M162 120 L195 98 L228 120Z" fill="#7a6553"/>
   </g>
-  <g stroke="#9cc0dc" stroke-width="3" stroke-linecap="round"><line x1="104" y1="182" x2="104" y2="222"/><line x1="214" y1="204" x2="214" y2="222"/><line x1="158" y1="196" x2="158" y2="222"/></g>
-  <!-- mildew corner -->
-  <g fill="#3d4a3a" opacity="0.6"><circle cx="64" cy="220" r="3"/><circle cx="70" cy="216" r="2"/><circle cx="62" cy="212" r="2"/><circle cx="74" cy="221" r="2.4"/></g>
-  <!-- sill with puddle -->
-  <rect x="24" y="236" width="312" height="22" rx="3" fill="#f4f1ea" stroke="#d7d0c2" stroke-width="2"/>
-  <ellipse cx="160" cy="240" rx="80" ry="5" fill="#9cc7e6" opacity="0.9"/>
-  <rect y="258" width="360" height="22" fill="#d8d1c3"/>
+  <!-- condensation haze, heavier at the bottom -->
+  <rect x="56" y="26" width="248" height="200" fill="url(#ww-fog)"/>
+  <!-- meeting rail between sashes -->
+  <rect x="50" y="118" width="260" height="14" fill="#f7f4ee" stroke="#d2cbbd"/>
+  <!-- droplets -->
+  <g fill="url(#ww-drop)">
+    <circle cx="74" cy="150" r="4"/><circle cx="96" cy="168" r="5.5"/><circle cx="122" cy="146" r="3.5"/><circle cx="150" cy="186" r="6"/><circle cx="178" cy="160" r="4"/><circle cx="204" cy="194" r="6"/><circle cx="232" cy="152" r="3.5"/><circle cx="262" cy="178" r="5.5"/><circle cx="288" cy="152" r="4"/><circle cx="84" cy="200" r="5"/><circle cx="246" cy="206" r="4.5"/><circle cx="130" cy="208" r="4.5"/><circle cx="110" cy="92" r="3"/><circle cx="200" cy="76" r="2.6"/><circle cx="270" cy="98" r="3"/><circle cx="160" cy="214" r="3.5"/><circle cx="218" cy="170" r="3"/><circle cx="66" cy="182" r="3"/>
+  </g>
+  <g stroke="#a7c8e1" stroke-width="3.2" stroke-linecap="round" opacity="0.85"><path d="M95 136 L96 162"/><path d="M203 150 L204 188"/><path d="M149 140 L150 180"/><path d="M261 140 L262 172"/></g>
+  <!-- mildew in the corner -->
+  <g fill="#3f4b3c" opacity="0.55"><circle cx="61" cy="220" r="3.2"/><circle cx="67" cy="216" r="2.2"/><circle cx="60" cy="211" r="1.8"/><circle cx="72" cy="221" r="2.6"/><circle cx="78" cy="223" r="1.6"/></g>
+  <!-- stool / sill with puddle -->
+  <path d="M18 238 L342 238 L336 256 L24 256Z" fill="#f7f4ee" stroke="#d2cbbd" stroke-width="2"/>
+  <ellipse cx="170" cy="242" rx="110" ry="5" fill="url(#ww-pud)"/>
+  <ellipse cx="150" cy="241" rx="40" ry="1.5" fill="#ffffff" opacity="0.9"/>
+  <rect y="256" width="360" height="24" fill="#cfc7b8"/>
+  <rect width="360" height="280" filter="url(#ww-grain)"/>
 </svg>

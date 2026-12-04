@@ -19,15 +19,9 @@ Each page is rendered at 2400 x 3600 px (2:3 portrait), flat and straight-on.
 | assets/photos/p07-scraper-gloved-hand.jpg | AI-generated photo (Canva) | p07 step 2, cover inset |
 | assets/illustrations/*.svg | Hand-built vector illustrations | p07 steps 1, 3, 4; p18; p24; cover panels |
 
-Photo generation stopped after 2 usable photos at full resolution:
-Canva hit its credit quota, ElevenLabs has too few credits for one image,
-and the Vercel AI Gateway requires a card on file. When credits are available,
-these placeholders should be replaced with photos (in this priority order):
-
-1. p07 step 1 (dashboard defrost controls) and step 4 (cleared windshield)
-2. Cover PIPES panel and p18 hero (under-sink pipes, faucet trickle)
-3. Cover HEATING, WINDOWS, ROOFS, ICY WALKWAYS, POWER OUTAGES, PLANTS & PETS
-   (each should be the hero photo of its interior page: 25/26, 28, 29/30, 32, 36, 33/34)
+Visual system decision: every image except the two photos above is drawn by Claude
+as vector illustration (gradients, lighting, soft shadows, light grain). No external
+image generator is used from here on. The two photos stay on p07 and on the cover.
 
 ## Safety guidance checked against
 

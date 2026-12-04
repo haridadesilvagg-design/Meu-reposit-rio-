@@ -1,27 +1,49 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 280" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="o-glow" cx="0.3" cy="0.42" r="0.6"><stop offset="0" stop-color="#ffd98a" stop-opacity="0.55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
-    <linearGradient id="o-fridge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a4656"/><stop offset="0.4" stop-color="#6d7b8c"/><stop offset="1" stop-color="#323d4b"/></linearGradient>
-    <linearGradient id="o-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b4566"/><stop offset="1" stop-color="#4e6a8c"/></linearGradient>
+    <linearGradient id="oo-room" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2738"/><stop offset="1" stop-color="#0c131e"/></linearGradient>
+    <radialGradient id="oo-glow" cx="0.3" cy="0.45" r="0.55"><stop offset="0" stop-color="#ffcf73" stop-opacity="0.6"/><stop offset="0.5" stop-color="#ffcf73" stop-opacity="0.18"/><stop offset="1" stop-color="#ffcf73" stop-opacity="0"/></radialGradient>
+    <linearGradient id="oo-moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa3cc" stop-opacity="0.45"/><stop offset="1" stop-color="#7fa3cc" stop-opacity="0"/></linearGradient>
+    <linearGradient id="oo-fridge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c3644"/><stop offset="0.3" stop-color="#5f6d7e"/><stop offset="0.55" stop-color="#465363"/><stop offset="1" stop-color="#252e3a"/></linearGradient>
+    <linearGradient id="oo-handle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a97a6"/><stop offset="0.5" stop-color="#dfe6ee"/><stop offset="1" stop-color="#7a8796"/></linearGradient>
+    <linearGradient id="oo-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22395a"/><stop offset="1" stop-color="#46638a"/></linearGradient>
+    <linearGradient id="oo-cool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82c4"/><stop offset="1" stop-color="#1f5a92"/></linearGradient>
+    <linearGradient id="oo-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdd5dc"/></linearGradient>
+    <filter id="oo-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.12"/></feComponentTransfer></filter>
+    <filter id="oo-soft"><feGaussianBlur stdDeviation="3"/></filter>
   </defs>
-  <rect width="360" height="280" fill="#141d2b"/>
-  <!-- window with snow -->
-  <rect x="24" y="24" width="110" height="80" fill="url(#o-win)" stroke="#2a3546" stroke-width="5"/>
-  <g fill="#cfe0f0"><circle cx="44" cy="40" r="2"/><circle cx="70" cy="60" r="2"/><circle cx="100" cy="36" r="2"/><circle cx="118" cy="74" r="2"/><circle cx="54" cy="84" r="2"/></g>
-  <path d="M24 96 Q80 84 134 96 L134 104 L24 104Z" fill="#dfe9f3"/>
-  <!-- counter -->
-  <rect x="0" y="150" width="200" height="14" fill="#2f3a4a"/><rect x="0" y="164" width="200" height="116" fill="#1c2633"/>
-  <g stroke="#2c3747" stroke-width="3"><line x1="66" y1="170" x2="66" y2="280"/><line x1="134" y1="170" x2="134" y2="280"/></g>
-  <!-- lantern + glow -->
-  <rect width="360" height="280" fill="url(#o-glow)"/>
-  <rect x="90" y="112" width="30" height="40" rx="6" fill="#ffeab0" stroke="#5b4a2a" stroke-width="3"/><rect x="88" y="104" width="34" height="10" rx="3" fill="#3a3a3a"/>
-  <!-- fridge -->
-  <rect x="214" y="22" width="120" height="236" rx="8" fill="url(#o-fridge)"/>
-  <line x1="214" y1="104" x2="334" y2="104" stroke="#1d2530" stroke-width="4"/>
-  <rect x="226" y="40" width="6" height="48" rx="3" fill="#a9b4c1"/><rect x="226" y="118" width="6" height="70" rx="3" fill="#a9b4c1"/>
-  <!-- cooler on floor -->
-  <rect x="150" y="214" width="96" height="58" rx="8" fill="#2f6fb3"/>
-  <rect x="146" y="204" width="104" height="18" rx="6" fill="#f4f6f8"/>
-  <rect x="186" y="198" width="24" height="8" rx="3" fill="#cfd6dc"/>
-  <rect y="272" width="360" height="8" fill="#0d141f"/>
+  <rect width="360" height="280" fill="url(#oo-room)"/>
+  <!-- window with snowfall and moonlight -->
+  <rect x="22" y="20" width="114" height="82" fill="url(#oo-win)" stroke="#2d3a4d" stroke-width="5"/>
+  <line x1="79" y1="20" x2="79" y2="102" stroke="#2d3a4d" stroke-width="4"/>
+  <g fill="#dbe7f3"><circle cx="38" cy="36" r="1.8"/><circle cx="60" cy="58" r="2"/><circle cx="96" cy="34" r="1.8"/><circle cx="120" cy="70" r="2"/><circle cx="48" cy="80" r="1.6"/><circle cx="108" cy="52" r="1.6"/></g>
+  <path d="M22 92 Q80 80 136 92 L136 102 L22 102Z" fill="#e6eef6"/>
+  <path d="M22 102 L136 102 L210 280 L60 280Z" fill="url(#oo-moon)"/>
+  <!-- counter and cabinets -->
+  <rect x="0" y="148" width="204" height="12" fill="#344154"/>
+  <rect x="0" y="160" width="204" height="120" fill="#18212e"/>
+  <g stroke="#283445" stroke-width="3"><line x1="68" y1="166" x2="68" y2="280"/><line x1="136" y1="166" x2="136" y2="280"/></g>
+  <g fill="#5b6879"><rect x="56" y="200" width="4" height="22" rx="2"/><rect x="76" y="200" width="4" height="22" rx="2"/><rect x="124" y="200" width="4" height="22" rx="2"/><rect x="144" y="200" width="4" height="22" rx="2"/></g>
+  <!-- lantern glow -->
+  <rect width="360" height="280" fill="url(#oo-glow)"/>
+  <ellipse cx="104" cy="150" rx="40" ry="6" fill="#ffd98a" opacity="0.35" filter="url(#oo-soft)"/>
+  <rect x="90" y="108" width="28" height="40" rx="6" fill="#fff1c4" stroke="#5b4a2a" stroke-width="3"/>
+  <rect x="87" y="100" width="34" height="10" rx="3" fill="#2b2b2b"/><path d="M96 100 Q104 88 112 100" fill="none" stroke="#2b2b2b" stroke-width="3"/>
+  <!-- fridge, doors closed -->
+  <rect x="216" y="18" width="122" height="244" rx="8" fill="url(#oo-fridge)"/>
+  <line x1="216" y1="100" x2="338" y2="100" stroke="#161d26" stroke-width="4"/>
+  <rect x="228" y="36" width="7" height="50" rx="3.5" fill="url(#oo-handle)"/>
+  <rect x="228" y="114" width="7" height="80" rx="3.5" fill="url(#oo-handle)"/>
+  <path d="M300 18 L318 18 L286 262 L268 262Z" fill="#ffffff" opacity="0.05"/>
+  <!-- sticky note: do not open -->
+  <rect x="282" y="118" width="40" height="34" fill="#F26A1B" transform="rotate(-6 302 135)"/>
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" transform="rotate(-6 302 135)"><line x1="290" y1="128" x2="314" y2="128"/><line x1="290" y1="138" x2="310" y2="138"/></g>
+  <!-- cooler with ice -->
+  <ellipse cx="200" cy="268" rx="62" ry="7" fill="#05080d" opacity="0.6"/>
+  <rect x="150" y="212" width="100" height="56" rx="8" fill="url(#oo-cool)"/>
+  <rect x="146" y="202" width="108" height="16" rx="6" fill="url(#oo-lid)"/>
+  <rect x="186" y="196" width="28" height="8" rx="3" fill="#cfd6dc"/>
+  <path d="M160 202 Q170 182 196 186 Q206 176 226 186 Q244 186 240 202Z" fill="#e8f3fb" stroke="#9cc7e6" stroke-width="2"/>
+  <g fill="#ffffff" opacity="0.9"><rect x="176" y="190" width="9" height="9" rx="2"/><rect x="200" y="186" width="10" height="10" rx="2"/><rect x="222" y="190" width="8" height="8" rx="2"/></g>
+  <rect y="270" width="360" height="10" fill="#070b11"/>
+  <rect width="360" height="280" filter="url(#oo-grain)"/>
 </svg>

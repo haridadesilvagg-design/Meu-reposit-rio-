@@ -1,24 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 532 260" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="dv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc4e4"/><stop offset="1" stop-color="#e8f1f8"/></linearGradient>
-    <linearGradient id="dv-dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3640"/><stop offset="1" stop-color="#171b21"/></linearGradient>
+    <linearGradient id="dd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8db6dc"/><stop offset="1" stop-color="#e6f0f8"/></linearGradient>
+    <linearGradient id="dd-road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a939c"/><stop offset="1" stop-color="#5d666f"/></linearGradient>
+    <linearGradient id="dd-dash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a414b"/><stop offset="1" stop-color="#14181d"/></linearGradient>
+    <linearGradient id="dd-pillar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a1e24"/><stop offset="1" stop-color="#333a43"/></linearGradient>
+    <linearGradient id="dd-glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+    <filter id="dd-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0.08"/></feComponentTransfer></filter>
   </defs>
-  <rect width="532" height="260" fill="url(#dv-sky)"/>
-  <!-- street scene -->
-  <path d="M0 150 L160 120 L372 120 L532 150 L532 260 L0 260Z" fill="#f4f8fb"/>
-  <path d="M200 120 L332 120 L420 260 L112 260Z" fill="#7c8794"/>
-  <g stroke="#f7d36a" stroke-width="5" stroke-dasharray="18 14"><line x1="266" y1="124" x2="266" y2="260"/></g>
-  <g fill="#5d7a5f"><path d="M40 120 l18 -46 l18 46z"/><path d="M80 124 l14 -36 l14 36z"/><path d="M450 122 l18 -48 l18 48z"/><path d="M420 126 l12 -30 l12 30z"/></g>
-  <g fill="#ffffff"><path d="M40 112 l18 -38 l18 38 q-18 -8 -36 0z" opacity="0.9"/><path d="M450 114 l18 -40 l18 40 q-18 -8 -36 0z" opacity="0.9"/></g>
-  <rect x="140" y="88" width="64" height="40" fill="#c9b49a"/><path d="M134 90 L172 66 L210 90Z" fill="#6e5a48"/><path d="M134 90 L172 66 L210 90 L204 92 L172 72 L140 92Z" fill="#fff"/>
-  <!-- A-pillars and roof frame -->
-  <path d="M0 0 L532 0 L532 26 Q266 8 0 26Z" fill="#20252c"/>
-  <path d="M0 0 L60 0 L18 260 L0 260Z" fill="#20252c"/>
-  <path d="M532 0 L472 0 L514 260 L532 260Z" fill="#20252c"/>
-  <!-- dash and parked wipers -->
-  <path d="M0 210 Q266 186 532 210 L532 260 L0 260Z" fill="url(#dv-dash)"/>
-  <g stroke="#0c0f13" stroke-width="7" stroke-linecap="round"><line x1="60" y1="204" x2="240" y2="196"/><line x1="270" y1="196" x2="450" y2="200"/></g>
-  <!-- green check badge -->
-  <circle cx="468" cy="70" r="30" fill="#2E8B57" stroke="#fff" stroke-width="5"/>
-  <path d="M453 70 l10 10 l19 -21" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="532" height="260" fill="url(#dd-sky)"/>
+  <!-- distant trees and houses -->
+  <g fill="#9fb3c4"><path d="M0 118 Q60 96 120 112 Q200 92 266 108 Q340 90 420 110 Q480 96 532 112 L532 130 L0 130Z"/></g>
+  <g fill="#5d7a5f"><path d="M40 128 l16 -46 l16 46z"/><path d="M76 130 l12 -34 l12 34z"/><path d="M440 128 l16 -50 l16 50z"/><path d="M410 130 l11 -30 l11 30z"/></g>
+  <g fill="#ffffff"><path d="M40 120 l16 -38 l16 38 q-16 -7 -32 0z"/><path d="M440 120 l16 -42 l16 42 q-16 -7 -32 0z"/></g>
+  <rect x="140" y="94" width="60" height="38" fill="#c9b49a"/><path d="M134 96 L170 72 L206 96Z" fill="#6e5a48"/><path d="M134 96 L170 72 L206 96 L200 98 L170 78 L140 98Z" fill="#fff"/>
+  <rect x="152" y="106" width="14" height="12" fill="#ffe7a8"/><rect x="176" y="106" width="14" height="12" fill="#ffe7a8"/>
+  <rect x="330" y="98" width="54" height="34" fill="#b8a690"/><path d="M324 100 L357 80 L390 100Z" fill="#7a6553"/><path d="M324 100 L357 80 L390 100 L384 102 L357 86 L330 102Z" fill="#fff"/>
+  <!-- snowy ground and plowed road -->
+  <path d="M0 132 L200 128 L332 128 L532 132 L532 260 L0 260Z" fill="#f3f7fa"/>
+  <path d="M220 128 L312 128 L430 260 L102 260Z" fill="url(#dd-road)"/>
+  <path d="M206 128 L220 128 L102 260 L70 260Z" fill="#dfe7ee"/><path d="M312 128 L326 128 L462 260 L430 260Z" fill="#dfe7ee"/>
+  <g stroke="#f2d46a" stroke-width="4" stroke-dasharray="16 14"><line x1="266" y1="132" x2="266" y2="260"/></g>
+  <!-- clean glass glare -->
+  <path d="M120 0 L220 0 L120 200 L40 200Z" fill="url(#dd-glare)"/>
+  <!-- roof liner, pillars, mirror -->
+  <path d="M0 0 L532 0 L532 22 Q266 6 0 22Z" fill="#2a2f36"/>
+  <path d="M0 0 L54 0 L16 260 L0 260Z" fill="url(#dd-pillar)"/>
+  <path d="M532 0 L478 0 L516 260 L532 260Z" fill="url(#dd-pillar)"/>
+  <rect x="246" y="10" width="40" height="10" fill="#1f242a"/><rect x="226" y="18" width="80" height="26" rx="8" fill="#22272e"/><rect x="232" y="22" width="68" height="18" rx="5" fill="#8fb0cc"/>
+  <!-- dash, wipers parked, defrost vents -->
+  <path d="M0 214 Q266 192 532 214 L532 260 L0 260Z" fill="url(#dd-dash)"/>
+  <g fill="#0b0e12"><rect x="150" y="214" width="60" height="5" rx="2"/><rect x="236" y="211" width="60" height="5" rx="2"/><rect x="322" y="214" width="60" height="5" rx="2"/></g>
+  <g stroke="#0c0f13" stroke-width="6" stroke-linecap="round"><line x1="70" y1="208" x2="246" y2="200"/><line x1="276" y1="200" x2="452" y2="204"/></g>
+  <!-- steering wheel rim -->
+  <path d="M120 260 Q140 222 200 220 Q260 222 280 260" fill="none" stroke="#111418" stroke-width="16"/>
+  <!-- green check -->
+  <circle cx="458" cy="64" r="30" fill="#2E8B57" stroke="#fff" stroke-width="5"/>
+  <path d="M443 64 l10 10 l19 -21" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="532" height="260" filter="url(#dd-grain)"/>
 </svg>
