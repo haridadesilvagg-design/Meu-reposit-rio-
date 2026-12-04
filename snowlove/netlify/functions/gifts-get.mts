@@ -1,26 +1,13 @@
 import type { Config, Context } from "@netlify/functions";
-import { gifts, json, mpGet, mpToken, applyPayment, type Gift } from "../lib/shared.mts";
-
-/* Consulta o Mercado Pago quando o webhook ainda não chegou. */
-async function checkMp(g: Gift) {
-  if (!mpToken()) return;
-  try {
-    const out: any = await mpGet(`/v1/payments/search?external_reference=${encodeURIComponent(g.id)}&sort=date_created&criteria=desc`);
-    for (const p of Array.isArray(out?.results) ? out.results : []) if (await applyPayment(p)) return;
-  } catch (e) { console.error("consulta Mercado Pago falhou", e); }
-}
+import { gifts, json, type Gift } from "../lib/shared.mts";
 
 export default async (req: Request, context: Context) => {
   const id = context.params.id || "";
   if (!/^[A-Za-z0-9]{8,32}$/.test(id)) return json({ error: "not_found" }, 404);
   const store = gifts();
-  let g = (await store.get(id, { type: "json" })) as Gift | null;
+  const g = (await store.get(id, { type: "json" })) as Gift | null;
   if (!g) return json({ error: "not_found" }, 404);
 
-  if (g.status !== "paid" && new URL(req.url).searchParams.has("status")) {
-    await checkMp(g);
-    g = (await store.get(id, { type: "json" })) as Gift;
-  }
   if (g.status !== "paid") return json({ status: "pending" });
 
   const d = g.data;

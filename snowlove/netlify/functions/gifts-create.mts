@@ -1,5 +1,5 @@
 import type { Config, Context } from "@netlify/functions";
-import { gifts, media, PRESETS, MUSIC_IDS, EXTRA_IDS, priceCents, newId, json, mpBase, mpToken, type Gift } from "../lib/shared.mts";
+import { gifts, media, PRESETS, MUSIC_IDS, EXTRA_IDS, priceCents, newId, json, checkoutUrl, type Gift } from "../lib/shared.mts";
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const ytOk = (u: string) => /(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/.test(u);
@@ -46,9 +46,6 @@ export default async (req: Request, context: Context) => {
     if (!(await m.getMetadata(k))) return json({ error: "Um dos arquivos não chegou. Tente de novo." }, 400);
   }
 
-  const token = mpToken();
-  if (!token) return json({ error: "O pagamento ainda não está configurado nesta loja. Tente mais tarde." }, 503);
-
   const id = newId();
   const amount = priceCents(billed);
   const gift: Gift = {
@@ -57,34 +54,9 @@ export default async (req: Request, context: Context) => {
       letter, signoff: str(b.signoff, 60), photos, music, voiceKey, openAt, voucher },
   };
 
-  const origin = Netlify.env.get("PUBLIC_URL") || new URL(req.url).origin;
-  const back = `${origin}/criar/?pedido=${id}`;
-  const payload = {
-    external_reference: id,
-    items: [{ id: "presente", title: "Presente digital Snow love", quantity: 1, unit_price: amount / 100, currency_id: "BRL" }],
-    payer: { email },
-    back_urls: { success: back, pending: back, failure: back },
-    auto_return: "approved",
-    notification_url: `${origin}/api/mp/webhook`,
-    statement_descriptor: "SNOWLOVE",
-    // boleto fica de fora: o presente precisa sair na hora
-    payment_methods: { excluded_payment_types: [{ id: "ticket" }] },
-    expires: true,
-    expiration_date_to: new Date(Date.now() + 2 * 86400e3 - 3 * 3600e3).toISOString().replace(/Z$/, "-03:00"),
-  };
-
-  const r = await fetch(`${mpBase()}/checkout/preferences`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "X-Idempotency-Key": id },
-    body: JSON.stringify(payload),
-  });
-  const out: any = await r.json().catch(() => null);
-  const payUrl = out?.init_point;
-  if (!r.ok || !payUrl) {
-    console.error("Mercado Pago preferência falhou", r.status, JSON.stringify(out)?.slice(0, 800));
-    return json({ error: "Não conseguimos abrir o pagamento agora. Tente de novo em instantes." }, 502);
-  }
-  gift.preferenceId = out.id; gift.payUrl = payUrl;
+  const payUrl = checkoutUrl(amount, id);
+  if (!payUrl) return json({ error: "O pagamento ainda não está configurado nesta loja. Tente mais tarde." }, 503);
+  gift.payUrl = payUrl;
   await gifts().setJSON(id, gift);
   return json({ id, payUrl });
 };

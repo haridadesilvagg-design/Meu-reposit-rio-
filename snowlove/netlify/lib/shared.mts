@@ -34,16 +34,21 @@ export function newId(len = 14) {
 export const json = (data: unknown, status = 200, headers: Record<string, string> = {}) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
-export function mpBase() {
-  const override = Netlify.env.get("MP_API_BASE"); // só para testes locais
-  return (override || "https://api.mercadopago.com").replace(/\/$/, "");
-}
-export const mpToken = () => Netlify.env.get("MP_ACCESS_TOKEN") || "";
+/* Links das ofertas da Celetus, um por preço (em centavos). O site acrescenta ?src=<id do presente>. */
+export const CELETUS_OFFERS: Record<number, string> = {
+  1990: "", // presente sem extras
+  2480: "", // 1 extra
+  2970: "", // 2 extras
+  3280: "", // 3 ou mais extras
+};
 
-export async function mpGet(path: string) {
-  const r = await fetch(`${mpBase()}${path}`, { headers: { Authorization: `Bearer ${mpToken()}`, Accept: "application/json" } });
-  if (!r.ok) { console.error("Mercado Pago GET falhou", path, r.status); return null; }
-  return r.json();
+export function checkoutUrl(amount: number, id: string) {
+  const base = Netlify.env.get(`CELETUS_OFERTA_${amount}`) || CELETUS_OFFERS[amount];
+  if (!base) return "";
+  const u = new URL(base);
+  u.searchParams.set("src", id);
+  u.searchParams.set("sck", id);
+  return u.toString();
 }
 
 export type Gift = {
@@ -54,9 +59,8 @@ export type Gift = {
   email: string;
   amount: number;
   extras: string[];
-  preferenceId?: string;
   payUrl?: string;
-  paymentId?: string;
+  orderId?: string;
   data: {
     preset: string; to: string; from: string; cover: string; letter: string; signoff: string;
     photos: { key: string; caption: string }[];
@@ -65,21 +69,26 @@ export type Gift = {
   };
 };
 
-/* Marca como pago a partir de um pagamento do Mercado Pago, sempre lido da API com o nosso token. */
-export async function applyPayment(pay: any): Promise<boolean> {
-  if (!pay || pay.status !== "approved") return false;
-  const id = typeof pay.external_reference === "string" ? pay.external_reference : "";
-  if (!/^[A-Za-z0-9]{8,32}$/.test(id)) return false;
+/* Marca como pago a partir da mensagem "Compra aprovada" do webhook da Celetus. */
+export async function applyCeletus(msg: any): Promise<boolean> {
+  if (!msg || typeof msg !== "object") return false;
+  const approved = msg.event_type === "ApprovedPurchase" || String(msg.order_status).toLowerCase() === "approved";
+  if (!approved) return false;
+  const tp = msg.trackingParameters || msg.tracking_parameters || {};
+  const id = [tp.src, tp.sck].find((v) => typeof v === "string" && /^[A-Za-z0-9]{8,32}$/.test(v));
+  if (!id) return false;
   const store = gifts();
   const g = (await store.get(id, { type: "json" })) as Gift | null;
   if (!g) return false;
-  const paid = Math.round(Number(pay.transaction_amount) * 100);
-  if (pay.currency_id !== "BRL" || !(paid >= g.amount)) {
-    console.warn("pagamento não confere", id, pay.id, paid, g.amount, pay.currency_id);
+  // Confere o valor pago, para ninguém usar o link da oferta mais barata num presente com extras.
+  let paid = Math.round(parseFloat(String(msg.charge?.amount ?? "")) * 100);
+  if (!(paid > 0) && Array.isArray(msg.items)) paid = Math.round(msg.items.reduce((t: number, i: any) => t + (Number(i?.amount) || 0) * (Number(i?.quantity) || 1), 0) * 100);
+  if (!(paid >= g.amount - 1)) {
+    console.warn("valor pago menor que o esperado", id, paid, g.amount);
     return false;
   }
   if (g.status !== "paid") {
-    g.status = "paid"; g.paidAt = new Date().toISOString(); g.paymentId = String(pay.id);
+    g.status = "paid"; g.paidAt = new Date().toISOString(); g.orderId = String(msg.order_code || msg.order_id || "");
     await store.setJSON(id, g);
   }
   return true;
